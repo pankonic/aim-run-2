@@ -8,9 +8,9 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (closing commit `e5b4f68` after the INC-0001 rewrite; was `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner pushed `ed25ed9`; B3 resonator pushed `4bb1b5b`; E4 PDK-agnostic refactor pushed `b193c42`; M03 handoff pushed `8913610`, ADVISOR review: 4 close-out items (heater e1-e2 net check, deck on ring+heater, curve edge-segment rule, device-scale previews); pdk/ gpdk-style restructure T-M03-E5 approved (OD-25); solver runs (T-M03-E2) next; parallel worktree subagents authorized by the owner in the Engineering session (first used for the T-M03-E2 run plan); Part D femwell replaced by MATLAB (OD-24) |
-| M04 | `create_zhu_device` | PROPOSED |
-| M05 | `create_victor_torres_device` | PROPOSED |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, resonator, PDK package, local solver) | IN_PROGRESS. Done: A `e11dae3`; B1 edge coupler; B2 heater + C DRC runner `ed25ed9`; B3 resonator `4bb1b5b`; E4 agnostic `b193c42`+`78c3098`; E5 gpdk PDK `ab0ee47`; E6 curve rule `0028a30` (OD-27 open); E7 packaging/3.12/GF+ `8ffdf8f`+`c605dfe`; handoff `8913610`. Close-out: the real-deck run and the curve rule are DONE via E6; OPEN: the net check and the previews re-rendered after the curve fix; then READY M03 CLOSE. SIM: T-M03-E2 phase 2 in progress |
+| M04 | `create_zhu_device` | IN_PROGRESS: plan APPROVED with conditions (ADR-0009/0010); implementation T-M04-E1 uncommitted |
+| M05 | `create_victor_torres_device` | IN_PROGRESS: plan APPROVED with conditions (ADR-0009/0010); implementation T-M05-E1 uncommitted |
 | M06 | Sweep plan (owner approval) | PROPOSED |
 | M07 | Placement + routing: `ZHU.gds`, `VICTOR_TORRES.gds` | PROPOSED |
 | M08 | Verification of both | PROPOSED |
@@ -28,19 +28,24 @@ No milestone advances automatically.
 | T-DOC-02 | DOCUMENTATION | VERIFIED 2026-12-08 | Keep canvas and file tree current with STATUS |
 | T-M02-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-M03-E1 | ENGINEERING | IN_PROGRESS | A done; B1 pushed; B2 heater + C DRC runner pushed `ed25ed9` (ADVISOR re-scan clean); B3 = T-M03-E3; D replaced by T-M03-E2 phase 2 |
-| INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
+| INC-0001 | ADVISOR | CLOSED 2026-12-08 (owner declined the GitHub purge: "completely ignore the aim questions and github support purge tasksk") | Residual risk accepted by owner: old commits may stay reachable on GitHub by hash in the private repo |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
 | T-M03-E6 | ENGINEERING | DONE, GO PUSH `6f7a81d`+`0028a30` (ADVISOR scan clean) | Curve limit PDK-wide incl. routed bends; supplemental local curve deck (informational) |
 | T-M03-E7 | ENGINEERING | DONE, GO PUSH `8ffdf8f` (ADVISOR review clean) | Hatchling (local only), `aim_run2_pdk`, Python 3.12.16, `[tool.gdsfactoryplus.pdk]`, GF+ managed entries (ADR-0003 rule 13); 142 tests, hashes identical, 0 package versions changed; GF+ checks all PASS after owner rename to `aim-run2-pdk` (ADR-0003 rule 14; GO PUSH `c605dfe`) |
-| T-DES-01 | ENGINEERING | APPROVED | `designs/` scripts per design writing GDS (ADR-0010); after T-M03-E7 and with M04/M05 |
-| T-M04-E1 | ENGINEERING | Plan APPROVED with conditions (ADR-0009); implementation after T-M03-E7 push | `create_zhu_device`; native pulley via shared helper |
-| T-M05-E1 | ENGINEERING | Plan APPROVED with conditions (ADR-0009); implementation after T-M03-E7 push | `create_victor_torres_device`; reference + option A |
+| T-M07-E1 | ENGINEERING | APPROVED (ADR-0012), after M03-M05 push | Dies ZHU, VICTOR_TORRES, AIM_RUN_2 V1 Balanced + V2 100 GHz focus; T-M08-E1 verification; no export |
+| T-M07-E0 | ENGINEERING | APPROVED, after the M04/M05 batch | Torres row capacity study: row 1 Dev 1, row 2 Dev 2, paper parameters, ring-ring gap swept incl. 450 nm |
+| T-M06-E1 | ENGINEERING | APPROVED to plan after ADVISOR reviews the coupling table | Sweep and calibration plan; owner approves ranges, priorities, allocation |
+| T-REL-02 | ENGINEERING | PLANNED (after M09 close; owner directive) | Code-only `git archive` for external review; ADVISOR scan + owner AIM-agreement check first |
+| T-DES-01 | ENGINEERING | IN_PROGRESS (uncommitted `designs/zhu.py`, `designs/victor_torres.py`; owner created `designs/`); devices also registered in `aim_run2_pdk/cells.py` for GF+ viewing | `designs/` scripts per design writing GDS (ADR-0010); after T-M03-E7 and with M04/M05 |
+| T-M03-E8 | ENGINEERING | DONE, GO PUSH `d21469e`+`f5cf500` | Shared `pulley_coupler` (path-based fallback, ADR-0009 addendum); 158 tests; real deck 0 markers |
+| T-M04-E1 | ENGINEERING | IN_PROGRESS (uncommitted, helper running); VARIANTS move to `designs/` (ADR-0010 amendment); same heater-space and crossing rules as M05 | `create_zhu_device`; RC point default, NR pulley |
+| T-M05-E1 | ENGINEERING | IN_PROGRESS (uncommitted): Torres dev1/dev2 helper done; fixes required: heater-to-heater HMAM space (GF832c) via inward heater offset, lead fan-out so crossings clear coupling points; facet-grid S-bends deferred to M07 (deviation); VARIANTS/PUBLISHED move to `designs/` (ADR-0010 amendment) | `create_victor_torres_device`; reference + option A |
 | T-M03-E5 | ENGINEERING | DONE, GO PUSH `ab0ee47` (ADVISOR scan clean) | `pdk/` gpdk-style (get_pdk, layer_map, cross_section, tech, cells, drc); geometry unchanged |
 | T-M03-E4 | ENGINEERING | DONE, pushed `b193c42` (+ `78c3098` follow-up); ADVISOR scan clean | `layout/` PDK-agnostic: typed `LayoutConstraints(Constants)` from active PDK, no `pdk` import (ADR-0008) |
 | T-M03-E3 | ENGINEERING | DONE, pushed `4bb1b5b` (ADVISOR scan clean; milestone review pending) | `layout/resonator.py` ring + racetrack; moves to generic constraints in T-M03-E4 |
 | T-TOOL-01 | ENGINEERING | VERIFIED 2026-12-08 | SiEPIC-Tools 0.5.31; batch import OK; M01 DRC smoke unchanged; import makes one version-check GET to api.github.com (no design data, ADVISOR read source) |
-| T-M03-E2 | ENGINEERING | Audit VERIFIED; phase 2 APPROVED | 750 nm MATLAB runs (plan run list first; >2 h needs ADVISOR); ring-ring 735 MHz definition check |
+| T-M03-E2 | ENGINEERING | Audit VERIFIED; phase 2 IN_PROGRESS | `69c6055`: D_int at 750 nm and radii for FSR targets, 6 rings within 0.02 %. Torres Dev 2 (ADR-0010): radii 452.749 / 46.304 um, confirm runs pending. Next: coupling vs gap at the new radii; ring-ring 735 MHz definition check |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables;
@@ -59,14 +64,14 @@ labeling.
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
 | OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
-| OD-27 | Foundry question (owner relays to AIM; `tasks/AIM-QUESTIONS.md` Q1): is guide "Drawing Curves" Rule 1 (edge-segment limit) enforced by the golden DRC, and measured how on the manufacturing grid (snapped edges, merged collinear edges)? Large-radius arcs cannot meet it edge-by-edge after grid snapping | OPEN, non-blocking; meanwhile pre-snap chords at the limit, residual reported as informational (T-M03-E6) |
+| OD-27 | Foundry question (owner relays to AIM; `tasks/AIM-QUESTIONS.md` Q1): is guide "Drawing Curves" Rule 1 (edge-segment limit) enforced by the golden DRC, and measured how on the manufacturing grid (snapped edges, merged collinear edges)? Large-radius arcs cannot meet it edge-by-edge after grid snapping | CLOSED (owner: not asked of AIM); permanent: meanwhile pre-snap chords at the limit, residual reported as informational (T-M03-E6) |
 | OD-30 | `designs/` folder; Zhu RC default point coupler (pulley commented out); Torres Device 1 AND Device 2; heaters on every ring; heater height asked of AIM | ADR-0010, AIM-QUESTIONS Q2 |
 | OD-29 | Python 3.14 to 3.12 for the GF+ worker; gdsfactory stays 9.51.0 | ADR-0003 rule 12, T-M03-E7 |
 | OD-28 | GF+ checks must pass: package project, PDK renamed `aim_run2_pdk`, `[tool.gdsfactoryplus.pdk]`; GF+ file edits reviewed; no GF+ AI/cloud sim (supersedes OD-26) | ADR-0003 rule 11, T-M03-E7 |
 | OD-26 | GDSFactory+ = local viewer only (superseded by OD-28) | ADR-0003 rule 10 |
 | OD-25 | `pdk/` restructured like GDSFactory gpdk (get_pdk, layer_map, cross_section, tech, cells); one repo; AIM values local only | T-M03-E5 |
 | OD-24 | Owner MATLAB FEM solver is the primary simulation tool; femwell optional cross-check | ADR-0003 rule 9 |
-| OD-23 | Purge old commits from GitHub: owner files GitHub Support request (draft in INC-0001) | INC-0001 |
+| OD-23 | Purge old commits from GitHub: owner files GitHub Support request (draft in INC-0001) | CLOSED: owner declined (2026-12-08) | INC-0001 |
 | OD-21 | Test-band rows use `T` prefix (`T1Ai`, ...) | ADR-0006 |
 | OD-22 | Straight-throughs also on `ZHU.gds` and `VICTOR_TORRES.gds` | ADR-0006 |
 | OD-15b | Export = official AIM macro, run unchanged in the KLayout GUI at M09; SiEPIC-Tools installed now (owner "yes install it now"); script copy of its steps only as cross-check | T-TOOL-01 |
@@ -75,7 +80,7 @@ labeling.
 | OD-16 | Facets on left and right die edges only | ADR-0005 |
 | OD-18 | Torres dual-bus option A "for now": bus ii on the far side of the main ring | ADR-0005 |
 | OD-19 | Zhu Device 2 and Device 3; Torres Device 1 (follows ~100 GHz target) | ADR-0005 |
-| OD-13 | Owner accepted ADVISOR recommendation: baselines at or above the `GF919cr` recommended space; sweep points below it allowed down to the hard minimum, labeled, with a waiver request if the foundry requires one | T-M01-E1; M06 |
+| OD-13 | NARROWED by ADR-0012 (owner: follow AIM recommended spacing; no gap below it). Was: Owner accepted ADVISOR recommendation: baselines at or above the `GF919cr` recommended space; sweep points below it allowed down to the hard minimum, labeled, with a waiver request if the foundry requires one | T-M01-E1; M06 |
 | OD-14 | Heater pads sized for individual DC needle probes (owner: "probably"); exact pad size/pitch labeled "assumed" until confirmed | M03 |
 | OD-15a | ZNAM-to-heater distance: guide stack schematic (local G p4-6) dimensions the top cladding and metal thicknesses but not the heater height; design uses a labeled assumption; affects only heater-efficiency estimates | M03 |
 | OD-15c | Golden DRC deck: owner says assume AIM runs it before fabrication; the KLayout deck is an initial check only (DRC user guide p1) | M08/M09 |

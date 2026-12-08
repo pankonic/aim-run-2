@@ -7,15 +7,17 @@ from functools import partial
 import gdsfactory as gf
 from gdsfactory.get_factories import get_cells
 
+from designs import victor_torres as torres_designs
+from designs import zhu as zhu_designs
+from layout import defaults
 from layout.constraints import effective_curve_edge
 from layout.couplers import edge_coupler
 from layout.heaters import ring_heater
+from layout.layers import HEATER, PAD, PAD_OPEN, VIA, WG
 from layout.resonator import create_resonator
 
-HEATER_LAYERS = {"heater": "HEATER", "via": "VIA", "line": "PAD", "opening": "PAD_OPEN"}
+HEATER_LAYERS = {"heater": HEATER, "via": VIA, "line": PAD, "opening": PAD_OPEN}
 END_POINT = 1  # an arc of n segments has n + 1 points
-DEFAULT_RADIUS = 150.0  # assumed value: radius of the registry's default ring
-DEFAULT_RING_WIDTH = 1.8  # published width (Helgason Methods)
 
 
 def _curve_points(length: float, half_width: float, radius: float) -> int:
@@ -58,7 +60,7 @@ def _fine_bend_s(size=(11.0, 1.8), cross_section="waveguide", npoints=None, **kw
 def build_cells() -> dict[str, Callable]:
     """GDSFactory's native components (routing needs bends, straights, tapers) plus this project's factories.
 
-    Devices join in M04 and M05. The project's entries override native ones of the same name.
+    The device entries build from the design scripts' parameter tables when called (so they need the PDK active). The project's entries override native ones of the same name.
     """
     native = get_cells([gf.components])
     fine = {
@@ -70,15 +72,18 @@ def build_cells() -> dict[str, Callable]:
         native
         | fine
         | {
-            "resonator": partial(
-                create_resonator, kind="ring", radius=DEFAULT_RADIUS, width=DEFAULT_RING_WIDTH
-            ),
-            "edge_coupler": partial(edge_coupler, layer="WG"),
+            "resonator": create_resonator,
+            "edge_coupler": partial(edge_coupler, layer=WG),
             "ring_heater": partial(
                 ring_heater,
                 layers=HEATER_LAYERS,
-                radius=DEFAULT_RADIUS,
-                ring_width=DEFAULT_RING_WIDTH,
+                radius=defaults.RESONATOR["radius"],
+                ring_width=defaults.RESONATOR["width"],
             ),
+            **{f"zhu_{k}": partial(zhu_designs.build, k) for k in zhu_designs.DEVICES},
+            **{
+                f"victor_torres_{k}": partial(torres_designs.build, k)
+                for k in torres_designs.DEVICES
+            },
         }
     )

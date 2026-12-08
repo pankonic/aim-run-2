@@ -1,6 +1,6 @@
-# Questions for AIM Photonics (owner sends; ADVISOR keeps the list)
+﻿# Questions for AIM Photonics (owner sends; ADVISOR keeps the list)
 
-- Status: OPEN. Drafted by ADVISOR 2026-12-08. Contains no PDK values; refers to the guide by
+- Status: CLOSED, NOT SENT. Owner 2026-12-08: "completely ignore the aim questions and github support purge tasksk". The labeled assumptions (heater height) and the informational curve check stay permanent; ADR-0009 crossing conditions stay. Drafted by ADVISOR 2026-12-08. Contains no PDK values; refers to the guide by
   section name only. Owner sends by email and records the reply date here.
 
 ## Q1 — Drawing Curves, Rule 1 (OD-27)

@@ -23,3 +23,10 @@
 5. Test: `tests/test_designs.py` runs each script's build function (not the file write) under the
    real PDK when available and checks the components build and write to a temp dir.
 6. Later: `designs/zhu_die.py` / `victor_torres_die.py` / `aim_run_2.py` for the full dies (M07).
+
+## Addition 2026-12-08 (owner: "once they get labeled you can put together a maanifest of what labels go what device and what eh parameters are")
+7. Each script writes `out/designs/<name>.manifest.json` and `.csv` next to its GDS: one row per
+   facet port with the label text, side, bus, port name, position, device and variant, bus role,
+   coupled ring(s), every device parameter with its provenance label, and the geometry hash. A
+   test checks the manifest against the GDS labels. M07 extends it to the full dies. Manifests stay
+   in ignored `out/`.

@@ -43,3 +43,46 @@ as expected for a thinner film than the paper's 740 nm (n_g is nearly unchanged)
 - These are single-solver estimates without a convergence study; fabrication variation of width, thickness and sidewall angle is not included.
 - Not yet run: ring-bus, pulley and ring-ring coupling versus gap at the new radii (next step of phase 2).
 - Radii above are inputs for `create_zhu_device` and `create_victor_torres_device` (M04, M05); they replace the published-radius placeholders. They are design inputs, not measured results.
+
+## Addendum: coupling-versus-gap runs at the 750 nm radii (predicted, FEM; not measured)
+Ten cases, one at a time (2 concurrent at most, free RAM above 4 GB). Predicted values; the model covers the fundamental TE mode only.
+
+Ring to bus, point coupling (swept spacing in um; Qe in millions; kex/2pi in MHz). Rows are the swept values in order:
+
+| case | sweep (um) | Qe | kex |
+|---|---|---|---|
+| Torres main ring, common bus | 0.2, 0.4, 0.6, 0.8, 1.0 | 0.19, 1.33, 9.2, 63.5, 433 | 1007, 145, 20.8, 3.0, 0.44 |
+| Torres aux ring, common bus | 0.4, 0.6, 0.8, 1.0 | 0.83, 5.8, 39.7, 270 | 232, 33.2, 4.8, 0.71 |
+| Torres second bus, main ring | 0.6, 0.8, 1.0, 1.2, 1.4 | 9.2, 63.5, 433, 2922, 19587 | n/a |
+
+Ring to ring (field coupling kappa):
+
+| case | sweep (um) | kappa |
+|---|---|---|
+| Torres | 0.3, 0.5, 0.6 | 0.068, 0.026, 0.016 |
+| Zhu Dev 2 | 0.3, 0.5, 0.7, 1.0 | 0.145, 0.055, 0.021, 0.0051 |
+
+Pulley couplers: the map is bus width x edge-to-edge spacing x wrap angle. The two cells closest to the target coupling K per case (values: bus width um / spacing um / wrap deg):
+
+| case | K target | closest | second closest |
+|---|---|---|---|
+| Zhu Dev 2 RC | 0.0353 | 1.0 / 0.4 / 88.5 | 1.4 / 0.6 / 58.5 |
+| Zhu Dev 3 RC | 0.0540 | 1.3 / 0.4 / 29 | 1.5 / 0.7 / 35 |
+| Zhu Dev 2 NR | 0.00319 | 1.1 / 0.6 / 58.5 | 0.8 / 0.5 / 65 |
+| Zhu Dev 3 NR (multimode) | 0.00369 | 2.4 / 0.3 / 21.5 | 2.2 / 0.4 / 46.5 |
+
+Many width, spacing and angle combinations reach the same K; the choice is a design decision (gap-first sweeps, fabrication-friendly gap).
+
+Dev 3 (3.4 um ring) reruns: the first runs failed because the owner's solver keeps the two modes nearest the target and sorts them into TE and TM; for the multimode wide ring both were TE, so the TM field struct was missing. A modified COPY of the solver (`.local/sim/solver_mod`, the owner's original is untouched) solves six modes and takes the fundamental TE as the TE-dominant mode with the highest n_eff. Mode record: pulley case selected mode 1, n_eff 1.86497 at the first solve (1.86106 at the target wavelength), TE polarization fraction 0.895, the other TE modes have n_eff between 1.58 and 1.83 (highest 1.827), TM best 1.824; ring-ring case (RC 1.8 um in that pair) selected n_eff 1.83469, polarization fraction 0.836, next TE 1.739. Identification is by highest n_eff within the TE family; a lateral node count was not computed. The earlier dispersion run for this ring reported n_eff 1.86105 at 1549.6 nm, equal to the selected mode, so it used the same fundamental and the radius result stands.
+Warning: the 3.4 um ring is multimode, and the pulley can phase-match or couple to a higher-order mode that this model does not include.
+
+## Addendum: J versus the paper's G/2pi, and the 735 MHz re-check (750 nm film, predicted)
+Definition used by the script: J/2pi = kc * sqrt(FSR_A * FSR_B) / (2 pi), with kc the field coupling of the ring pair. Rings: NR 225.726 um (FSR 100.0 GHz) and RC 247.664 um (FSR 90.7 GHz) for Zhu Dev 2; Torres main 225.692 um and aux 23.111 um (FSR about 100 GHz and 970 GHz).
+
+| case | ring-ring spacing (um) | J/2pi (GHz) |
+|---|---|---|
+| Zhu Dev 2 | 0.30, 0.40, 0.50, 0.60, 0.70, 1.00 | 2.20, 1.36, 0.84, 0.52, 0.32, 0.078 |
+| Torres | 0.30, 0.40, 0.45, 0.50, 0.60 | 3.39, 2.10, 1.655, 1.31, 0.81 |
+
+- Zhu: the paper's G/2pi for Dev 2 is 1.65 GHz (assuming it is the same quantity as this J/2pi, which is not proven). The model reaches it at a ring-ring spacing of about 0.36 um (log interpolation), so a spacing at the recommended minimum or above gives a smaller J/2pi than the paper's G; a larger coupling would then have to come from the geometry of the coupling region, not from the spacing.
+- Torres: at 0.45 um J/2pi = 1.655 GHz, 2.25 times the measured 735 MHz (the same ratio as the 740 nm run). J/2pi reaches 0.735 GHz at a spacing of about 0.63 um (extrapolated from 0.60). The 735 MHz is a measured resonance shift; reading it as J/2pi is an interpretation (see H735.md). The discrepancy stays open: possible causes are the film or sidewall model, the effective fabricated spacing, and a measurement that did not reach zero detuning.
