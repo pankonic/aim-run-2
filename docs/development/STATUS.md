@@ -31,10 +31,11 @@ No milestone advances automatically.
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
-| T-M03-E6 | ENGINEERING | APPROVED | Guide curve rule (edge-segment limit, value local): PDK-wide chord control incl. routing bends; supplemental readback checker; GDS split vs OASIS XOR check; before M04 |
-| T-M03-E7 | ENGINEERING | APPROVED | GF+ compatibility: Hatchling packaging, `pdk` to `aim_run2_pdk`, `PDK` attribute, `[tool.gdsfactoryplus.pdk]`; tests/geometry unchanged |
-| T-M04-E1 | ENGINEERING | APPROVED (planning only) | Draft `plans/M04.md` in parallel (owner: parallelize) |
-| T-M05-E1 | ENGINEERING | APPROVED (planning only) | Draft `plans/M05.md` in parallel |
+| T-M03-E6 | ENGINEERING | DONE, GO PUSH `6f7a81d`+`0028a30` (ADVISOR scan clean) | Curve limit PDK-wide incl. routed bends; supplemental local curve deck (informational) |
+| T-M03-E7 | ENGINEERING | APPROVED | GF+ compatibility: Hatchling packaging (local only, never published), `pdk` to `aim_run2_pdk`, `PDK` attribute, `[tool.gdsfactoryplus.pdk]`, Python 3.12 (OD-29); tests/geometry/DRC unchanged |
+| T-DES-01 | ENGINEERING | APPROVED | `designs/` scripts per design writing GDS (ADR-0010); after T-M03-E7 and with M04/M05 |
+| T-M04-E1 | ENGINEERING | Plan APPROVED with conditions (ADR-0009); implementation after T-M03-E7 push | `create_zhu_device`; native pulley via shared helper |
+| T-M05-E1 | ENGINEERING | Plan APPROVED with conditions (ADR-0009); implementation after T-M03-E7 push | `create_victor_torres_device`; reference + option A |
 | T-M03-E5 | ENGINEERING | DONE, GO PUSH `ab0ee47` (ADVISOR scan clean) | `pdk/` gpdk-style (get_pdk, layer_map, cross_section, tech, cells, drc); geometry unchanged |
 | T-M03-E4 | ENGINEERING | DONE, pushed `b193c42` (+ `78c3098` follow-up); ADVISOR scan clean | `layout/` PDK-agnostic: typed `LayoutConstraints(Constants)` from active PDK, no `pdk` import (ADR-0008) |
 | T-M03-E3 | ENGINEERING | DONE, pushed `4bb1b5b` (ADVISOR scan clean; milestone review pending) | `layout/resonator.py` ring + racetrack; moves to generic constraints in T-M03-E4 |
@@ -58,7 +59,9 @@ labeling.
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
 | OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
-| OD-27 | Foundry question (owner relays to AIM): is guide "Drawing Curves" Rule 1 (edge-segment limit) enforced by the golden DRC, and measured how on the manufacturing grid (snapped edges, merged collinear edges)? Large-radius arcs cannot meet it edge-by-edge after grid snapping | OPEN, non-blocking; meanwhile pre-snap chords at the limit, residual reported as informational (T-M03-E6) |
+| OD-27 | Foundry question (owner relays to AIM; `tasks/AIM-QUESTIONS.md` Q1): is guide "Drawing Curves" Rule 1 (edge-segment limit) enforced by the golden DRC, and measured how on the manufacturing grid (snapped edges, merged collinear edges)? Large-radius arcs cannot meet it edge-by-edge after grid snapping | OPEN, non-blocking; meanwhile pre-snap chords at the limit, residual reported as informational (T-M03-E6) |
+| OD-30 | `designs/` folder; Zhu RC default point coupler (pulley commented out); Torres Device 1 AND Device 2; heaters on every ring; heater height asked of AIM | ADR-0010, AIM-QUESTIONS Q2 |
+| OD-29 | Python 3.14 to 3.12 for the GF+ worker; gdsfactory stays 9.51.0 | ADR-0003 rule 12, T-M03-E7 |
 | OD-28 | GF+ checks must pass: package project, PDK renamed `aim_run2_pdk`, `[tool.gdsfactoryplus.pdk]`; GF+ file edits reviewed; no GF+ AI/cloud sim (supersedes OD-26) | ADR-0003 rule 11, T-M03-E7 |
 | OD-26 | GDSFactory+ = local viewer only (superseded by OD-28) | ADR-0003 rule 10 |
 | OD-25 | `pdk/` restructured like GDSFactory gpdk (get_pdk, layer_map, cross_section, tech, cells); one repo; AIM values local only | T-M03-E5 |

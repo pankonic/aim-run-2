@@ -2,7 +2,7 @@ import gdsfactory as gf
 import klayout.db as kdb
 import pytest
 
-from pdk.config import REPO_ROOT
+from aim_run2_pdk.config import REPO_ROOT
 
 
 def test_generic_pdk_gds_roundtrip():

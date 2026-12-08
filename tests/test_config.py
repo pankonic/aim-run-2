@@ -1,4 +1,4 @@
-from pdk.config import load_config
+from aim_run2_pdk.config import load_config
 
 
 def test_env_overrides_file(tmp_path, monkeypatch):

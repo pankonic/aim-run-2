@@ -63,3 +63,23 @@
     - GF+ AI assistant (ChipMonk) and cloud simulation are not used (ADR-0002 rule 1; the AI
       re-sends file contents to a hosted model); local DRC and licence checks are allowed;
     - Python stays 3.14 unless Worker Health fails on it; a 3.12 change needs a separate owner yes.
+
+## Amendment 2026-12-08 (OD-29, owner: "yes")
+12. Python changes from 3.14 to 3.12 (`requires-python = ">=3.12,<3.13"`) so that the GDSFactory+
+    worker runs (GF+ troubleshooting: "GDSFactory+ requires Python 3.12 (3.12.0 or newer, below
+    3.13)"; Worker Health failed on 3.14 although GF+'s own `uv pip list` and `uv lock --check`
+    succeeded). gdsfactory stays 9.51.0. Matches the Photonics ecosystem baseline (Python 3.12
+    primary). Done in T-M03-E7 with full regression (tests, geometry hashes, real-deck DRC).
+    Note: GF+ bundles an older uv (0.12.5) than the project's (0.13.x); lockfile changes made by
+    GF+ are reviewed before commit (rule 11).
+
+## Amendment 2026-12-08 (ADVISOR, under rule 11)
+13. GDSFactory+ manages its own entries in `pyproject.toml`: `gdsfactoryplus` in
+    `dependencies`, `[tool.uv]` `constraint-dependencies`/`override-dependencies`
+    (sax, kfnetlist, doroutes, circulax, gdsfactoryplus) and `required-environments`. They are
+    committed as GF+ writes them, so its Worker Health passes and it stops re-editing. This adds
+    about 72 packages to `.venv` (jax, gmsh, vtk, httpx, aiohttp, ...); no existing version
+    changed (ENGINEERING report). All sources are pypi.org; no credentials in the lock (ADVISOR
+    check). Project code never imports `gdsfactoryplus`/`gfp`/`jax` (guard test), so the
+    design remains plain gdsfactory + KLayout; GF+ stays an editor tool. Network-capable GF+
+    features remain governed by rule 11 (no AI, no cloud simulation).

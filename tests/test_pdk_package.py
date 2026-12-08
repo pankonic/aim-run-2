@@ -6,10 +6,10 @@ Most tests build the PDK from a FAKE level map (not foundry numbers); the last o
 import gdsfactory as gf
 import pytest
 
+from aim_run2_pdk import activate_pdk, build_pdk, get_pdk
+from aim_run2_pdk.config import load_config
 from layout.constraints import LayoutConstraints
 from layout.couplers import edge_coupler
-from pdk import activate_pdk, build_pdk, get_pdk
-from pdk.config import load_config
 from tests.conftest import _fake_constants
 
 FAKE_LEVELS = {  # level names the aliases would map to are not needed: the generic names are given directly
@@ -85,3 +85,15 @@ def test_get_pdk_is_cached_and_activates():
     assert activate_pdk() is first
     assert gf.get_active_pdk() is first
     assert first.name == "aim_thick_sin"
+
+
+def test_importing_the_package_never_needs_local_config_and_PDK_fails_clearly(monkeypatch):
+    import aim_run2_pdk
+
+    monkeypatch.setattr(aim_run2_pdk, "load_config", dict)
+    aim_run2_pdk.get_pdk.cache_clear()
+    try:
+        with pytest.raises(RuntimeError, match="AIM_PDK_ROOT"):
+            _ = aim_run2_pdk.PDK
+    finally:
+        aim_run2_pdk.get_pdk.cache_clear()

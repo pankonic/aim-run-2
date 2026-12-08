@@ -4,9 +4,9 @@ import gdsfactory as gf
 import klayout.db as kdb
 import pytest
 
+from aim_run2_pdk import build_pdk
 from layout.constraints import LayoutConstraints
 from layout.resonator import create_resonator
-from pdk import build_pdk
 from tests.conftest import _fake_constants
 
 LAYER = (41, 3)

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from pdk.config import load_config
+from aim_run2_pdk.config import load_config
 
 EXE = load_config().get("KLAYOUT_EXE")
 pytestmark = pytest.mark.skipif(not EXE, reason="KLAYOUT_EXE not set (config.local.toml or env)")

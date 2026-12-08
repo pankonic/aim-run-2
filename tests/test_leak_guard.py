@@ -3,7 +3,7 @@ import tomllib
 
 import pytest
 
-from pdk.config import REPO_ROOT
+from aim_run2_pdk.config import REPO_ROOT
 from tests import leak_scan
 from tests.leak_scan import find_leaks, scan_files
 

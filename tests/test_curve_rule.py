@@ -11,12 +11,12 @@ import gdsfactory as gf
 import klayout.db as kdb
 import pytest
 
+from aim_run2_pdk import build_pdk
+from aim_run2_pdk.config import REPO_ROOT, load_config
+from aim_run2_pdk.drc import curve_edge_metric
 from layout.constraints import LayoutConstraints, effective_curve_edge, get_constraints
 from layout.heaters import ring_heater
 from layout.resonator import create_resonator
-from pdk import build_pdk
-from pdk.config import REPO_ROOT, load_config
-from pdk.drc import curve_edge_metric
 from tests.conftest import _fake_constants
 
 KL = load_config().get("KLAYOUT_EXE")

@@ -3,9 +3,9 @@
 import gdsfactory as gf
 import pytest
 
-from pdk import build_pdk
-from pdk.config import load_config
-from pdk.layer_map import find_lyp, load_layer_map
+from aim_run2_pdk import build_pdk
+from aim_run2_pdk.config import load_config
+from aim_run2_pdk.layer_map import find_lyp, load_layer_map
 
 FAKE_LYP = """<?xml version="1.0" encoding="utf-8"?>
 <layer-properties>

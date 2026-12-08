@@ -1,15 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "aim-run-2"
 version = "0.0.0"
 description = "AIM Photonics run 2 thick-SiN PIC design (private research project)"
-requires-python = ">=3.14,<3.15"
-dependencies = ["gdsfactory==9.51.0"]
+requires-python = ">=3.12,<3.13"
+dependencies = ["gdsfactory==9.51.0", "gdsfactoryplus"]
+classifiers = ["Private :: Do Not Upload"]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
 
 [tool.uv]
-package = false
+package = true
+constraint-dependencies = [
+    # Managed by GDSFactory+: runtime SDK compatibility
+    "gdsfactoryplus>=2.2,<2.4",
+]
+required-environments = [
+    # Managed by GDSFactory+: required interpreter targets (windows-x86_64)
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+override-dependencies = ["sax>=0.18.2,<1.0.0", "kfnetlist>=0.2.0,<1.0.0", "doroutes>=1.2.0,<2.0.0", "circulax>=0.2.3,<1.0.0", "gdsfactoryplus>=2.2,<2.4,<3.0.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["aim_run2_pdk", "layout"]
+
+[tool.gdsfactoryplus.pdk]
+name = "aim_run2_pdk"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
@@ -17,3 +37,4 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+target-version = "py312"

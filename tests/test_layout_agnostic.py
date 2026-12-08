@@ -13,7 +13,7 @@ from layout.resonator import create_resonator
 
 LAYOUT = Path(__file__).resolve().parent.parent / "layout"
 FORBIDDEN = {
-    "pdk import": re.compile(r"^\s*(?:import|from)\s+pdk\b", re.MULTILINE),
+    "PDK package import": re.compile(r"^\s*(?:import|from)\s+(?:aim_run2_pdk|pdk)\b", re.MULTILINE),
     "AIM string": re.compile(r"AIM"),
     "AIM level name": re.compile(r"\b(?:ZNAM|SNAM|DIAM|HMAM|HVAM|HLAM|PAAM|TCAM|WGKOAM|METKOAM)\b"),
     "dicing-frame name": re.compile(r"diam", re.IGNORECASE),

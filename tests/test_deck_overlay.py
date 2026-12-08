@@ -3,10 +3,10 @@
 import gdsfactory as gf
 import pytest
 
+from aim_run2_pdk.config import load_config
+from aim_run2_pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
 from layout.heaters import ring_heater
 from layout.resonator import create_resonator
-from pdk.config import load_config
-from pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
 
 CFG = load_config()
 PDK = CFG.get("AIM_PDK_ROOT")
@@ -20,7 +20,7 @@ EDGE_BAND_XY = (-2.0, 4000.0)  # test value: starts left of the die edge, inside
 
 @pytest.fixture
 def active():
-    from pdk import activate_pdk
+    from aim_run2_pdk import activate_pdk
 
     try:
         activate_pdk()

@@ -8,6 +8,7 @@ from pathlib import Path
 import gdsfactory as gf
 from gdsfactory.routing.factories import support_nets
 
+from aim_run2_pdk.config import REPO_ROOT
 from layout.constraints import (
     ASSUMPTION_KEYS,
     CONSTRAINT_KEYS,
@@ -15,7 +16,6 @@ from layout.constraints import (
     Constraints,
     LayoutConstraints,
 )
-from pdk.config import REPO_ROOT
 
 DEFAULT_PATH = REPO_ROOT / ".local" / "rules.local.toml"
 

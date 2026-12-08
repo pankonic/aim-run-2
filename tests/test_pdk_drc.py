@@ -6,13 +6,13 @@ Layers are addressed by the generic names that the AIM PDK package maps (WG, HEA
 import gdsfactory as gf
 import pytest
 
+from aim_run2_pdk import activate_pdk
+from aim_run2_pdk.config import load_config
+from aim_run2_pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
+from aim_run2_pdk.layer_map import find_lyp, load_layer_map
 from layout.couplers import edge_coupler
 from layout.heaters import ring_heater
 from layout.resonator import create_resonator
-from pdk import activate_pdk
-from pdk.config import load_config
-from pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
-from pdk.layer_map import find_lyp, load_layer_map
 
 CFG = load_config()
 PDK = CFG.get("AIM_PDK_ROOT")

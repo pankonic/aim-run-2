@@ -8,19 +8,24 @@ from functools import cache
 
 import gdsfactory as gf
 
+from aim_run2_pdk.cells import build_cells
+from aim_run2_pdk.config import load_config
+from aim_run2_pdk.cross_section import build_cross_sections
+from aim_run2_pdk.layer_map import find_lyp, load_layer_map, make_layer_map
+from aim_run2_pdk.tech import (
+    CONNECTIVITY,
+    layer_transitions,
+    load_layout_constraints,
+    routing_strategies,
+)
 from layout.constraints import LayoutConstraints
-from pdk.cells import build_cells
-from pdk.config import load_config
-from pdk.cross_section import build_cross_sections
-from pdk.layer_map import find_lyp, load_layer_map, make_layer_map
-from pdk.tech import CONNECTIVITY, layer_transitions, load_layout_constraints, routing_strategies
 
 NAME = "aim_thick_sin"
 VERSION = "0.1.0"
 WG_WIDTH = 1.8  # published width (Helgason Methods); replaced after the 750 nm solver runs
 WG_BEND_RADIUS = 100.0  # assumed value: nominal bend radius recorded on the waveguide cross-section
 
-__all__ = ["activate_pdk", "build_pdk", "get_pdk"]
+__all__ = ["PDK", "activate_pdk", "build_pdk", "get_pdk"]
 
 
 def build_pdk(
@@ -66,3 +71,16 @@ def activate_pdk() -> gf.Pdk:
     pdk = get_pdk()
     pdk.activate()
     return pdk
+
+
+def __getattr__(name: str):
+    """`PDK` is built on first access (like gdsfactory's gpdk), so importing the package never needs the local files."""
+    if name == "PDK":
+        try:
+            return get_pdk()
+        except (RuntimeError, FileNotFoundError) as err:
+            raise RuntimeError(
+                "aim_run2_pdk.PDK needs the local setup: set AIM_PDK_ROOT (environment or config.local.toml) "
+                f"and provide .local/rules.local.toml. Original error: {err}"
+            ) from err
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -91,7 +91,7 @@ def scan_files(root, files, numbers, layer_pairs=frozenset(), skip=()):
             continue
         try:
             text = (root / f).read_text(encoding="utf-8")
-        except UnicodeDecodeError, OSError:
+        except (UnicodeDecodeError, OSError):
             continue
         hits = find_leaks(text, numbers, layer_pairs, code=f.endswith(".py"))
         if hits:
