@@ -8,7 +8,7 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (private remote `main` = `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | PROPOSED: plan requested |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS (plan approved 2026-12-08; pushes frozen, INC-0001) |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
 | M06 | Sweep plan (owner approval) | PROPOSED |
@@ -27,7 +27,8 @@ No milestone advances automatically.
 | T-M01-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-DOC-02 | DOCUMENTATION | VERIFIED 2026-12-08 | Keep canvas and file tree current with STATUS |
 | T-M02-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
-| T-M03-E1 | ENGINEERING | PROPOSED | Write `plans/M03.md` |
+| T-M03-E1 | ENGINEERING | APPROVED → IN_PROGRESS (local only) | Leak-guard extension first, then primitives |
+| INC-0001 | ADVISOR | OPEN | PDK values in pushed history (`c560acc`); pushes frozen; owner decision OD-20 |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables;
@@ -38,6 +39,7 @@ ADR-0005 device selection, buses, facet edges.
 |---|---|---|
 
 | OD-15b | Foundry export procedure: no procedure in the PDK documents; supplied macro needs SiEPIC-Tools and appears broken | Owner asks AIM before M09 |
+| OD-20 | INC-0001 remediation: A = rewrite history and force-push to remove two PDK values; B = accept and document | A (cheap now, owner-only repo; owner earlier said PDK values must never be committed) |
 | OD-17 | PDK documents carry DoD Distribution Statement F ("further dissemination only as directed by AFRL/RYDI"). Does the owner's authorization to process them with Claude (Anthropic) satisfy that restriction? | Owner confirms with AIM or the institution's export-control office; see ADR-0002 |
 
 ## Resolved owner decisions (2026-12-08)

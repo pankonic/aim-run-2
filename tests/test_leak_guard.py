@@ -1,0 +1,49 @@
+import subprocess
+import tomllib
+
+import pytest
+
+from layout.config import REPO_ROOT
+from tests.leak_scan import find_leaks
+
+RULES = REPO_ROOT / ".local" / "rules.local.toml"
+# CLAUDE.md is owner-authored governance text (it quotes the die area and rule names); scanned files are ADVISOR/ENGINEERING records and code.
+SKIP_FILES = ("uv.lock", "tests/leak_scan.py", "tests/test_leak_guard.py", "CLAUDE.md")
+
+
+def test_scanner_negative_cases():
+    nums = {0.4, 5.0, 3.0}
+    assert find_leaks("min width 0.4 µm", nums)  # unit
+    assert find_leaks("the enclosure is 7", nums)  # keyword
+    assert find_leaks("GF999 value 7", nums)  # rule ID
+    assert find_leaks("layers 12/34", set(), {(12, 34)})  # layer pair
+    assert not find_leaks("tip width 0.2 µm", {0.2})  # owner value allowed with its unit
+    assert not find_leaks(
+        "end margin 100 µm", {100.0}
+    )  # owner margin allowed only on a margin line
+    assert find_leaks("enclosure 0.37", {0.37})  # decimal near keyword
+    assert find_leaks("tip width 0.2 nm", {0.2})  # allowlist is unit-specific
+    assert not find_leaks("n_g 3 and 2 items", nums)  # bare number, no context
+    assert not find_leaks("gap 0.4 µm (Z p3)", nums)  # published citation exempt
+
+
+@pytest.mark.skipif(not RULES.is_file(), reason="no .local/rules.local.toml (local foundry values)")
+def test_no_foundry_numbers_in_tracked_files():
+    data = tomllib.loads(RULES.read_text(encoding="utf-8"))
+    numbers = {float(v) for v in data["numbers"].values()}
+    pairs = {tuple(v) for v in data["layers"].values()}
+    files = subprocess.run(
+        ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    bad = {}
+    for f in files:
+        if f.endswith(SKIP_FILES):
+            continue
+        try:
+            text = (REPO_ROOT / f).read_text(encoding="utf-8")
+        except UnicodeDecodeError, OSError:
+            continue
+        hits = find_leaks(text, numbers, pairs)
+        if hits:
+            bad[f] = hits  # line numbers and reasons only, never the values
+    assert not bad, bad
