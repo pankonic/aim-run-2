@@ -34,7 +34,7 @@ from layout.layers import levels
 END_MARGIN = (
     100.0  # owner value: end margin of the facet slots at the top and the bottom of the die (um)
 )
-BLOCK_SEPARATION = 40.0  # assumed value: free vertical distance between two blocks (um)
+BLOCK_SEPARATION = 20.0  # assumed value: free vertical distance between two blocks (um)
 ROUND_SLACK = 1e-9  # floating-point slack when rounding up to a slot line
 PROBE_KEEPOUT = 30.0  # assumed value: free distance around every probe pad (um)
 
@@ -154,7 +154,7 @@ def rings_block(specs: list[tuple[str, dict]], row: str) -> Block:
 
 
 def lines_block(lines: list[dict], row: str) -> Block:
-    """Test lines from the left to the right facet: one slot per side for a line, two more on the right for a serpentine's rise."""
+    """Test lines from the left to the right facet: one slot per side for each line; a loss meander also reserves the slot rows its teeth reach."""
     body, recs = test_band.lines_component(lines)
     c = gf.Component(f"block_lines_{row}_{next(_IDS)}")
     c << body
@@ -201,13 +201,11 @@ def lines_block(lines: list[dict], row: str) -> Block:
 
 def stack(blocks: list[Block], name: str) -> tuple[gf.Component, list[dict]]:
     """Stack blocks from the bottom, each moved up by a multiple of the slot pitch; returns the die and the shifted facet records."""
-    die = gf.Component(name)
     cursor = END_MARGIN
     placed = []
     for b in blocks:
         lines_up = math.ceil((cursor - b.y_min) / SLOT_PITCH - ROUND_SLACK)
         shift = lines_up * SLOT_PITCH
-        (die << b.component).dmove((0, shift))
         b.detail["shift"] = shift
         b.detail["y_range"] = (b.y_min + shift, b.y_max + shift)
         b.detail["boxes_die"] = [
@@ -220,6 +218,11 @@ def stack(blocks: list[Block], name: str) -> tuple[gf.Component, list[dict]]:
         raise ValueError(
             f"the blocks need {top:.0f} um of height, the die allows {DIE_HEIGHT - END_MARGIN:.0f} um"
         )
+    die = gf.Component(
+        name
+    )  # created after the height check, so a failed attempt leaves no cell of this name
+    for b in placed:
+        (die << b.component).dmove((0, b.detail["shift"]))
     records = []
     for b in placed:
         for r in b.records:
@@ -296,9 +299,14 @@ def _author(family: str) -> str:
     return family.split("_")[0]
 
 
+ROUNDING_SHARE = [
+    0.5
+]  # assumed value: expected share of a slot pitch lost when a block moves up to the slot grid (1.0 is the worst case)
+
+
 def _step(table: dict, family: str, n: int) -> float:
-    """Height a row of `n` devices takes: its pitch, the separation and the move to the next slot-grid line."""
-    return table[family][n] + BLOCK_SEPARATION + SLOT_PITCH
+    """Height a row of `n` devices takes: its pitch, the separation and the expected move to the next slot-grid line."""
+    return table[family][n] + BLOCK_SEPARATION + ROUNDING_SHARE[0] * SLOT_PITCH
 
 
 def _slots(family: str, n: int) -> int:
@@ -411,13 +419,25 @@ def free_budget(tests: list[Block]) -> tuple[float, int]:
 
 
 def build_die(name: str, variant: dict, out_dir: Path) -> dict:
-    """Plan, build, stack, read back and write one die; returns the report (placed devices per family, slots, heights, checks)."""
+    """Plan, build, stack, read back and write one die; returns the report (placed devices per family, slots, heights, checks).
+
+    The plan first assumes the expected loss when blocks move up to the slot grid; when the built blocks do not fit it is repeated with
+    the worst case.
+    """
     table = capacity(out_dir)
     tests = test_blocks(variant)
     free_height, free_slots = free_budget(tests)
-    rows = plan(variant, table, free_height, free_slots)
-    duals = [dual_block(r["family"], r["n"], str(i + 1)) for i, r in enumerate(rows)]
-    die, records = stack(duals + tests, name)
+    for share in (0.5, 1.0):
+        ROUNDING_SHARE[0] = share
+        rows = plan(variant, table, free_height, free_slots)
+        duals = [dual_block(r["family"], r["n"], str(i + 1)) for i, r in enumerate(rows)]
+        try:
+            die, records = stack(duals + tests, name)
+            break
+        except ValueError:
+            if share == 1.0:
+                raise
+    ROUNDING_SHARE[0] = 0.5
     parts = sum(b.count * FAMILIES[b.family][0].parts for b in duals)
     parts += sum(b.count * (2 if b.kind == "rings" else 1) for b in tests)
     check = readback(

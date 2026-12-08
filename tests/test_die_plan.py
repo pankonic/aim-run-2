@@ -16,7 +16,7 @@ VARIANT = {
 
 
 def heights(rows):
-    return sum(TABLE[r["family"]][r["n"]] + die.BLOCK_SEPARATION + die.SLOT_PITCH for r in rows)
+    return sum(die._step(TABLE, r["family"], r["n"]) for r in rows)
 
 
 def counts(rows):

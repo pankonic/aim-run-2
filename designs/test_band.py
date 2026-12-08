@@ -1,4 +1,4 @@
-"""Test structures of the test band: lines (straight-throughs, metal-crossing lines, serpentines) and single rings.
+"""Test structures of the test band: lines (straight-throughs, metal-crossing lines, loss meanders) and single rings.
 
 Every line runs from a facet coupler on the left die edge to one on the right edge; rings are single-bus devices placed in rows by
 `designs.rows`. All values are labeled: assumed unless a published or simulated source is named.
@@ -40,13 +40,13 @@ OVERHANG = 50.0  # assumed value: bus length beyond the ring
 BEND_RADIUS = 60.0  # assumed value: Euler transition radius of the pulley buses
 CROSSING_PITCH_EXTRA = 3.0  # assumed value: metal strip pitch above width plus space (um)
 CROSSING_OVERSHOOT = 15.0  # assumed value: strip length beyond each bus edge (um)
-SERPENTINE_RISE = (
-    SLOT_PITCH * 1.5
-)  # one U-turn rises one and a half slot pitches: two turns end three slots higher
-SERPENTINE_LEGS = (
-    2000.0,
-    4000.0,
-)  # assumed value: length of the long leg of the two loss structures (um)
+MEANDER_AMPLITUDES = (
+    130.0,
+    380.0,
+)  # assumed value: height of the teeth of the two loss meanders (um)
+MEANDER_TEETH = 6  # assumed value: teeth per meander (the same bend count for both lengths)
+MEANDER_FLAT = 40.0  # assumed value: flat top of a tooth (um)
+MEANDER_CLEAR = 20.0  # assumed value: free height above a meander before the next line (um)
 STRIP_COUNTS = (
     10,
     20,
@@ -169,12 +169,11 @@ def calibration_set() -> list[tuple[str, dict]]:
 
 
 def line_blocks_spec() -> list[dict]:
-    """Straight-throughs, metal-crossing lines and loss serpentines as lines from the left to the right facet."""
+    """Straight-throughs, metal-crossing lines and loss meanders as lines from the left to the right facet."""
     lines = [{"name": f"straight_{i + 1}", "kind": "straight"} for i in range(2)]
     lines += [{"name": f"crossings_{n}", "kind": "crossings", "count": n} for n in STRIP_COUNTS]
     lines += [
-        {"name": f"loss_{int(length)}", "kind": "serpentine", "leg": length}
-        for length in SERPENTINE_LEGS
+        {"name": f"loss_{int(a)}", "kind": "meander", "amplitude": a} for a in MEANDER_AMPLITUDES
     ]
     return lines
 
@@ -202,49 +201,52 @@ def metal_strips(c: gf.Component, x_centre: float, y: float, count: int) -> None
         x += pitch
 
 
-def serpentine(leg: float, x0: float, x1: float, y0: float) -> tuple[gf.Component, float]:
-    """East leg, a left U-turn, a west leg, a right U-turn and an east leg; returns the component and the height of the right end above y0."""
+def meander(amplitude: float, x0: float, x1: float, y0: float) -> gf.Component:
+    """Square-wave loss line from x0 to x1 at baseline y0: flat run, `MEANDER_TEETH` teeth of the given height, flat run (same bend count for every height)."""
     wg = levels()["wg"]
-    r = SERPENTINE_RISE / (
-        2.2012
-    )  # rise of a 180-degree Euler turn is 2.2012 times its radius parameter
+    radius = BEND_RADIUS
     step = effective_curve_edge()
-    npts = math.ceil(math.pi * r * 1.2 / step) + 1
-    up = gf.path.euler(radius=r, angle=180, npoints=npts)
-    down = gf.path.euler(radius=r, angle=-180, npoints=npts)
-    total = x1 - x0
-    # net east travel: first + third - second = total; the west leg is `leg`, the others share the rest
-    first = (total + leg) / 2
-    path = (
-        gf.path.straight(length=first)
-        + up
+    npts = math.ceil(math.pi * radius / 2 / step) + 1
+    left = gf.path.euler(radius=radius, angle=90, use_eff=True, npoints=npts)
+    right = gf.path.euler(radius=radius, angle=-90, use_eff=True, npoints=npts)
+    leg = amplitude - 2 * radius
+    if leg < 0:
+        raise ValueError("the meander amplitude is below two bend radii")
+    tooth = (
+        left
         + gf.path.straight(length=leg)
-        + down
-        + gf.path.straight(length=first)
+        + right
+        + gf.path.straight(length=MEANDER_FLAT)
+        + right
+        + gf.path.straight(length=leg)
+        + left
     )
+    tooth_span = 4 * radius + MEANDER_FLAT
+    flat = ((x1 - x0) - MEANDER_TEETH * tooth_span) / 2
+    if flat <= 0:
+        raise ValueError("the meander teeth do not fit between the facets")
+    path = gf.path.straight(length=flat)
+    for _ in range(MEANDER_TEETH):
+        path = path + tooth
+    path = path + gf.path.straight(length=flat)
     xs = gf.cross_section.cross_section(width=BUS_WIDTH, layer=wg)
     c = gf.Component()
-    ref = c << path.extrude(xs)
-    ref.dmove((x0, y0))
-    rise = float(path.points[-1][1] - path.points[0][1])
-    return c, rise
+    (c << path.extrude(xs)).dmove((x0, y0))
+    return c
 
 
 def lines_component(lines: list[dict]) -> tuple[gf.Component, list[dict]]:
-    """Stack the lines at the slot pitch (one slot per side each, the serpentines reserve three); returns the component and line records."""
+    """Stack the lines at the slot pitch (a meander takes the whole slot rows its teeth reach); returns the component and line records."""
     tip = _coupler_tip()
     x0, x1 = tip, DIE_WIDTH - tip
     wg = levels()["wg"]
     c = gf.Component()
     records, y = [], 0.0
     for spec in lines:
-        if spec["kind"] == "serpentine":
-            sub, rise = serpentine(spec["leg"], x0, x1, y)
-            c << sub
-            records.append(
-                {**spec, "y_left": y, "y_right": y + round(rise / SLOT_PITCH) * SLOT_PITCH}
-            )
-            y += 4 * SLOT_PITCH
+        if spec["kind"] == "meander":
+            c << meander(spec["amplitude"], x0, x1, y)
+            records.append({**spec, "y_left": y, "y_right": y})
+            y += math.ceil((spec["amplitude"] + MEANDER_CLEAR) / SLOT_PITCH) * SLOT_PITCH
             continue
         straight_bus(c, x0, x1, y, BUS_WIDTH, wg)
         if spec["kind"] == "crossings":
