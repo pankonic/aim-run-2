@@ -12,6 +12,7 @@
 | Foundry PDK, design guides, DRC deck, macros, frame GDS, waiver template | `PDK/` | Yes | APPROVED by owner |
 | Research papers (Zhu et al.; Helgason et al.) | `Papers/` | Yes | APPROVED by ADVISOR: published, public DOIs, owner directed designs from both papers. Owner may revoke. |
 | Previous-run code and images | `Previous Run/` | Yes, read and check only; never imported or executed as a dependency | APPROVED by owner 2026-12-08 ("yes that is fine just check not import") |
+| Owner MATLAB simulation code and results | `Simulation/` | Yes (owner supplied it for this project, 2026-12-08); read and check; not imported into repo code; running it needs OD-24 | APPROVED by owner supply; not PDK-derived as far as known (ENGINEERING confirms in T-M03-E2) |
 | Owner email rule amendment | `PDK/amendments/` (text file, dated 2026-11-30) | Yes (same class as PDK; never committed) | APPROVED: supplied by owner 2026-12-08 inside the authorized `PDK/` folder |
 
 ## Distribution restriction (found 2026-12-08; OD-17 resolved: owner confirmed "yes", 2026-12-08)

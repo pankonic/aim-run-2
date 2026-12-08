@@ -29,9 +29,10 @@ No milestone advances automatically.
 | T-M02-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-M03-E1 | ENGINEERING | APPROVED → IN_PROGRESS (local only) | Leak-guard extension first, then primitives |
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old SHA reachable on GitHub by hash (OD-23) |
-| T-INC-0001-E1 | ENGINEERING | VERIFIED (remote `527882e`); local cleanup in progress | Prune old objects, delete bundle, identity guard test |
+| T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
-| T-TOOL-01 | ENGINEERING | APPROVED | Install SiEPIC-Tools in desktop KLayout after T-INC-0001-E1 |
+| T-TOOL-01 | ENGINEERING | BLOCKED (permission check denied the salt install) | Owner installs via KLayout GUI or approves in the Engineering session; ENGINEERING then verifies |
+| T-M03-E2 | ENGINEERING | APPROVED | Read-only audit of owner `Simulation/` MATLAB; running it waits for OD-24 |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables;
@@ -42,6 +43,7 @@ labeling.
 | ID | Question | ADVISOR recommendation |
 |---|---|---|
 
+| OD-24 | Use the owner's MATLAB FEM solver (`Simulation/`) as the project's simulation tool (run at 750 nm with `matlab -batch`, results as design inputs), instead of or alongside femwell? | Yes: it already matches published FSRs within ~1%; keep femwell only as an optional cross-check |
 | OD-23 | Ask GitHub Support to purge the dangling leaked commit `c560acc` from the private repo? | Optional; low risk (private, owner-only). Owner files the request if wanted |
 
 ## Resolved owner decisions (2026-12-08)
