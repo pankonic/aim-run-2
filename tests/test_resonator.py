@@ -6,6 +6,7 @@ import pytest
 
 from layout.resonator import create_resonator
 from pdk.activate import activate_pdk
+from tests.conftest import _fake_constants
 
 LAYER = (41, 3)
 RADIUS = 87.0
@@ -23,15 +24,15 @@ def _region(comp, tmp_path, name="r", layer=LAYER):
 
 
 @pytest.mark.parametrize("kind,length", [("ring", 0.0), ("racetrack", STRAIGHT)])
-def test_closed_single_polygon_with_one_hole(fake_rules, tmp_path, kind, length):
-    c = create_resonator(fake_rules, kind, RADIUS, WIDTH_UM, length, layer=LAYER)
+def test_closed_single_polygon_with_one_hole(tmp_path, kind, length):
+    c = create_resonator(kind, RADIUS, WIDTH_UM, length, layer=LAYER)
     _, r = _region(c, tmp_path)
     assert r.count() == 1
     assert next(iter(r.each())).holes() == 1
 
 
-def test_ring_measured_radii_and_width(fake_rules, tmp_path):
-    c = create_resonator(fake_rules, "ring", RADIUS, WIDTH_UM, layer=LAYER)
+def test_ring_measured_radii_and_width(tmp_path):
+    c = create_resonator("ring", RADIUS, WIDTH_UM, layer=LAYER)
     ly, r = _region(c, tmp_path)
     dbu = ly.dbu
     poly = next(iter(r.each()))
@@ -44,8 +45,8 @@ def test_ring_measured_radii_and_width(fake_rules, tmp_path):
     assert hole_box.width() == hole_box.height()
 
 
-def test_racetrack_measured_geometry(fake_rules, tmp_path):
-    c = create_resonator(fake_rules, "racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
+def test_racetrack_measured_geometry(tmp_path):
+    c = create_resonator("racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
     ly, r = _region(c, tmp_path)
     dbu = ly.dbu
     poly = next(iter(r.each()))
@@ -59,8 +60,8 @@ def test_racetrack_measured_geometry(fake_rules, tmp_path):
 
 
 @pytest.mark.parametrize("kind,length", [("ring", 0.0), ("racetrack", STRAIGHT)])
-def test_centreline_length_and_area(fake_rules, tmp_path, kind, length):
-    c = create_resonator(fake_rules, kind, RADIUS, WIDTH_UM, length, layer=LAYER)
+def test_centreline_length_and_area(tmp_path, kind, length):
+    c = create_resonator(kind, RADIUS, WIDTH_UM, length, layer=LAYER)
     expected = 2 * math.pi * RADIUS + 2 * length
     assert c.info["centreline_length"] == pytest.approx(expected)
     ly, r = _region(c, tmp_path)
@@ -70,8 +71,8 @@ def test_centreline_length_and_area(fake_rules, tmp_path, kind, length):
     )  # polygon area equals width times centreline length
 
 
-def test_metadata_and_anchors(fake_rules):
-    c = create_resonator(fake_rules, "racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
+def test_metadata_and_anchors():
+    c = create_resonator("racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
     for key, value in (
         ("kind", "racetrack"),
         ("radius", RADIUS),
@@ -86,28 +87,34 @@ def test_metadata_and_anchors(fake_rules):
     assert list(c.info["bend_centre_left"]) == pytest.approx([-STRAIGHT / 2, 0.0])
 
 
-def test_deterministic(fake_rules, tmp_path):
-    a = create_resonator(fake_rules, "racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
-    b = create_resonator(fake_rules, "racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
+def test_deterministic(tmp_path):
+    a = create_resonator("racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
+    b = create_resonator("racetrack", RADIUS, WIDTH_UM, STRAIGHT, layer=LAYER)
     assert a.name == b.name
     _, ra = _region(a, tmp_path, "a")
     _, rb = _region(b, tmp_path, "b")
     assert (ra ^ rb).is_empty()
 
 
-def test_default_layer_is_active_pdk_waveguide_layer(fake_rules, tmp_path):
-    activate_pdk({"WGX": LAYER, "HX": (42, 3)}, wg_layer="WGX", metal_layers={"heater": "HX"})
+def test_default_layer_is_active_pdk_waveguide_layer(tmp_path):
+    activate_pdk(
+        {"WGX": LAYER, "HX": (42, 3)},
+        wg_layer="WGX",
+        metal_layers={"heater": "HX"},
+        aliases={"WG": "WGX"},
+        constants=_fake_constants(),
+    )
     try:
-        c = create_resonator(fake_rules, "ring", RADIUS, WIDTH_UM)
+        c = create_resonator("ring", RADIUS, WIDTH_UM)
         _, r = _region(c, tmp_path)
         assert r.count() == 1
     finally:
         gf.gpdk.PDK.activate()
 
 
-def test_custom_not_implemented(fake_rules):
+def test_custom_not_implemented():
     with pytest.raises(NotImplementedError):
-        create_resonator(fake_rules, "custom", RADIUS, WIDTH_UM, layer=LAYER)
+        create_resonator("custom", RADIUS, WIDTH_UM, layer=LAYER)
 
 
 @pytest.mark.parametrize(
@@ -125,7 +132,7 @@ def test_custom_not_implemented(fake_rules):
         {"kind": "racetrack", "straight_length": -STRAIGHT},
     ],
 )
-def test_validation(fake_rules, kw):
+def test_validation(kw):
     args = {
         "kind": "ring",
         "radius": RADIUS,
@@ -135,4 +142,4 @@ def test_validation(fake_rules, kw):
         **kw,
     }
     with pytest.raises(ValueError):
-        create_resonator(fake_rules, **args)
+        create_resonator(**args)

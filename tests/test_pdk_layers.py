@@ -3,8 +3,8 @@
 import gdsfactory as gf
 import pytest
 
-from layout.config import load_config
 from pdk.activate import activate_pdk
+from pdk.config import load_config
 from pdk.layers import find_lyp, load_layer_map
 
 FAKE_LYP = """<?xml version="1.0" encoding="utf-8"?>

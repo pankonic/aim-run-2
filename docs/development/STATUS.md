@@ -8,7 +8,7 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (closing commit `e5b4f68` after the INC-0001 rewrite; was `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner pushed `ed25ed9`; B3 resonator (T-M03-E3) in progress by ENGINEERING; solver runs (T-M03-E2) next; parallel subagents await owner authorization in the Engineering session; Part D femwell replaced by MATLAB (OD-24) |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner pushed `ed25ed9`; B3 resonator pushed `4bb1b5b`; T-M03-E4 PDK-agnostic refactor in progress; solver runs (T-M03-E2) next; parallel subagents await owner authorization in the Engineering session; Part D femwell replaced by MATLAB (OD-24) |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
 | M06 | Sweep plan (owner approval) | PROPOSED |
@@ -31,7 +31,8 @@ No milestone advances automatically.
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
-| T-M03-E3 | ENGINEERING | APPROVED | `layout/resonator.py`: ring + racetrack (custom reserved), ADR-0007 |
+| T-M03-E4 | ENGINEERING | APPROVED | `layout/` PDK-agnostic: generic constraints, no `pdk` import (ADR-0008) |
+| T-M03-E3 | ENGINEERING | DONE, pushed `4bb1b5b` (ADVISOR scan clean; milestone review pending) | `layout/resonator.py` ring + racetrack; moves to generic constraints in T-M03-E4 |
 | T-TOOL-01 | ENGINEERING | VERIFIED 2026-12-08 | SiEPIC-Tools 0.5.31; batch import OK; M01 DRC smoke unchanged; import makes one version-check GET to api.github.com (no design data, ADVISOR read source) |
 | T-M03-E2 | ENGINEERING | Audit VERIFIED; phase 2 APPROVED | 750 nm MATLAB runs (plan run list first; >2 h needs ADVISOR); ring-ring 735 MHz definition check |
 

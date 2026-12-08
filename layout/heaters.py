@@ -4,7 +4,7 @@ import math
 
 import gdsfactory as gf
 
-from pdk.rules import Assumptions, Rules
+from layout.constraints import Assumptions, Constraints, get_assumptions, get_constraints
 
 LEAD_DIRECTIONS = (
     "up",
@@ -37,7 +37,17 @@ def _opening_geometry(radius: float, pad_pitch: float) -> tuple[float, float]:
 
 
 def _validate(
-    rules, a, radius, ring_width, w, ps, pp, vp, via_array, pad_clearance, lead_direction
+    rules: Constraints,
+    a: Assumptions,
+    radius,
+    ring_width,
+    w,
+    ps,
+    pp,
+    vp,
+    via_array,
+    pad_clearance,
+    lead_direction,
 ):
     if lead_direction not in LEAD_DIRECTIONS:
         raise ValueError(f"lead_direction must be one of {LEAD_DIRECTIONS}")
@@ -160,8 +170,6 @@ def _ring_heater_cell(
 
 
 def ring_heater(
-    rules: Rules,
-    assumed: Assumptions,
     layers: dict,
     radius: float,
     ring_width: float,
@@ -173,15 +181,20 @@ def ring_heater(
     heater_width: float | None = None,
     pad_size: float | None = None,
     pad_pitch: float | None = None,
+    *,
+    constraints: Constraints | None = None,
+    assumptions: Assumptions | None = None,
 ) -> gf.Component:
     """Two-terminal heater over a ring of centerline `radius` and width `ring_width`.
 
     `layers` maps 'heater', 'via', 'line', 'opening' to layer specs. The heater arc is open on the lead side; both leads run straight
     up (or down), fan out at 45 degrees if the arc opening is narrower than the pad pitch, and end in via arrays under line-level pads
     with an opening. Ports e1 (left) and e2 (right) sit on the pad edges. Pad size, pitch, heater width, via pitch, margins and
-    clearance are ASSUMED values (recorded in metadata). Rule values are checked here, not stored in the cached cell.
+    clearance are ASSUMED values (recorded in metadata); constraints and assumptions come from the active PDK unless overridden. Constraint values are checked here, not stored in the cached cell.
     The caller must keep the lead side away from buses and other rings and inside the die keep-outs.
     """
+    rules = get_constraints(constraints)
+    assumed = get_assumptions(assumptions)
     w = heater_width if heater_width is not None else assumed.heater_width
     ps = pad_size if pad_size is not None else assumed.pad_size
     pp = pad_pitch if pad_pitch is not None else assumed.pad_pitch

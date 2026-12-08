@@ -1,9 +1,11 @@
 """Shared fixtures. Every number here is FAKE test data, deliberately not a foundry value."""
 
+from dataclasses import asdict
+
 import gdsfactory as gf
 import pytest
 
-from pdk.rules import Assumptions, Rules
+from layout.constraints import Assumptions, Constraints, LayoutConstraints
 
 FAKE_LAYERS = {
     "WG": (11, 3),
@@ -15,14 +17,22 @@ FAKE_LAYERS = {
 }
 
 
-@pytest.fixture(scope="session", autouse=True)
+def _fake_constants() -> dict:
+    return {**asdict(_make_constraints()), **asdict(_make_assumptions())}
+
+
+@pytest.fixture(scope="session")
 def _generic_pdk():
-    gf.gpdk.PDK.activate()
+    """Generic GDSFactory PDK carrying the fake constraint and assumption values in its constants."""
+    pdk = gf.gpdk.get_generic_pdk().model_copy(
+        update={"constants": LayoutConstraints(**_fake_constants()), "name": "generic_fake"}
+    )
+    pdk.activate()
+    return pdk
 
 
-@pytest.fixture
-def fake_rules() -> Rules:
-    return Rules(
+def _make_constraints() -> Constraints:
+    return Constraints(
         wg_min_width=0.17,
         wg_min_space=0.23,
         wg_rec_space=0.43,
@@ -36,9 +46,9 @@ def fake_rules() -> Rules:
         line_min_width=1.7,
         line_min_space=1.3,
         line_min_area=4.2,
-        to_diam=5.7,
-        diam_overlap_min=4.3,
-        diam_overlap_max=16.0,
+        wg_to_dicing=5.7,
+        dicing_overlap_min=4.3,
+        dicing_overlap_max=16.0,
         opening_min_width=38.0,
         opening_space=26.0,
         opening_min_area=1500.0,
@@ -47,8 +57,7 @@ def fake_rules() -> Rules:
     )
 
 
-@pytest.fixture
-def fake_assumed() -> Assumptions:
+def _make_assumptions() -> Assumptions:
     return Assumptions(
         pad_size=84.0,
         pad_pitch=156.0,
@@ -57,5 +66,21 @@ def fake_assumed() -> Assumptions:
         via_pitch=1.1,
         patch_margin=0.7,
         facet_overlap=9.0,
-        diam_overlap_margin=2.0,
+        dicing_overlap_margin=2.0,
     )
+
+
+@pytest.fixture
+def fake_rules() -> Constraints:
+    return _make_constraints()
+
+
+@pytest.fixture
+def fake_assumed() -> Assumptions:
+    return _make_assumptions()
+
+
+@pytest.fixture(autouse=True)
+def _activate_fake_pdk(_generic_pdk):
+    """Every test starts with the generic PDK (fake constants) active, whatever a previous test activated."""
+    _generic_pdk.activate()

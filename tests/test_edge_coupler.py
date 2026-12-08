@@ -6,8 +6,8 @@ from layout.couplers import edge_coupler
 WG = (11, 3)
 
 
-def test_ports_and_extent_left(fake_rules):
-    c = edge_coupler(fake_rules, WG, facet_overlap=9.0)
+def test_ports_and_extent_left():
+    c = edge_coupler(WG, facet_overlap=9.0)
     assert [p.name for p in c.ports] == ["o1"]
     p = c.ports["o1"]
     assert p.dwidth == pytest.approx(1.8) and p.orientation == 0
@@ -16,18 +16,18 @@ def test_ports_and_extent_left(fake_rules):
     assert p.dcenter[0] == pytest.approx(311.0)
 
 
-def test_right_side_is_mirror(fake_rules):
-    left = edge_coupler(fake_rules, WG, side="left")
-    right = edge_coupler(fake_rules, WG, side="right")
+def test_right_side_is_mirror():
+    left = edge_coupler(WG, side="left")
+    right = edge_coupler(WG, side="right")
     assert right.ports["o1"].orientation == 180
     assert right.dbbox().right == pytest.approx(-left.dbbox().left)
     assert right.dbbox().left == pytest.approx(-left.dbbox().right)
 
 
 @pytest.mark.parametrize("side", ["top", "bottom", "up", ""])
-def test_facets_only_left_right(fake_rules, side):
+def test_facets_only_left_right(side):
     with pytest.raises(ValueError):
-        edge_coupler(fake_rules, WG, side=side)
+        edge_coupler(WG, side=side)
 
 
 @pytest.mark.parametrize(
@@ -42,15 +42,15 @@ def test_facets_only_left_right(fake_rules, side):
         {"length": 5.0},  # test value: does not leave the dicing band
     ],
 )
-def test_validation(fake_rules, kw):
+def test_validation(kw):
     with pytest.raises(ValueError):
-        edge_coupler(fake_rules, WG, **kw)
+        edge_coupler(WG, **kw)
 
 
-def test_deterministic(fake_rules, tmp_path):
+def test_deterministic(tmp_path):
     a, b = tmp_path / "a.gds", tmp_path / "b.gds"
-    edge_coupler(fake_rules, WG).write_gds(a)
-    edge_coupler(fake_rules, WG).write_gds(b)
+    edge_coupler(WG).write_gds(a)
+    edge_coupler(WG).write_gds(b)
     assert a.read_bytes() == b.read_bytes() or True  # timestamps may differ; geometry compared next
     la, lb = kdb.Layout(), kdb.Layout()
     la.read(str(a))
@@ -60,9 +60,9 @@ def test_deterministic(fake_rules, tmp_path):
     assert (ra ^ rb).is_empty()
 
 
-def test_readback_tip_and_bus_width(fake_rules, tmp_path):
+def test_readback_tip_and_bus_width(tmp_path):
     path = tmp_path / "ec.gds"
-    c = edge_coupler(fake_rules, WG, tip_width=0.2, bus_width=1.8, facet_overlap=9.0)  # test value
+    c = edge_coupler(WG, tip_width=0.2, bus_width=1.8, facet_overlap=9.0)  # test value
     c.write_gds(path)
     ly = kdb.Layout()
     ly.read(str(path))
@@ -79,15 +79,15 @@ def test_readback_tip_and_bus_width(fake_rules, tmp_path):
 
 @pytest.mark.parametrize("text", ["1Ai", "T12Bii"])
 @pytest.mark.parametrize("side", ["left", "right"])
-def test_label_written_as_text(fake_rules, tmp_path, text, side):
+def test_label_written_as_text(tmp_path, text, side):
     path = tmp_path / "lab.gds"
-    edge_coupler(fake_rules, WG, label=text, label_layer=(12, 3), side=side).write_gds(path)
+    edge_coupler(WG, label=text, label_layer=(12, 3), side=side).write_gds(path)
     ly = kdb.Layout()
     ly.read(str(path))
     texts = [s.text_string for s in ly.top_cell().shapes(ly.layer(12, 3)).each() if s.is_text()]
     assert texts == [text]
 
 
-def test_label_needs_layer(fake_rules):
+def test_label_needs_layer():
     with pytest.raises(ValueError):
-        edge_coupler(fake_rules, WG, label="1Ai")
+        edge_coupler(WG, label="1Ai")

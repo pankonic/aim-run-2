@@ -2,19 +2,19 @@
 
 import gdsfactory as gf
 
-from pdk.rules import Rules
+from layout.constraints import Assumptions, Constraints, get_assumptions, get_constraints
 
 SIDES = ("left", "right")
 
 
 def _validate(
-    rules: Rules,
+    rules: Constraints,
     tip_width: float,
     length: float,
     bus_width: float,
     access_length: float,
     facet_overlap: float,
-    diam_margin: float,
+    dicing_margin: float,
     side: str,
 ):
     if side not in SIDES:
@@ -27,7 +27,7 @@ def _validate(
         raise ValueError("tip_width is below the waveguide minimum width")
     if bus_width < tip_width:
         raise ValueError("bus_width must be >= tip_width")
-    lo, hi = rules.diam_overlap_min + diam_margin, rules.diam_overlap_max - diam_margin
+    lo, hi = rules.dicing_overlap_min + dicing_margin, rules.dicing_overlap_max - dicing_margin
     if not lo <= facet_overlap <= hi:
         raise ValueError("facet_overlap is outside the permitted dicing-band overlap minus margin")
     if length <= facet_overlap:
@@ -76,27 +76,34 @@ def _edge_coupler_cell(
 
 
 def edge_coupler(
-    rules: Rules,
     layer: gf.typings.LayerSpec,
     tip_width: float = 0.2,  # owner value
     length: float = 300.0,
     bus_width: float = 1.8,
     access_length: float = 20.0,
-    facet_overlap: float = 10.0,  # assumed value
-    diam_margin: float = 3.0,
+    facet_overlap: float | None = None,
+    dicing_margin: float | None = None,
     side: str = "left",
     label: str = "",
     label_layer: gf.typings.LayerSpec | None = None,
     label_offset: float = 15.0,
+    *,
+    constraints: Constraints | None = None,
+    assumptions: Assumptions | None = None,
 ) -> gf.Component:
     """Inverse taper. Local origin is the die edge (inner edge of the dicing band); the tip sits
     `facet_overlap` outside it. `label` (any string, such as a row, device and bus tag) is drawn as a text label on `label_layer`
     at the die edge, `label_offset` above the axis. side='left' runs toward +x, 'right' is mirrored. Port 'o1' is the bus end.
 
-    Linear taper (assumed). No loss or coupling-efficiency claim. Rule values are checked here and
+    `facet_overlap` and `dicing_margin` default to the active PDK's assumptions. Constraints come from the active PDK unless
+    overridden. Linear taper (assumed). No loss or coupling-efficiency claim. Constraint values are checked here and
     are deliberately not part of the cached cell parameters (they would leak into cell names).
     """
-    _validate(rules, tip_width, length, bus_width, access_length, facet_overlap, diam_margin, side)
+    rules = get_constraints(constraints)
+    assumed = get_assumptions(assumptions)
+    overlap = assumed.facet_overlap if facet_overlap is None else facet_overlap
+    margin = assumed.dicing_overlap_margin if dicing_margin is None else dicing_margin
+    _validate(rules, tip_width, length, bus_width, access_length, overlap, margin, side)
     if label and label_layer is None:
         raise ValueError("label_layer is required when a label is given")
     return _edge_coupler_cell(
@@ -105,7 +112,7 @@ def edge_coupler(
         length,
         bus_width,
         access_length,
-        facet_overlap,
+        overlap,
         side,
         label,
         label_layer,

@@ -5,7 +5,7 @@ import math
 import gdsfactory as gf
 import klayout.db as kdb
 
-from pdk.rules import Rules
+from layout.constraints import Constraints, get_constraints
 
 KINDS = ("ring", "racetrack", "custom")
 SAGITTA_UM = (
@@ -18,7 +18,7 @@ def _chord(radius: float) -> float:
     return min(CHORD_CAP_UM, math.sqrt(8 * radius * SAGITTA_UM))
 
 
-def _validate(rules: Rules, kind: str, radius: float, width: float, straight_length: float):
+def _validate(rules: Constraints, kind: str, radius: float, width: float, straight_length: float):
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {KINDS}")
     if kind == "custom":
@@ -79,21 +79,21 @@ def _resonator_cell(
 
 
 def create_resonator(
-    rules: Rules,
     kind: str = "ring",
     radius: float = 100.0,
     width: float = 1.8,
     straight_length: float = 0.0,
-    layer: gf.typings.LayerSpec | None = None,
+    layer: gf.typings.LayerSpec = "WG",
+    *,
+    constraints: Constraints | None = None,
 ) -> gf.Component:
     """Ring or racetrack resonator centred on the origin (straights along x for a racetrack).
 
-    `radius` is the centreline radius, also the racetrack bend radius (circular bends). The layer defaults to the layer of the
-    active PDK's 'wg' cross-section. Metadata (`info`): kind, radius, straight_length, width, centreline_length, outer-edge anchors
+    `radius` is the centreline radius, also the racetrack bend radius (circular bends). `layer` is a layer spec or a layer name of
+    the active PDK (default "WG"). Metadata (`info`): kind, radius, straight_length, width, centreline_length, outer-edge anchors
     (top, bottom, left, right) for point couplers placed at an edge-to-edge gap, and the bend centres for concentric pulley couplers.
-    Rule values are checked here and are not part of the cached cell. kind 'custom' is reserved.
+    Constraints come from the active PDK unless overridden; they are checked here and are not part of the cached cell.
+    kind 'custom' is reserved.
     """
-    _validate(rules, kind, radius, width, straight_length)
-    if layer is None:
-        layer = gf.get_cross_section("wg").layer
+    _validate(get_constraints(constraints), kind, radius, width, straight_length)
     return _resonator_cell(kind, radius, width, straight_length, layer)

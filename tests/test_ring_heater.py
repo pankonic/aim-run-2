@@ -21,8 +21,8 @@ def _regions(comp, tmp_path):
 
 
 @pytest.mark.parametrize("radius", [227.26, 40.0])
-def test_structure(fake_rules, fake_assumed, tmp_path, radius):
-    c = ring_heater(fake_rules, fake_assumed, L, radius, 1.8)
+def test_structure(fake_rules, tmp_path, radius):
+    c = ring_heater(L, radius, 1.8)
     ly, r = _regions(c, tmp_path)
     dbu = ly.dbu
     assert [p.name for p in c.ports] == ["e1", "e2"]
@@ -56,26 +56,26 @@ def test_structure(fake_rules, fake_assumed, tmp_path, radius):
     assert all(p.area() * dbu * dbu >= fake_rules.opening_required_area for p in r["line"].each())
 
 
-def test_pads_at_pitch_and_above_ring(fake_rules, fake_assumed):
-    c = ring_heater(fake_rules, fake_assumed, L, 227.26, 1.8)
+def test_pads_at_pitch_and_above_ring(fake_assumed):
+    c = ring_heater(L, 227.26, 1.8)
     e1, e2 = c.ports["e1"], c.ports["e2"]
     assert e2.dcenter[0] - e1.dcenter[0] == pytest.approx(fake_assumed.pad_pitch)
     assert e1.dcenter[1] > 227.26 + 0.9  # pads clear the ring footprint
     assert c.info["heater_squares"] > 0 and "assumed" in c.info
 
 
-def test_lead_direction_down_is_mirror(fake_rules, fake_assumed):
-    up = ring_heater(fake_rules, fake_assumed, L, 100.0, 1.8, lead_direction="up")
-    down = ring_heater(fake_rules, fake_assumed, L, 100.0, 1.8, lead_direction="down")
+def test_lead_direction_down_is_mirror():
+    up = ring_heater(L, 100.0, 1.8, lead_direction="up")
+    down = ring_heater(L, 100.0, 1.8, lead_direction="down")
     assert down.ports["e1"].orientation == 270
     assert down.dbbox().top == pytest.approx(-up.dbbox().bottom)
     assert down.dbbox().bottom == pytest.approx(-up.dbbox().top)
 
 
 @pytest.mark.parametrize("d", ["left", "right", "sideways", ""])
-def test_leads_only_up_or_down(fake_rules, fake_assumed, d):
+def test_leads_only_up_or_down(d):
     with pytest.raises(ValueError):
-        ring_heater(fake_rules, fake_assumed, L, 100.0, 1.8, lead_direction=d)
+        ring_heater(L, 100.0, 1.8, lead_direction=d)
 
 
 @pytest.mark.parametrize(
@@ -89,16 +89,16 @@ def test_leads_only_up_or_down(fake_rules, fake_assumed, d):
         {"pad_clearance": NEGATIVE},
     ],
 )
-def test_validation(fake_rules, fake_assumed, kw):
+def test_validation(kw):
     args = {"radius": 100.0, "ring_width": 1.8, **kw}  # test value
     with pytest.raises(ValueError):
-        ring_heater(fake_rules, fake_assumed, L, **args)
+        ring_heater(L, **args)
 
 
-def test_deterministic_geometry(fake_rules, fake_assumed, tmp_path):
-    a = ring_heater(fake_rules, fake_assumed, L, 150.0, 1.8)
+def test_deterministic_geometry(tmp_path):
+    a = ring_heater(L, 150.0, 1.8)
     _, ra = _regions(a, tmp_path)
-    b = ring_heater(fake_rules, fake_assumed, L, 150.0, 1.8)
+    b = ring_heater(L, 150.0, 1.8)
     (tmp_path / "b").mkdir()
     _, rb = _regions(b, tmp_path / "b")
     assert (ra["heater"] ^ rb["heater"]).is_empty()

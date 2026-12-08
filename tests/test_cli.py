@@ -1,7 +1,7 @@
 import subprocess
 import sys
 
-from layout.config import REPO_ROOT
+from pdk.config import REPO_ROOT
 
 
 def test_help_exits_zero():

@@ -3,7 +3,7 @@ import subprocess
 
 import pytest
 
-from layout.config import REPO_ROOT
+from pdk.config import REPO_ROOT
 
 FORBIDDEN = {
     ".gds",
