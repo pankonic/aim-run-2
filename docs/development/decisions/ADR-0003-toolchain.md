@@ -30,3 +30,12 @@
    back to ADVISOR, never a silent downgrade.
 7. Project code written for this repository (placement search, verification scripts) is allowed;
    it stays inside `aim-run-2` and is not a reusable library.
+
+## Amendment 2026-12-08 (OD-24, owner: "yes do thaat")
+9. The owner's MATLAB FEM solver (`AIM Run 2/Simulation/`) is the project's primary simulation
+   tool for dispersion and coupling (D_int, ring-bus, pulley, ring-ring vs gap). It is an analysis
+   tool run outside the design code (`matlab -batch`), not a library imported by `aim-run-2`;
+   `Simulation/` itself is never modified, and copies or wrappers stay in ignored `.local/` or
+   `out/`. Results are labeled "simulated (owner MATLAB FEM)". Any PDK-derived inputs (stack
+   thicknesses, indices from the guide) are passed from ignored local configuration and are not
+   listed in tracked results. femwell (rule 8) is optional, for an independent cross-check only.

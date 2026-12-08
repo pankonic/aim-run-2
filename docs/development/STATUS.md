@@ -1,4 +1,4 @@
-# AIM Run 2 — STATUS
+﻿# AIM Run 2 — STATUS
 
 Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 
@@ -28,11 +28,11 @@ No milestone advances automatically.
 | T-DOC-02 | DOCUMENTATION | VERIFIED 2026-12-08 | Keep canvas and file tree current with STATUS |
 | T-M02-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-M03-E1 | ENGINEERING | APPROVED → IN_PROGRESS (local only) | Leak-guard extension first, then primitives |
-| INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old SHA reachable on GitHub by hash (OD-23) |
+| INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
 | T-TOOL-01 | ENGINEERING | APPROVED (verify only) | Owner installed SiEPIC-Tools 0.5.31 via KLayout GUI 2026-12-08 (ADVISOR saw salt grain); ENGINEERING verifies batch import + DRC regression |
-| T-M03-E2 | ENGINEERING | APPROVED | Read-only audit of owner `Simulation/` MATLAB; running it waits for OD-24 |
+| T-M03-E2 | ENGINEERING | APPROVED | Audit of owner `Simulation/` MATLAB, then 750 nm runs (OD-24 resolved); replaces M03 Part D femwell |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables;
@@ -43,8 +43,6 @@ labeling.
 | ID | Question | ADVISOR recommendation |
 |---|---|---|
 
-| OD-24 | Use the owner's MATLAB FEM solver (`Simulation/`) as the project's simulation tool (run at 750 nm with `matlab -batch`, results as design inputs), instead of or alongside femwell? | Yes: it already matches published FSRs within ~1%; keep femwell only as an optional cross-check |
-| OD-23 | Ask GitHub Support to purge the dangling leaked commit `c560acc` from the private repo? | Optional; low risk (private, owner-only). Owner files the request if wanted |
 
 ## Resolved owner decisions (2026-12-08)
 | ID | Decision | Recorded in |
@@ -53,6 +51,8 @@ labeling.
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
 | OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
+| OD-24 | Owner MATLAB FEM solver is the primary simulation tool; femwell optional cross-check | ADR-0003 rule 9 |
+| OD-23 | Purge old commits from GitHub: owner files GitHub Support request (draft in INC-0001) | INC-0001 |
 | OD-21 | Test-band rows use `T` prefix (`T1Ai`, ...) | ADR-0006 |
 | OD-22 | Straight-throughs also on `ZHU.gds` and `VICTOR_TORRES.gds` | ADR-0006 |
 | OD-15b | Export = official AIM macro, run unchanged in the KLayout GUI at M09; SiEPIC-Tools installed now (owner "yes install it now"); script copy of its steps only as cross-check | T-TOOL-01 |
