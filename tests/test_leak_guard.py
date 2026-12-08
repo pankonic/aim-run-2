@@ -4,6 +4,7 @@ import tomllib
 import pytest
 
 from layout.config import REPO_ROOT
+from tests import leak_scan
 from tests.leak_scan import find_leaks, scan_files
 
 RULES = REPO_ROOT / ".local" / "rules.local.toml"
@@ -12,8 +13,8 @@ SKIP_FILES = ("uv.lock", "tests/leak_scan.py", "tests/test_leak_guard.py", "CLAU
 
 
 def test_scanner_negative_cases():
-    nums = {0.4, 5.0, 3.0}
-    assert find_leaks("min width 0.4 µm", nums)  # unit
+    nums = {0.41, 7.0, 3.0}
+    assert find_leaks("min width 0.41 µm", nums)  # unit
     assert find_leaks("the enclosure is 7", nums)  # keyword
     assert find_leaks("GF999 value 7", nums)  # rule ID
     assert find_leaks("layers 12/34", set(), {(12, 34)})  # layer pair
@@ -24,7 +25,13 @@ def test_scanner_negative_cases():
     assert find_leaks("enclosure 0.37", {0.37})  # decimal near keyword
     assert find_leaks("tip width 0.2 nm", {0.2})  # allowlist is unit-specific
     assert not find_leaks("n_g 3 and 2 items", nums)  # bare number, no context
-    assert not find_leaks("gap 0.4 µm (Z p3)", nums)  # published citation exempt
+    assert not find_leaks("gap 0.41 µm (Z p3)", nums)  # published citation exempt
+
+
+def test_allowlist_context_is_required(monkeypatch):
+    monkeypatch.setattr(leak_scan, "ALLOW", [(7.0, "µm", "margin")])
+    assert find_leaks("pad size 7 µm", {7.0})  # non-allowlisted value in rule context is caught
+    assert not find_leaks("end margin 7 µm", {7.0})  # allowed only where the context matches
 
 
 def test_temporary_file_with_rule_value_fails(tmp_path):
