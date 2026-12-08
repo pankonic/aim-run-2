@@ -22,6 +22,7 @@ ALLOW = [
     (100, r"µm", r"margin"),  # owner: facet end margin (CLAUDE.md section 7)
     (6000, r"µm", ""),  # owner: proposed die width
     (8500, r"µm", ""),  # owner: proposed die height
+    (10, r"%", ""),  # owner: share of the die height for the test band (ADR-0006)
     (51, r"mm", ""),  # owner: die area quoted in CLAUDE.md section 4
 ]
 # Lines that cite a published source (paper figure/page) are exempt: paper values may coincide with rule values.
