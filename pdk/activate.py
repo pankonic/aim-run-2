@@ -1,5 +1,6 @@
 """Build and activate a GDSFactory PDK whose layers come from the local foundry .lyp (run time only)."""
 
+import math
 from functools import partial
 
 import gdsfactory as gf
@@ -47,6 +48,13 @@ def activate_pdk(
         if target in mapping and generic not in full:
             full[generic] = mapping[target]
     layers = make_layer_map(full)
+    consts = (
+        LayoutConstraints(**constants)
+        if isinstance(constants, dict)
+        else (constants or LayoutConstraints())
+    )
+    # metal cross-sections take the assumed heater width; PDKs that do not set it fall back to the waveguide width
+    metal_width = wg_width if math.isnan(consts.heater_width) else consts.heater_width
     xs = {
         "wg": partial(
             gf.cross_section.cross_section,
@@ -58,16 +66,11 @@ def activate_pdk(
     for key, layer_name in metal_layers.items():
         xs[key] = partial(
             gf.cross_section.cross_section,
-            width=2.0,
+            width=metal_width,
             layer=tuple(mapping[layer_name]),
             port_names=("e1", "e2"),
             port_types=("electrical", "electrical"),
         )
-    consts = (
-        LayoutConstraints(**constants)
-        if isinstance(constants, dict)
-        else (constants or LayoutConstraints())
-    )
     pdk = gf.Pdk(name=name, cross_sections=xs, layers=layers, constants=consts)
     pdk.activate()
     return pdk
