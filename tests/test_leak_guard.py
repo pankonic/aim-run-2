@@ -4,7 +4,7 @@ import tomllib
 import pytest
 
 from layout.config import REPO_ROOT
-from tests.leak_scan import find_leaks
+from tests.leak_scan import find_leaks, scan_files
 
 RULES = REPO_ROOT / ".local" / "rules.local.toml"
 # CLAUDE.md is owner-authored governance text (it quotes the die area and rule names); scanned files are ADVISOR/ENGINEERING records and code.
@@ -27,6 +27,15 @@ def test_scanner_negative_cases():
     assert not find_leaks("gap 0.4 µm (Z p3)", nums)  # published citation exempt
 
 
+def test_temporary_file_with_rule_value_fails(tmp_path):
+    (tmp_path / "note.md").write_text("The enclosure rule is 0.37 here.", encoding="utf-8")
+    assert scan_files(tmp_path, ["note.md"], {0.37}) == {
+        "note.md": [(1, "number near rule keyword or ID")]
+    }
+    (tmp_path / "ok.md").write_text("Tip width 0.2 µm (owner target).", encoding="utf-8")
+    assert scan_files(tmp_path, ["ok.md"], {0.2}) == {}
+
+
 @pytest.mark.skipif(not RULES.is_file(), reason="no .local/rules.local.toml (local foundry values)")
 def test_no_foundry_numbers_in_tracked_files():
     data = tomllib.loads(RULES.read_text(encoding="utf-8"))
@@ -35,15 +44,5 @@ def test_no_foundry_numbers_in_tracked_files():
     files = subprocess.run(
         ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
     ).stdout.splitlines()
-    bad = {}
-    for f in files:
-        if f.endswith(SKIP_FILES):
-            continue
-        try:
-            text = (REPO_ROOT / f).read_text(encoding="utf-8")
-        except UnicodeDecodeError, OSError:
-            continue
-        hits = find_leaks(text, numbers, pairs)
-        if hits:
-            bad[f] = hits  # line numbers and reasons only, never the values
+    bad = scan_files(REPO_ROOT, files, numbers, pairs, SKIP_FILES)
     assert not bad, bad

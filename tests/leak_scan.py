@@ -65,3 +65,19 @@ def find_leaks(text: str, numbers: set[float], layer_pairs: set[tuple[int, int]]
             elif _near_keyword(line, m.start()):
                 hits.append((n, "small integer right after rule keyword or ID"))
     return hits
+
+
+def scan_files(root, files, numbers, layer_pairs=frozenset(), skip=()):
+    """Scan text files under root; return {file: [(line, reason)]} (never the matched values)."""
+    bad = {}
+    for f in files:
+        if f.endswith(tuple(skip)):
+            continue
+        try:
+            text = (root / f).read_text(encoding="utf-8")
+        except UnicodeDecodeError, OSError:
+            continue
+        hits = find_leaks(text, numbers, layer_pairs)
+        if hits:
+            bad[f] = hits
+    return bad
