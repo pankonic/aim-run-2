@@ -1,7 +1,7 @@
 import klayout.db as kdb
 import pytest
 
-from layout.couplers import edge_coupler
+from tests.values import edge_coupler
 
 WG = (11, 3)
 

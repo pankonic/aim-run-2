@@ -69,6 +69,12 @@ def get_pdk() -> gf.Pdk:
 
 def activate_pdk() -> gf.Pdk:
     pdk = get_pdk()
+    try:
+        changed = gf.get_active_pdk().name != pdk.name
+    except ValueError:  # no PDK active yet
+        changed = False
+    if changed:
+        gf.clear_cache()  # Pdk.activate() keeps cells built under the previous PDK; they would be stale
     pdk.activate()
     return pdk
 

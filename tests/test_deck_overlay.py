@@ -5,8 +5,7 @@ import pytest
 
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
-from layout.heaters import ring_heater
-from layout.resonator import create_resonator
+from tests.values import create_resonator, ring_heater
 
 CFG = load_config()
 PDK = CFG.get("AIM_PDK_ROOT")

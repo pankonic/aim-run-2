@@ -1,4 +1,4 @@
-"""layout/ must stay PDK-agnostic (ADR-0008): no pdk imports, no AIM names, factories work on the generic PDK."""
+"""layout/ must stay PDK-agnostic: no pdk imports, no AIM names, factories work on the generic PDK."""
 
 import re
 from pathlib import Path
@@ -7,9 +7,7 @@ import gdsfactory as gf
 import pytest
 
 from layout.constraints import LayoutConstraints, get_constraints
-from layout.couplers import edge_coupler
-from layout.heaters import ring_heater
-from layout.resonator import create_resonator
+from tests.values import create_resonator, edge_coupler, ring_heater
 
 LAYOUT = Path(__file__).resolve().parent.parent / "layout"
 FORBIDDEN = {

@@ -5,6 +5,7 @@ import math
 import gdsfactory as gf
 import klayout.db as kdb
 
+from layout import defaults
 from layout.constraints import (
     Assumptions,
     Constraints,
@@ -43,8 +44,8 @@ def _validate(
         raise ValueError("length must exceed facet_overlap so the taper reaches the die interior")
 
 
-@gf.cell
 def _edge_coupler_cell(
+    c: gf.Component,
     layer: gf.typings.LayerSpec,
     tip_width: float,
     length: float,
@@ -56,7 +57,6 @@ def _edge_coupler_cell(
     label_layer: gf.typings.LayerSpec | None,
     label_offset: float,
 ) -> gf.Component:
-    c = gf.Component()
     xs_tip = gf.cross_section.cross_section(width=tip_width, layer=layer)
     xs_bus = gf.cross_section.cross_section(width=bus_width, layer=layer)
     taper = c << gf.components.taper(
@@ -84,19 +84,20 @@ def _edge_coupler_cell(
     return c
 
 
+@gf.cell
 def edge_coupler(
-    layer: gf.typings.LayerSpec,
-    tip_width: float = 0.2,  # owner value
-    length: float = 300.0,
-    bus_width: float = 1.8,
-    access_length: float = 20.0,
+    layer: gf.typings.LayerSpec = "WG",
+    *,
+    tip_width: float = defaults.EDGE_COUPLER["tip_width"],
+    length: float = defaults.EDGE_COUPLER["length"],
+    bus_width: float = defaults.EDGE_COUPLER["bus_width"],
+    access_length: float = defaults.EDGE_COUPLER["access_length"],
+    label_offset: float = defaults.EDGE_COUPLER["label_offset"],
     facet_overlap: float | None = None,
     dicing_margin: float | None = None,
     side: str = "left",
     label: str = "",
     label_layer: gf.typings.LayerSpec | None = None,
-    label_offset: float = 15.0,
-    *,
     constraints: Constraints | None = None,
     assumptions: Assumptions | None = None,
 ) -> gf.Component:
@@ -116,6 +117,7 @@ def edge_coupler(
     if label and label_layer is None:
         raise ValueError("label_layer is required when a label is given")
     return _edge_coupler_cell(
+        gf.Component(),
         layer,
         tip_width,
         length,
@@ -136,8 +138,8 @@ BEND_P = 0.5  # share of the transition bend that is an Euler spiral (gdsfactory
 PROBE_POINTS = 400  # points of the throw-away bend used to measure its length
 
 
-@gf.cell
 def _pulley_cell(
+    c: gf.Component,
     outer: float,
     bus_width: float,
     gap: float,
@@ -180,21 +182,21 @@ def _pulley_cell(
         straight = gf.path.straight(length=lead, npoints=2)
         path = straight + path + gf.path.straight(length=lead, npoints=2)
     path.move((-wg_length, -centre_y))
-    c = gf.Component()
     ref = c << path.extrude(xs)
     c.add_ports(ref.ports)
     c.flatten()
     return c
 
 
+@gf.cell
 def pulley_coupler(
-    radius: float,
-    ring_width: float,
-    bus_width: float,
-    gap: float,
-    coupling_angle: float,
-    wg_length: float,
-    bend_radius: float,
+    radius: float = defaults.PULLEY_COUPLER["radius"],
+    ring_width: float = defaults.PULLEY_COUPLER["ring_width"],
+    bus_width: float = defaults.PULLEY_COUPLER["bus_width"],
+    gap: float = defaults.PULLEY_COUPLER["gap"],
+    coupling_angle: float = defaults.PULLEY_COUPLER["coupling_angle"],
+    wg_length: float = defaults.PULLEY_COUPLER["wg_length"],
+    bend_radius: float = defaults.PULLEY_COUPLER["bend_radius"],
     layer: gf.typings.LayerSpec = "WG",
     *,
     constraints: Constraints | None = None,
@@ -220,6 +222,7 @@ def pulley_coupler(
         raise ValueError("coupling_angle must be between 0 and 180 degrees")
     outer = radius + ring_width / 2
     comp = _pulley_cell(
+        gf.Component(),
         outer,
         bus_width,
         gap,

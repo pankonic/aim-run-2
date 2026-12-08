@@ -9,8 +9,8 @@ import pytest
 from aim_run2_pdk import activate_pdk, build_pdk, get_pdk
 from aim_run2_pdk.config import load_config
 from layout.constraints import LayoutConstraints
-from layout.couplers import edge_coupler
 from tests.conftest import _fake_constants
+from tests.values import edge_coupler
 
 FAKE_LEVELS = {  # level names the aliases would map to are not needed: the generic names are given directly
     "WG": (51, 3),

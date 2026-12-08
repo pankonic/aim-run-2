@@ -96,7 +96,7 @@ OUR_CODE = ("layout", "aim_run2_pdk", "designs", "tests", "main.py")
 
 
 def test_our_code_does_not_import_gdsfactoryplus_or_jax():
-    """GF+ manages entries in pyproject.toml; this project's code must not depend on them (ADR-0003 rules 11 and 13)."""
+    """GF+ manages entries in pyproject.toml; this project's code must not depend on them."""
     bad = []
     for path in _tracked():
         if (

@@ -8,7 +8,7 @@ from tests import leak_scan
 from tests.leak_scan import find_leaks, scan_files
 
 RULES = REPO_ROOT / ".local" / "rules.local.toml"
-# CLAUDE.md is owner-authored governance text (it quotes the die area and rule names); scanned files are ADVISOR/ENGINEERING records and code.
+# CLAUDE.md is governance text that quotes the die area and rule names, so it is not scanned; every other tracked file is.
 SKIP_FILES = ("uv.lock", "tests/leak_scan.py", "tests/test_leak_guard.py", "CLAUDE.md")
 
 

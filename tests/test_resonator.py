@@ -6,8 +6,8 @@ import pytest
 
 from aim_run2_pdk import build_pdk
 from layout.constraints import LayoutConstraints
-from layout.resonator import create_resonator
 from tests.conftest import _fake_constants
+from tests.values import create_resonator
 
 LAYER = (41, 3)
 RADIUS = 87.0

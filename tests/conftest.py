@@ -84,4 +84,6 @@ def fake_assumed() -> Assumptions:
 @pytest.fixture(autouse=True)
 def _activate_fake_pdk(_generic_pdk):
     """Every test starts with the generic PDK (fake constants) active, whatever a previous test activated."""
+    if gf.get_active_pdk().name != _generic_pdk.name:
+        gf.clear_cache()  # Pdk.activate() keeps cells built under the previous PDK
     _generic_pdk.activate()

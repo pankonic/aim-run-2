@@ -1,7 +1,7 @@
 import klayout.db as kdb
 import pytest
 
-from layout.heaters import ring_heater
+from tests.values import ring_heater
 
 L = {"heater": (31, 3), "via": (32, 3), "line": (33, 3), "opening": (34, 3)}
 SLACK = 1  # rounding tolerance
@@ -102,3 +102,27 @@ def test_deterministic_geometry(tmp_path):
     (tmp_path / "b").mkdir()
     _, rb = _regions(b, tmp_path / "b")
     assert (ra["heater"] ^ rb["heater"]).is_empty()
+
+
+def test_heater_offset_moves_arc_inward_and_default_is_unchanged(fake_rules, tmp_path):
+    radius, shift = 60.0, 1.5  # test value
+    base = ring_heater(L, radius, 1.8)
+    moved = ring_heater(L, radius, 1.8, heater_offset=shift)
+    assert (
+        ring_heater(L, radius, 1.8, heater_offset=0.0) is base
+    )  # same cached cell: hashes unchanged
+    _lyb, rb = _regions(base, tmp_path)
+    _lym, rm = _regions(moved, tmp_path)  # layouts stay alive for the regions
+    n_moved, n_base = rm["via_raw"].count(), rb["via_raw"].count()
+    assert rm["heater"].count() == 1 and n_moved == n_base
+    # outermost heater extent on the side away from the leads shrinks by the offset
+    assert rm["heater"].bbox().bottom - rb["heater"].bbox().bottom == pytest.approx(
+        shift / 0.001, abs=3
+    )
+
+
+def test_heater_offset_validation(fake_rules):
+    with pytest.raises(ValueError, match="heater_offset"):
+        ring_heater(L, 60.0, 1.8, heater_offset=-0.1)
+    with pytest.raises(ValueError, match="heater_offset"):
+        ring_heater(L, 60.0, 1.8, heater_offset=60.0)

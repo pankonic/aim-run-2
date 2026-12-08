@@ -15,9 +15,8 @@ from aim_run2_pdk import build_pdk
 from aim_run2_pdk.config import REPO_ROOT, load_config
 from aim_run2_pdk.drc import curve_edge_metric
 from layout.constraints import LayoutConstraints, effective_curve_edge, get_constraints
-from layout.heaters import ring_heater
-from layout.resonator import create_resonator
 from tests.conftest import _fake_constants
+from tests.values import create_resonator, ring_heater
 
 KL = load_config().get("KLAYOUT_EXE")
 needs_klayout = pytest.mark.skipif(not KL, reason="needs KLAYOUT_EXE")
@@ -153,7 +152,7 @@ def test_pdk_bends_use_the_limit(pdk, tmp_path, name):
 
 def test_routes_made_through_the_strategy_use_the_fine_bends(pdk):
     """The route's bend instance must carry more points than gdsfactory's default sampling of the same bend."""
-    from layout.couplers import edge_coupler
+    from tests.values import edge_coupler
 
     c = gf.Component()
     a = c << edge_coupler("WG", side="left")

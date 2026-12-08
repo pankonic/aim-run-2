@@ -10,9 +10,8 @@ from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
 from aim_run2_pdk.layer_map import find_lyp, load_layer_map
-from layout.couplers import edge_coupler, pulley_coupler
-from layout.heaters import ring_heater
-from layout.resonator import create_resonator
+from layout.couplers import pulley_coupler
+from tests.values import create_resonator, edge_coupler, ring_heater
 
 CFG = load_config()
 PDK = CFG.get("AIM_PDK_ROOT")

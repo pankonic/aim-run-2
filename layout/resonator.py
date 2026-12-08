@@ -1,10 +1,11 @@
-"""Single source of resonator geometry: ring and racetrack (ADR-0007). Device modules build every ring through here."""
+"""Single source of resonator geometry: ring and racetrack. Device modules build every ring through here."""
 
 import math
 
 import gdsfactory as gf
 import klayout.db as kdb
 
+from layout import defaults
 from layout.constraints import Constraints, effective_curve_edge, get_constraints
 
 KINDS = ("ring", "racetrack", "custom")
@@ -27,8 +28,8 @@ def _validate(rules: Constraints, kind: str, radius: float, width: float, straig
         raise ValueError("a racetrack needs a positive straight_length")
 
 
-@gf.cell
 def _resonator_cell(
+    c: gf.Component,
     kind: str,
     radius: float,
     width: float,
@@ -36,7 +37,6 @@ def _resonator_cell(
     layer: gf.typings.LayerSpec,
     step: float,
 ) -> gf.Component:
-    c = gf.Component()
     if kind == "ring":
         c << gf.components.ring(radius=radius, width=width, distance_resolution=step, layer=layer)
     else:
@@ -74,11 +74,12 @@ def _resonator_cell(
     return c
 
 
+@gf.cell
 def create_resonator(
-    kind: str = "ring",
-    radius: float = 100.0,
-    width: float = 1.8,
-    straight_length: float = 0.0,
+    kind: str = defaults.RESONATOR["kind"],
+    radius: float = defaults.RESONATOR["radius"],
+    width: float = defaults.RESONATOR["width"],
+    straight_length: float = defaults.RESONATOR["straight_length"],
     layer: gf.typings.LayerSpec = "WG",
     *,
     constraints: Constraints | None = None,
@@ -95,4 +96,4 @@ def create_resonator(
     _validate(rules, kind, radius, width, straight_length)
     # the polygon's outer edge is longer than the centreline chord by (radius + half width) / radius
     step = effective_curve_edge(constraints) * radius / (radius + width / 2)
-    return _resonator_cell(kind, radius, width, straight_length, layer, step)
+    return _resonator_cell(gf.Component(), kind, radius, width, straight_length, layer, step)

@@ -5,7 +5,7 @@ import pytest
 
 from layout.constraints import effective_curve_edge
 from layout.couplers import pulley_coupler
-from layout.resonator import create_resonator
+from tests.values import create_resonator
 
 WGL = (51, 3)  # fake level, not a foundry number
 PER_UM = 1000  # nanometres per micrometre
@@ -79,7 +79,9 @@ def test_clearance_check_rejects_a_bus_that_runs_into_the_ring(monkeypatch):
 
     monkeypatch.setattr(couplers, "_pulley_cell", broken)
     with pytest.raises(ValueError, match="clearance"):
-        _build(layer=WGL)
+        _build(
+            layer=WGL, gap=0.77
+        )  # a gap no other test uses: gdsfactory caches the public cell by its arguments  # test value
 
 
 def test_wrap_angle_sets_the_arc_extent(tmp_path):
