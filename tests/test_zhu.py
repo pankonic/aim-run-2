@@ -37,6 +37,8 @@ ARGS = {
     "nr_bus_gap": GAP,
     "nr_bus_width": BUS_W,
     "nr_wrap_angle": WRAP,
+    "rc_bus_coupling": "point",
+    "rc_wrap_angle": None,
 }
 COUNTS = (4, 8, 6)  # test value
 OPTICAL = ["o_L_i", "o_L_ii", "o_R_i", "o_R_ii"]
@@ -352,3 +354,10 @@ def test_wide_gap_needs_no_offset():
         c.info["heater_offset_um"] == {"rc": 0.0, "nr": 0.0}
         and c.info["heater_offset_note"] == "no offset"
     )
+
+
+def test_gap_none_resolves_to_the_smallest_allowed_gap(fake_rules):
+    low = build(gap_rc_nr=None)
+    assert low.info["gap_rc_nr"] == pytest.approx(fake_rules.wg_rec_space, abs=0.002)
+    wide = build(gap_rc_nr=GAP)
+    assert wide.info["gap_rc_nr"] == pytest.approx(GAP, abs=0.002)

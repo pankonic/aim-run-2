@@ -249,7 +249,7 @@ def create_zhu_device(
     nr_width: float = defaults.ZHU_DEV2["nr_width"],
     rc_width: float = defaults.ZHU_DEV2["rc_width"],
     *,
-    gap_rc_nr: float = defaults.ZHU_DEV2["gap_rc_nr"],
+    gap_rc_nr: float | None = defaults.ZHU_DEV2["gap_rc_nr"],
     rc_bus_gap: float = defaults.ZHU_DEV2["rc_bus_gap"],
     rc_bus_width: float = defaults.ZHU_DEV2["rc_bus_width"],
     nr_bus_gap: float = defaults.ZHU_DEV2["nr_bus_gap"],
@@ -261,9 +261,9 @@ def create_zhu_device(
     heater: HeaterSettings = DEFAULT_HEATER,
     coupler: CouplerSettings = DEFAULT_COUPLER,
     crossing: CrossingSettings = DEFAULT_CROSSING,
-    rc_wrap_angle: float | None = None,
+    rc_wrap_angle: float | None = defaults.ZHU_DEV2["rc_wrap_angle"],
     name: str = "",
-    rc_bus_coupling: str = "point",
+    rc_bus_coupling: str = defaults.ZHU_DEV2["rc_bus_coupling"],
     heater_rc: bool = True,
     heater_nr: bool = True,
     heater_offsets: tuple[float, float] | None = None,
@@ -277,10 +277,10 @@ def create_zhu_device(
     """Zhu device from centreline radii and widths (um, all required; no table lookup). `name` is free text kept in the metadata.
 
     Every gap is edge to edge and has no default; `bus`, `heater`, `coupler` and `crossing` group the settings. The RC-bus coupler
-    is a point coupler (default) or a pulley (`rc_wrap_angle`); the NR-bus coupler is always a pulley with Euler transitions of
+    is a pulley (default, `rc_wrap_angle`) or a point coupler; the NR-bus coupler is always a pulley with Euler transitions of
     `bend_radius`. Bus i (top, pump, Through) is `i`, bus ii (bottom, drop) is `ii`; both buses are straight away from the pulleys, so
     bus i follows the RC at `rc_bus_gap`; the RC height follows from `rc_bus_ii_clearance` (edge to edge, RC to bus ii), its distance to the NR from
-    `gap_rc_nr` (dx = +sqrt(d^2 - dy^2); `rc_nr_theta_deg` in the metadata). Facet ports are not on a slot grid. Optical ports: o_L_i, o_R_i,
+    `gap_rc_nr` (None: the smallest allowed gap of the active PDK; dx = +sqrt(d^2 - dy^2); `rc_nr_theta_deg` in the metadata). Facet ports are not on a slot grid. Optical ports: o_L_i, o_R_i,
     o_L_ii, o_R_ii (facet tips with `couplers=True`, bus ends otherwise); heater pads e_rc_1, e_rc_2, e_nr_1, e_nr_2.
     `label_prefix` + "i"/"ii" is written beside each facet coupler. Heater leads cross the opposite bus on the pad-metal level;
     with `fan_out` a lead that would cross closer to the bus coupling point than max(ring radius, keep-out) is moved away from it,
@@ -289,6 +289,8 @@ def create_zhu_device(
     """
     rules = get_constraints()
     heater, coupler = resolve_heater(heater), resolve_coupler(coupler)
+    if gap_rc_nr is None:  # the smallest allowed gap of the active PDK
+        gap_rc_nr = rules.wg_rec_space
     wraps = {"nr_wrap_angle": nr_wrap_angle} | (
         {} if rc_wrap_angle is None else {"rc_wrap_angle": rc_wrap_angle}
     )

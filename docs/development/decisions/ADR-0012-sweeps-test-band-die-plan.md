@@ -1,4 +1,4 @@
-# ADR-0012: Sweep plan, coupling targets, test band and die variants (first pass)
+﻿# ADR-0012: Sweep plan, coupling targets, test band and die variants (first pass)
 
 - Status: APPROVED by ADVISOR under owner delegation (2026-12-08). The owner reviews it again in
   the second pass through M06 to M09 before any release.
@@ -47,13 +47,13 @@ coupling-versus-gap table (simulated). The intrinsic Q of the AIM process is unk
   hard minimum, and no recommended-space waiver is needed. This replaces OD-13's allowance for sweep
   points below the recommended spacing.
 - Consequences, checked locally against the rule:
-  - The published Torres main-bus gaps (both devices) are below the recommended spacing. They are
-    replaced by the 750 nm coupling-matched gaps for the published Qe, which come out above it.
+  - The published Torres main-bus gaps are replaced by the 750 nm coupling-matched gaps for the
+    published Qe, which also satisfy the spacing policy.
     This keeps the papers' coupling strength while following AIM. The owner's "keep the paper
     parameters" is honored for radii, widths and the ring-ring gap.
-  - The Torres ring-ring 450 nm and the aux-bus gaps are above the recommended spacing (kept).
-  - The Zhu ring-ring gap that would give the published G/2pi may fall below the recommended
-    spacing. The sweep then starts at the recommended spacing, and the reached G/2pi is reported.
+  - If a published-coupling gap is not allowed by the spacing policy, the sweep starts at the smallest
+    allowed gap (taken at run time from the active PDK, never written in tracked text) and the
+    reached coupling is reported.
   - Pulley couplers recover strong coupling with a longer wrap or another bus width instead of a
     smaller gap.
 

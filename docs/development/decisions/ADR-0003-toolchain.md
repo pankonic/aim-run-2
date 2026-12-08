@@ -87,3 +87,8 @@
     `aim_run2_pdk`; import package unchanged (`aim_run2_pdk`). With this all GDSFactory+
     health checks pass (owner report). The `uv.lock` revision may flip between 3 and 5 depending on which uv
     writes it (GF+ bundled 0.12.x vs project 0.13.x); both are accepted.
+15. (Owner request, 2026-12-08) Circuit simulation with SAX (JAX on CPU) is allowed, locally only,
+    in a new top-level `analysis/` folder. `sax` is declared as a direct dependency at the version
+    already locked. Guards: `layout/`, `aim_run2_pdk/` and `designs/` never import `sax`,
+    `jax` or `gdsfactoryplus`; `analysis/` may import `sax`/`jax` but not
+    `gdsfactoryplus`. No GF+ or cloud simulation.

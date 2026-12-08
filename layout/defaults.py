@@ -42,11 +42,11 @@ TORRES_DEV1 = {  # Helgason Device 1, reference topology (H = Helgason et al., D
     "main_width": 1.8,  # published: H Methods PDF p9
     "aux_width": 1.8,  # published: H Methods PDF p9
     "gap_ring_ring": 0.45,  # published: H Methods PDF p9 (edge-to-edge assumed)
-    "gap_main_bus": 0.30,  # published: H Methods PDF p9 (edge-to-edge assumed)
-    "gap_aux_bus": 0.67,  # published: H Methods PDF p9 (edge-to-edge assumed)
-    "bus_width": 1.2,  # placeholder (not a design value): the paper gives no bus width
+    "gap_main_bus": 0.415,  # simulated: gap for published Qe at 750 nm (Helgason Methods p9; the paper gives 0.30 at 740 nm)
+    "gap_aux_bus": 0.825,  # simulated: gap for published Qe at 750 nm (Helgason Methods p9; the paper gives 0.67 at 740 nm)
+    "bus_width": 1.8,  # simulated: bus width of the coupling runs, equal to the ring width (the paper gives no bus width)
     "second_bus": True,  # owner: a bus for each ring, bottom bus i couples both rings, top bus ii the main ring only
-    "gap_second_bus": 0.5,  # placeholder (not a design value): until the MATLAB value is approved
+    "gap_second_bus": 0.415,  # simulated: same Qe as the main bus (symmetric drop), design choice
     "second_bus_width": None,  # same as bus_width
 }
 ZHU_DEV2 = {  # Zhu Device 2, high-power ultra-broadband (Z = Zhu et al., DOI 10.1038/s41377-026-02186-9)
@@ -54,12 +54,14 @@ ZHU_DEV2 = {  # Zhu Device 2, high-power ultra-broadband (Z = Zhu et al., DOI 10
     "rc_radius": 247.664,  # simulated: FEM ring solver, 750 nm film (the paper gives FSRs, not radii)
     "nr_width": 1.8,  # published: Z p3
     "rc_width": 1.5,  # published: Z p3
-    "gap_rc_nr": 0.6,  # placeholder (not a design value)
-    "rc_bus_gap": 0.6,  # placeholder (not a design value)
-    "rc_bus_width": 1.2,  # placeholder (not a design value)
-    "nr_bus_gap": 0.6,  # placeholder (not a design value)
-    "nr_bus_width": 1.2,  # placeholder (not a design value)
-    "nr_wrap_angle": 30.0,  # placeholder (not a design value)
+    "gap_rc_nr": None,  # the smallest allowed gap of the active PDK, resolved when the device is built
+    "rc_bus_gap": 0.9,  # simulated: FEM pulley scan, 750 nm film; wrap reaches the published Qe
+    "rc_bus_width": 1.3,  # simulated: FEM pulley scan, 750 nm film
+    "nr_bus_gap": 1.0,  # simulated value: FEM pulley scan, 750 nm film; wrap reaches the published Qe
+    "nr_bus_width": 1.4,  # simulated: FEM pulley scan, 750 nm film
+    "nr_wrap_angle": 34.5,  # simulated: FEM pulley scan, first angle where K reaches the target (transitions not modelled)
+    "rc_wrap_angle": 44.0,  # simulated: FEM pulley scan, first angle where K reaches the target (transitions not modelled)
+    "rc_bus_coupling": "pulley",  # owner: pulley for both devices
     "rc_bus_ii_clearance": 50.0,  # assumed value: keeps the RC away from bus ii
     "bend_radius": 60.0,  # assumed value: Euler transition radius of the pulley buses
 }

@@ -93,12 +93,12 @@ def test_builders_make_the_device(zhu_script, device):
         split(table["nr_radius"])[0],
         split(table["rc_radius"])[0],
     )
-    assert comp.info["rc_bus_coupling"] == "point"
+    assert comp.info["rc_bus_coupling"] == "pulley"
     assert comp.info["lead_crossings"] == 4
     assert {"o_L_i", "o_R_i", "o_L_ii", "o_R_ii", "e_rc_1", "e_nr_2"} <= {
         p.name for p in comp.ports
     }
-    assert "gap_rc_nr" in comp.info["placeholders"]
+    assert not comp.info["placeholders"]  # every coupling value comes from the simulation tables
 
 
 def test_main_writes_both_gds(zhu_script, tmp_path):

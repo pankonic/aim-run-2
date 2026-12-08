@@ -95,3 +95,12 @@ directives, or run IDs. It also contains no comments that state the obvious. All
 on (published / simulated / assumed value / owner value / test value / placeholder). A guard test
 enforces this. The owner hand-edits `designs/`, so workers merge into the current files and never
 overwrite them.
+
+## Amendment 6 2026-12-08 (owner): Zhu RC coupler is a pulley
+Asked with the 750 nm results (the straight point coupler at AIM's recommended spacing reaches the
+published RC coupling only partly for Dev 2 and far short for Dev 3), the owner chose "Pulley for
+both". The Zhu RC-to-pump-bus coupler is therefore the pulley for Device 2 and Device 3; in
+`designs/zhu.py` the point version remains below it, commented out. This replaces item 2 of this
+ADR (point coupler default). The NR drop coupler remains a pulley. Each pulley gap is chosen at or
+above the recommended spacing, large enough that the wrap needed for the target coupling is long
+compared with the transition bends.

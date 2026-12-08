@@ -51,7 +51,7 @@ def test_tables_carry_published_provenance_and_labels():
         and split(mod.DEVICES["dev1_ref"]["second_bus"])[0] is False
     )
     assert "different regime" in split(mod.DEVICES["dev2"]["name"])[0]
-    assert split(mod.DEVICES["dev1"]["main_radius"])[1].startswith("simulated")
+    assert split(mod.DEVICES["dev1"]["main_radius"])[1].startswith("published")
     assert mod.PUBLISHED["dev1"]["fsr_main_aux_ghz"][0] == pytest.approx(99.79)
     assert mod.PUBLISHED["dev2"]["fsr_main_aux_ghz"] == (49.86, 486.5)
     assert (
