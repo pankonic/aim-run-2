@@ -1,6 +1,7 @@
 # ADR-0004 — Deliverables and phasing
 
-- Status: APPROVED (die interpretation open: OD-8)
+- Status: APPROVED (OD-8 and OD-11 resolved 2026-12-08; ADVISOR's OD-8 interpretation awaits
+  explicit owner confirmation, not blocking before M07)
 - Date: 2026-12-08
 - Authority: Owner directive, 2026-12-08
 
