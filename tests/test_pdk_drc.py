@@ -6,6 +6,7 @@ import pytest
 from layout.config import load_config
 from layout.couplers import edge_coupler
 from layout.heaters import ring_heater
+from layout.resonator import create_resonator
 from pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
 from pdk.layers import find_lyp, load_layer_map
 from pdk.rules import load_rules
@@ -75,3 +76,13 @@ def test_heater_negative_control_narrow_metal(real, tmp_path):
     c.add_polygon([(0, 0), (50, 0), (50, 0.5), (0, 0.5)], layer=lm["HMAM"])
     m, _ = _check(c, (3000, 3000), tmp_path, "negh")
     assert any(k.startswith("GF832a") for k in m)
+
+
+@pytest.mark.parametrize(("kind", "length"), [("ring", 0.0), ("racetrack", 120.0)])
+def test_resonator_deck_clean(real, tmp_path, kind, length):
+    rules, _, lm = real
+    gf.gpdk.PDK.activate()
+    r = create_resonator(rules, kind, 230.0, 1.8, length, layer=lm["ZNAM"])
+    m, ncat = _check(r, (3000, 4000), tmp_path, kind)
+    assert ncat > 50
+    assert m == {}

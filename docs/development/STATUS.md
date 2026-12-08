@@ -8,7 +8,7 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (closing commit `e5b4f68` after the INC-0001 rewrite; was `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner local, REVISE (unnamed rule-valued literals, guard code-mode); B3 resonator (T-M03-E3) and solver runs (T-M03-E2) in parallel worktrees (ADR-0001 amendment); Part D femwell replaced by MATLAB (OD-24) |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner pushed `ed25ed9`; B3 resonator (T-M03-E3) in progress by ENGINEERING; solver runs (T-M03-E2) next; parallel subagents await owner authorization in the Engineering session; Part D femwell replaced by MATLAB (OD-24) |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
 | M06 | Sweep plan (owner approval) | PROPOSED |
@@ -27,7 +27,7 @@ No milestone advances automatically.
 | T-M01-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-DOC-02 | DOCUMENTATION | VERIFIED 2026-12-08 | Keep canvas and file tree current with STATUS |
 | T-M02-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
-| T-M03-E1 | ENGINEERING | APPROVED → IN_PROGRESS (local only) | Leak-guard extension first, then primitives |
+| T-M03-E1 | ENGINEERING | IN_PROGRESS | A done; B1 pushed; B2 heater + C DRC runner pushed `ed25ed9` (ADVISOR re-scan clean); B3 = T-M03-E3; D replaced by T-M03-E2 phase 2 |
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
