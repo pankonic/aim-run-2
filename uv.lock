@@ -45,6 +45,7 @@ source = { editable = "." }
 dependencies = [
     { name = "gdsfactory" },
     { name = "gdsfactoryplus" },
+    { name = "sax" },
 ]
 
 [package.dev-dependencies]
@@ -57,6 +58,7 @@ dev = [
 requires-dist = [
     { name = "gdsfactory", specifier = "==9.51.0" },
     { name = "gdsfactoryplus" },
+    { name = "sax", specifier = "==0.18.2" },
 ]
 
 [package.metadata.requires-dev]

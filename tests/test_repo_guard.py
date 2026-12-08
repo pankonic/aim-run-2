@@ -90,13 +90,23 @@ def test_attribution_pattern_catches_samples_and_spares_claude_md():
     assert not FORBIDDEN_ATTRIBUTION.search("rename CLAUDE(1).md to CLAUDE.md")
 
 
-GFPLUS_IMPORT = re.compile(r"^\s*(?:import|from)\s+(?:gdsfactoryplus|gfp|jax)\b", re.MULTILINE)
+GFPLUS_IMPORT = re.compile(r"^\s*(?:import|from)\s+(?:gdsfactoryplus|gfp)\b", re.MULTILINE)
+SIMULATION_IMPORT = re.compile(
+    r"^\s*(?:import|from)\s+(?:jax|sax)\b", re.MULTILINE
+)  # allowed in analysis/ only
 CREDENTIAL = re.compile(r"://[^/\s]+:[^/\s]+@|eyJ[A-Za-z0-9_-]{10,}|api[_-]?key", re.IGNORECASE)
-OUR_CODE = ("layout", "aim_run2_pdk", "designs", "tests", "main.py")
+OUR_CODE = ("layout", "aim_run2_pdk", "designs", "tests", "main.py", "analysis")
+NO_SIMULATION_CODE = (
+    "layout",
+    "aim_run2_pdk",
+    "designs",
+    "tests",
+    "main.py",
+)  # everything except analysis/
 
 
-def test_our_code_does_not_import_gdsfactoryplus_or_jax():
-    """GF+ manages entries in pyproject.toml; this project's code must not depend on them."""
+def test_our_code_does_not_import_gdsfactoryplus_and_only_analysis_imports_sax_or_jax():
+    """GF+ manages entries in pyproject.toml; this project's code must not depend on them. Simulation libraries stay in analysis/."""
     bad = []
     for path in _tracked():
         if (
@@ -105,9 +115,20 @@ def test_our_code_does_not_import_gdsfactoryplus_or_jax():
             or not path.startswith(OUR_CODE)
         ):
             continue
-        if GFPLUS_IMPORT.search((REPO_ROOT / path).read_text(encoding="utf-8")):
+        text = (REPO_ROOT / path).read_text(encoding="utf-8")
+        if GFPLUS_IMPORT.search(text) or (
+            path.startswith(NO_SIMULATION_CODE) and SIMULATION_IMPORT.search(text)
+        ):
             bad.append(path)
     assert not bad, bad
+
+
+def test_import_patterns_find_their_targets():
+    assert SIMULATION_IMPORT.search("import sax")
+    assert SIMULATION_IMPORT.search("from jax import numpy")
+    assert not SIMULATION_IMPORT.search("import saxophone")
+    assert GFPLUS_IMPORT.search("import gdsfactoryplus as gfp")
+    assert not GFPLUS_IMPORT.search("from jax import numpy")
 
 
 @pytest.mark.parametrize("name", ["pyproject.toml", "uv.lock"])

@@ -12,8 +12,8 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M04 | `create_zhu_device` | CLOSED 2026-12-08 (ADVISOR): paper orientation, RC and NR pulleys (owner "Pulley for both"), coupling-matched values, run-time sweep floor; pushed `108a4eb`, `65840f9`; 389 tests, real deck clean on all cells. Open: pulley transitions not modelled |
 | M05 | `create_victor_torres_device` | CLOSED 2026-12-08 (ADVISOR): two-bus standard + paper reference, coupling-matched gaps at published radii; pushed `108a4eb`, `65840f9`; real deck clean |
 | M06 | Sweep and calibration plan | FIRST PASS DONE 2026-12-08 (`65840f9`, plans/M06.md, ADR-0012); owner second-pass review pending |
-| M07 | Placement + routing: `ZHU.gds`, `VICTOR_TORRES.gds` | IN_PROGRESS: T-M07-E0 capacity (density objective), then T-M07-E1 dies |
-| M08 | Verification of both | PROPOSED |
+| M07 | Placement + routing: `ZHU.gds`, `VICTOR_TORRES.gds` | FIRST PASS DONE 2026-12-08 (`4834ad6`, `edc1429`): V1 17 dev (9/8), V2 21, VICTOR_TORRES 32, ZHU 20; zero official-DRC markers on all four; owner second-pass review pending |
+| M08 | Verification of both | IN_PROGRESS: T-M08-E1 report, then T-M08-E2 SAX |
 | M09 | `AIM_RUN_2.gds` combination, release decision | PROPOSED |
 
 No milestone advances automatically.

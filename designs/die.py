@@ -83,6 +83,14 @@ def _boxes(row_devices) -> list[tuple[float, float, float, float]]:
     return [(d.x_left, d.y_bottom, d.x_right, d.y_top) for d in row_devices]
 
 
+def _crossings(device) -> dict[str, int]:
+    """Lead crossings of each bus of a device, from its metadata."""
+    out: dict[str, int] = {}
+    for x in device.info.get("crossings", []):
+        out[x["bus"]] = out.get(x["bus"], 0) + 1
+    return out
+
+
 def column(k: int) -> str:
     """Column letters A, B, ..., Z, AA, ..."""
     out, k = "", k + 1
@@ -122,7 +130,12 @@ def dual_block(family: str, n: int, row: str) -> Block:
         hi,
         fam.ports * n,
         max(r["length_um"] for r in records),
-        {"ring_ring_um": gaps, "row": row, "boxes": _boxes(boxes)},
+        {
+            "ring_ring_um": gaps,
+            "row": row,
+            "boxes": _boxes(boxes),
+            "crossings": [_crossings(d) for d in devices],
+        },
     )
 
 
@@ -503,6 +516,11 @@ def write_manifest(
             gap = block.detail["ring_ring_um"][r["device"]]
             fam_key = r["family"]
             table = "torres_" + fam_key.split("_")[1] if fam_key.startswith("torres") else fam_key
+            entry["route_length_um"] = r.get("length_um", 0.0)
+            entry["bends"] = r.get("bends", 0)
+            entry["crossings_on_bus"] = block.detail["crossings"][r["device"]].get(
+                _bus(r["port"]), 0
+            )
             entry["ring_ring_um"] = gap
             entry["predicted_j_over_2pi_ghz"] = sweeps.predicted_j(table.replace("_ref", ""), gap)
         rows.append(entry)
