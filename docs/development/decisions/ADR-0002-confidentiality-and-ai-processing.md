@@ -1,0 +1,40 @@
+# ADR-0002 — Confidentiality and AI-processing authorization
+
+- Status: APPROVED (rows marked PENDING remain open)
+- Date: 2026-12-08
+- Authority: Owner for PDK row (verbatim: "you can read everything in the PDK", 2026-12-08);
+  ADVISOR for papers row (published material); other rows pending owner
+
+## Authorization matrix (Claude Code / Anthropic processing only)
+
+| Material | Location (relative to `AIM Run 2/`) | Claude may read | Status |
+|---|---|---|---|
+| Foundry PDK, design guides, DRC deck, macros, frame GDS, waiver template | `PDK/` | Yes | APPROVED by owner |
+| Research papers (Zhu et al.; Helgason et al.) | `Papers/` | Yes | APPROVED by ADVISOR: published, public DOIs, owner directed designs from both papers. Owner may revoke. |
+| Previous-run code and images | `Previous Run/` | Yes, read and check only; never imported or executed as a dependency | APPROVED by owner 2026-12-08 ("yes that is fine just check not import") |
+| Owner email rule amendment | not yet supplied; owner gives date 11/30/26 | Yes once supplied (same class as PDK) | PENDING: file or text not yet in workspace |
+
+## Rules
+1. Authorization covers Claude Code sessions of this project only. No other AI service (OpenAI
+   Codex, others) and no connector (Google Drive/Sheets, Claude Docs, artifacts, Apify, web-fetch)
+   may receive PDK content, PDK-derived values, layouts, GDS, DRC reports or screenshots.
+   Public web searches use generic queries without confidential values.
+2. PDK files are immutable. Do not modify, move, rename or redistribute them. The PowerPoint lock
+   file `PDK/~$WaiverRequestTemplate.pptx` is left alone.
+3. Reading is authorized; disclosure is not. PDK-derived values (layer numbers, rule values, stack
+   data, frame geometry) stay out of tracked files and out of the vault. Tracked code loads them at
+   run time from the local PDK (`AIM_PDK_ROOT`) or from ignored local configuration. Confidential
+   audit records live in `aim-run-2/.local/`. Tracked documents cite them by local-only identifier.
+4. Git ignores `out/`, `.local/`, local config, `.env*`, GDS/OAS, DRC reports, logs, caches,
+   credentials, and PDK file types (`.lyp .lyt .drc .lydrc .lym`), PDFs and images. A pytest guard
+   fails on forbidden tracked files. `.gitignore` is not relied on alone: ADVISOR reviews
+   `git ls-files` and history before any push.
+5. Remote: owner authorized a private GitHub repository `aim-run-2` (2026-12-08, OD-3 "yes"),
+   created only after ADVISOR verifies M00 and reviews `git ls-files` and history. Each later push
+   still requires ADVISOR review of tracked content. Visibility stays private; any change is
+   owner-only.
+6. Leak response: stop, notify ADVISOR and owner, do not rewrite history without owner approval.
+7. The Obsidian vault receives no confidential values. Sync status is open owner decision OD-6;
+   no vault notes are written until it is resolved.
+8. PDK-derived values are never committed, including to the private repository (owner, 2026-12-08,
+   OD-10: "no dont do thaat"). They live in `.local/` and ignored local configuration only.
