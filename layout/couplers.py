@@ -1,8 +1,17 @@
-"""Edge coupler: inverse taper whose tip penetrates the dicing band, plus an access waveguide."""
+"""Couplers: inverse-taper edge coupler (tip in the dicing band) and the pulley bus coupler."""
+
+import math
 
 import gdsfactory as gf
+import klayout.db as kdb
 
-from layout.constraints import Assumptions, Constraints, get_assumptions, get_constraints
+from layout.constraints import (
+    Assumptions,
+    Constraints,
+    effective_curve_edge,
+    get_assumptions,
+    get_constraints,
+)
 
 SIDES = ("left", "right")
 
@@ -118,3 +127,118 @@ def edge_coupler(
         label_layer,
         label_offset,
     )
+
+
+GRID_TOLERANCE = 3  # grid steps of slack when comparing distances after snapping
+MIN_POINTS = 8  # fewest points on a curved section
+END_POINT = 1  # an arc of n segments has n + 1 points
+BEND_P = 0.5  # share of the transition bend that is an Euler spiral (gdsfactory default)
+PROBE_POINTS = 400  # points of the throw-away bend used to measure its length
+
+
+@gf.cell
+def _pulley_cell(
+    outer: float,
+    bus_width: float,
+    gap: float,
+    coupling_angle: float,
+    bend_radius: float,
+    wg_length: float,
+    step: float,
+    layer: gf.typings.LayerSpec,
+) -> gf.Component:
+    """Wrap arc concentric with the ring plus Euler transitions to horizontal tails; ring centre at the origin."""
+    wrap_radius = outer + gap + bus_width / 2
+    half = coupling_angle / 2
+    xs = gf.cross_section.cross_section(width=bus_width, layer=layer)
+
+    def points(length: float, radius: float) -> int:
+        outer_scale = (radius + bus_width / 2) / radius
+        return max(MIN_POINTS, math.ceil(length * outer_scale / step) + END_POINT)
+
+    probe = gf.path.euler(radius=bend_radius, angle=half, p=BEND_P, npoints=PROBE_POINTS)
+    bend_points = points(probe.length(), bend_radius)
+
+    def bend() -> gf.Path:
+        return gf.path.euler(radius=bend_radius, angle=half, p=BEND_P, npoints=bend_points)
+
+    # the wrap arc turns clockwise, so its centre lies to the right of the heading at the end of the first bend
+    end_x, end_y = bend().points[-1]
+    heading = math.radians(bend().end_angle)
+    centre_x = end_x + wrap_radius * math.sin(heading)
+    centre_y = end_y - wrap_radius * math.cos(heading)
+    lead = wg_length - centre_x
+    if lead < 0:
+        raise ValueError("wg_length is too short for the wrap and the transition bends")
+    arc = gf.path.arc(
+        radius=wrap_radius,
+        angle=-coupling_angle,
+        npoints=points(wrap_radius * math.radians(coupling_angle), wrap_radius),
+    )
+    path = bend() + arc + bend()
+    if lead > 0:
+        straight = gf.path.straight(length=lead, npoints=2)
+        path = straight + path + gf.path.straight(length=lead, npoints=2)
+    path.move((-wg_length, -centre_y))
+    c = gf.Component()
+    ref = c << path.extrude(xs)
+    c.add_ports(ref.ports)
+    c.flatten()
+    return c
+
+
+def pulley_coupler(
+    radius: float,
+    ring_width: float,
+    bus_width: float,
+    gap: float,
+    coupling_angle: float,
+    wg_length: float,
+    bend_radius: float,
+    layer: gf.typings.LayerSpec = "WG",
+    *,
+    constraints: Constraints | None = None,
+) -> gf.Component:
+    """Bus waveguide that wraps a ring over `coupling_angle` degrees at an edge-to-edge `gap` (a pulley coupler).
+
+    Ring centre at the origin, `radius` the ring CENTRELINE radius. The bus runs horizontally from `o1` (x = -wg_length) to `o2`
+    (x = +wg_length), rises through Euler transitions of minimum radius `bend_radius` and follows the ring concentrically over the wrap
+    angle. Curved sections get enough points that no chord exceeds the curve edge limit of the active PDK.
+
+    Native check (recorded): gdsfactory 9.51's `coupler_pulley` was tried first. Its Bezier tails stay outside the ring only when the
+    half length is about 3.4 times the ring radius (compact tails run through the ring), so this helper builds the path from gdsfactory's
+    own path parts (straight, Euler, arc) instead. The edge-to-edge gap is checked on the polygons.
+    """
+    rules = get_constraints(constraints)
+    if min(radius, ring_width, bus_width, gap, wg_length, bend_radius) <= 0:
+        raise ValueError("radius, widths, gap and lengths must be positive")
+    if bus_width < rules.wg_min_width or ring_width < rules.wg_min_width:
+        raise ValueError("a width is below the waveguide minimum width")
+    if gap < rules.wg_min_space:
+        raise ValueError("gap is below the waveguide minimum space")
+    if not 0 < coupling_angle < 180:
+        raise ValueError("coupling_angle must be between 0 and 180 degrees")
+    outer = radius + ring_width / 2
+    comp = _pulley_cell(
+        outer,
+        bus_width,
+        gap,
+        coupling_angle,
+        bend_radius,
+        wg_length,
+        effective_curve_edge(constraints),
+        layer,
+    )
+    # every vertex must keep the ring clearance: closer than outer + gap means an overlap or a too small gap
+    nearest = min(
+        math.hypot(p.x, p.y) * gf.kcl.dbu
+        for poly in kdb.Region(comp.begin_shapes_rec(gf.get_layer(layer))).each()
+        for p in poly.each_point_hull()
+    )
+    if nearest < outer + gap - GRID_TOLERANCE * gf.kcl.dbu:
+        raise ValueError("the bus enters the ring clearance: increase wg_length or bend_radius")
+    comp.info["kind"] = "pulley"
+    comp.info["gap"] = gap
+    comp.info["coupling_angle"] = coupling_angle
+    comp.info["wrap_radius"] = outer + gap + bus_width / 2
+    return comp
