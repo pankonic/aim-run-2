@@ -51,16 +51,35 @@ def test_ports_and_no_ring_inside(tmp_path):
         assert all(math.hypot(p.x, p.y) / PER_UM > inner for p in poly.each_point_hull())
 
 
-def test_edge_to_edge_gap_is_measured_on_the_polygons(tmp_path):
-    c = _build(layer=WGL)
-    _, region = _polygons(c, tmp_path)
-    outer = RING + RING_WIDTH / 2
+@pytest.mark.parametrize("gap", [0.45, 0.8])  # test value
+@pytest.mark.parametrize("ring", [87.0, 200.0])  # test value
+def test_edge_to_edge_gap_is_measured_on_the_polygons(tmp_path, gap, ring):
+    c = _build(layer=WGL, gap=gap, radius=ring, wg_length=ring + 80.0)
+    keep, region = _polygons(c, tmp_path)
+    assert keep is not None
+    outer = ring + RING_WIDTH / 2
     nearest = min(
         math.hypot(p.x, p.y) / PER_UM - outer
         for poly in region.each()
         for p in poly.each_point_hull()
     )
-    assert nearest == pytest.approx(GAP, abs=0.003)
+    assert nearest == pytest.approx(gap, abs=0.002)  # within about two grid steps of snapping
+
+
+def test_clearance_check_rejects_a_bus_that_runs_into_the_ring(monkeypatch):
+    """The construction never intrudes for valid inputs, so the check is exercised with a deliberately broken cell."""
+    import gdsfactory as gf
+
+    from layout import couplers
+
+    def broken(*args, **kwargs):
+        c = gf.Component()
+        c.add_polygon([(0, 0), (20, 0), (20, 2), (0, 2)], layer=WGL)  # sits inside the ring
+        return c
+
+    monkeypatch.setattr(couplers, "_pulley_cell", broken)
+    with pytest.raises(ValueError, match="clearance"):
+        _build(layer=WGL)
 
 
 def test_wrap_angle_sets_the_arc_extent(tmp_path):

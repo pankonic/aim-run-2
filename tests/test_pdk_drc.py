@@ -10,7 +10,7 @@ from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
 from aim_run2_pdk.layer_map import find_lyp, load_layer_map
-from layout.couplers import edge_coupler
+from layout.couplers import edge_coupler, pulley_coupler
 from layout.heaters import ring_heater
 from layout.resonator import create_resonator
 
@@ -76,5 +76,15 @@ def test_heater_negative_control_narrow_metal(real, tmp_path):
 def test_resonator_deck_clean(real, tmp_path, kind, length):
     r = create_resonator(kind, 230.0, 1.8, length)
     m, ncat = _check(r, (3000, 4000), tmp_path, kind)
+    assert ncat > 50
+    assert m == {}
+
+
+def test_ring_with_pulley_bus_deck_clean(real, tmp_path):
+    """Ring plus a pulley bus on the real PDK: recommended-space gap, so the official deck must stay silent."""
+    c = gf.Component("ring_pulley")
+    c << create_resonator("ring", 230.0, 1.8)
+    c << pulley_coupler(230.0, 1.8, 1.4, 0.6, 30.0, 330.0, 150.0)  # test value
+    m, ncat = _check(c, (3000, 4000), tmp_path, "pulley")
     assert ncat > 50
     assert m == {}
