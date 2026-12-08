@@ -1,7 +1,6 @@
 # ADR-0004 — Deliverables and phasing
 
-- Status: APPROVED (OD-8 and OD-11 resolved 2026-12-08; ADVISOR's OD-8 interpretation awaits
-  explicit owner confirmation, not blocking before M07)
+- Status: APPROVED (OD-8 and OD-11 resolved and confirmed by owner 2026-12-08)
 - Date: 2026-12-08
 - Authority: Owner directive, 2026-12-08
 
@@ -38,7 +37,12 @@ layouts, routes each candidate with GDSFactory, rejects failures and ranks survi
 
 ## OD-8 resolved (owner, 2026-12-08)
 Owner: "do a full die for this, and for the B) yes that is the idea".
-ADVISOR interpretation, to be confirmed by the owner in the next report:
+Owner confirmation (2026-12-08): "yes each a full die, these are mainly for testing, and
+AIM_RUN_2.gds is 1 die, split top and botth half roughly".
+Confirmed decision:
+- Split of `AIM_RUN_2.gds` is top half / bottom half, one family per half. Because the coupler
+  facets are the left and right edges, each family gets roughly half of each facet's coupler
+  capacity. Which family sits on top is proposed in M07.
 - `ZHU.gds` and `VICTOR_TORRES.gds` are each a full die (proposed 6000 x 8500 µm, subject to the
   M01 frame check), packed with that family only.
 - `AIM_RUN_2.gds` is one die split between the two families, roughly half each.

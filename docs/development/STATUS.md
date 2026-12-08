@@ -39,7 +39,7 @@ ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deli
 |---|---|---|
 | OD-6 | Owner turned Obsidian Sync off; ADVISOR verified `core-plugins.json` `"sync": false`, `"publish": false` | ADR-0002 rule 7 |
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
-| OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full dies; `AIM_RUN_2.gds` one die split between both families | ADR-0004 |
+| OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
 | OD-3 | Private GitHub repo `aim-run-2` authorized after M00 verified | ADR-0002 rule 5 |
 | OD-9 | `Previous Run/` may be read and checked, never imported | ADR-0002, T-M02-E1 |
