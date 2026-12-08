@@ -59,7 +59,7 @@ FAMILIES = {
         victor_torres_rows.gaps_for,
     ),
     "zhu_dev2": (ZHU_DUAL, zhu_rows.make_device, "dev2", zhu_rows.gaps_for),
-    "zhu_dev3": (ZHU_DUAL, zhu_rows.make_device, "dev3", zhu_rows.gaps_for),
+    "zhu_dev3": (ZHU_DUAL, zhu_rows.make_device, "dev3", lambda n: zhu_rows.gaps_for(n, "dev3")),
 }
 
 

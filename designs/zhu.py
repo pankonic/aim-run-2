@@ -116,13 +116,16 @@ DEVICES = {
 
 
 PUBLISHED_G_GHZ = {"dev2": 1.65, "dev3": 0.73}  # published: Z Methods p8 (G/2pi)
-SWEEP_STEP = 0.05  # assumed value: first-pass sweep step, Zhu rows rise from the smallest allowed gap in steps of this size
+SWEEP_STEPS = {
+    "dev2": 0.05,  # assumed value: first-pass sweep step, Zhu rows rise from the smallest allowed gap in steps of this size
+    "dev3": 0.025,  # assumed value: first-pass sweep step, Dev 3 splitting range from the SAX analysis
+}
 SWEEP_COUNT = 5  # assumed value: points per row before the capacity study
 
 
 def ring_ring_sweep(device: str) -> dict:
     """The ring-ring sweep of the row of `device` and the predicted J/2pi at each point (generated at run time)."""
-    points = sweeps.from_floor(SWEEP_STEP, SWEEP_COUNT)
+    points = sweeps.from_floor(SWEEP_STEPS[device], SWEEP_COUNT)
     return {
         "spacing_um": (
             points,

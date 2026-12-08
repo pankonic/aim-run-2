@@ -21,8 +21,8 @@ def make_device(device: str, ring_gap: float):
     return create_zhu_device(**kw)
 
 
-def gaps_for(n: int) -> list[float]:
-    return sweeps.from_floor(zhu.SWEEP_STEP, n)
+def gaps_for(n: int, device: str = "dev2") -> list[float]:
+    return sweeps.from_floor(zhu.SWEEP_STEPS[device], n)
 
 
 def main(out: Path = OUT) -> list[dict]:
