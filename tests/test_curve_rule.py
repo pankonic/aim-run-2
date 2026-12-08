@@ -149,3 +149,22 @@ def test_pdk_bends_use_the_limit(pdk, tmp_path, name):
         radius=30.0, cross_section="waveguide"
     )  # native default sampling, for contrast
     assert _vertices(c, tmp_path, LEVELS["WG"]) > _vertices(default_points, tmp_path, LEVELS["WG"])
+
+
+def test_routes_made_through_the_strategy_use_the_fine_bends(pdk):
+    """The route's bend instance must carry more points than gdsfactory's default sampling of the same bend."""
+    from layout.couplers import edge_coupler
+
+    c = gf.Component()
+    a = c << edge_coupler("WG", side="left")
+    b = c << edge_coupler("WG", side="right")
+    b.dmove((1500.0, 300.0))  # test value
+    pdk.routing_strategies["route_bundle"](c, [(a.ports["o1"], b.ports["o1"])])
+    bend = next(i.cell for i in c.insts if i.cell.name.startswith("bend_euler"))
+    native = gf.components.bend_euler(
+        radius=100.0, cross_section="waveguide", npoints=100
+    )  # test value
+    layer = gf.get_layer("WG")
+    assert sum(p.num_points() for p in kdb.Region(bend.begin_shapes_rec(layer)).each()) > sum(
+        p.num_points() for p in kdb.Region(native.begin_shapes_rec(layer)).each()
+    )
