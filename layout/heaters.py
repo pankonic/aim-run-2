@@ -4,7 +4,13 @@ import math
 
 import gdsfactory as gf
 
-from layout.constraints import Assumptions, Constraints, get_assumptions, get_constraints
+from layout.constraints import (
+    Assumptions,
+    Constraints,
+    effective_curve_edge,
+    get_assumptions,
+    get_constraints,
+)
 
 LEAD_DIRECTIONS = (
     "up",
@@ -12,6 +18,7 @@ LEAD_DIRECTIONS = (
 )  # facets are on the left and right edges only (owner decision): pads go to the top or bottom
 MAX_OPENING_DEG = 90.0
 FEWEST = 1  # smallest array count
+END_POINT = 1  # an arc of n segments has n + 1 points
 DIGITS = 4  # metadata rounding
 ARRAY_SHAPE = (4, 4)  # assumed value: contact array per terminal
 
@@ -109,12 +116,14 @@ def _ring_heater_cell(
     y_pad: float,
     lead_margin: float,
     lead_direction: str,
+    step: float,
 ) -> gf.Component:
     c = gf.Component()
     o_deg, s = _opening_geometry(radius, pad_pitch)
     # heater arc: native path arc, rotated so that its ends sit at +-o/2 around the +y axis
     xs = gf.cross_section.cross_section(width=width, layer=layer_heater)
-    npts = max(200, int(math.radians(360 - o_deg) * radius / 2.0))
+    outer_arc = math.radians(360 - o_deg) * (radius + width / 2)
+    npts = math.ceil(outer_arc / step) + END_POINT
     arc = c << gf.path.arc(radius=radius, angle=360 - o_deg, npoints=npts).extrude(xs)
     arc.dmove((0, -radius))
     arc.drotate(180 + o_deg / 2, center=(0, 0))
@@ -213,6 +222,6 @@ def ring_heater(
     )
     comp = _ring_heater_cell(
         layers["heater"], layers["via"], layers["line"], layers["opening"], radius, w, ps, pp,
-        rules.via_size, vp, via_array[0], via_array[1], patch_x, patch_y, opening, y_pad, lead_margin, lead_direction,
+        rules.via_size, vp, via_array[0], via_array[1], patch_x, patch_y, opening, y_pad, lead_margin, lead_direction, effective_curve_edge(constraints),
     )  # fmt: skip
     return comp

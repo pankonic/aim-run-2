@@ -39,3 +39,27 @@
    `out/`. Results are labeled "simulated (owner MATLAB FEM)". Any PDK-derived inputs (stack
    thicknesses, indices from the guide) are passed from ignored local configuration and are not
    listed in tracked results. femwell (rule 8) is optional, for an independent cross-check only.
+
+## Amendment 2026-12-08 (OD-26, owner: "viewing layouts")
+10. GDSFactory+ may be used by the owner as a local layout viewer only. It is not part of the
+    project environment: no `[tool.gdsfactoryplus]` entry, no Python change, no PDK packaging,
+    and its environment actions (Sync UV environment, Add package, Remove .venv) are not used on
+    `aim-run-2`. Its files (`.vscode/`, `build/`) stay untracked. Telemetry stays disabled.
+    Preferred viewer for AIM layouts remains desktop KLayout with the official `.lyp` (offline,
+    correct AIM layer colours); the project viewer CLI (`layout/viewer.py` per CLAUDE.md §6)
+    launches KLayout. Any GF+ cloud feature (remote simulation, AI, sharing) needs an ADR-0002
+    review first.
+
+## Amendment 2026-12-08 (OD-28 supersedes rule 10; owner: "i need these checks to pass", then "yes i approve")
+11. GDSFactory+ health checks must pass in `aim-run-2`. Rule 10 (viewer only) is replaced by:
+    - the project is packaged (Hatchling) and installs itself editable; the PDK module is renamed
+      `pdk` to `aim_run2_pdk` (`pdk` is a taken PyPI name; `aim_run2_pdk` returned 404 on
+      PyPI 2026-12-08) and exposes `PDK`; `[tool.gdsfactoryplus.pdk] name = "aim_run2_pdk"`;
+    - AIM values still load only from ignored local files; `layout/` stays PDK-agnostic;
+    - GF+ may add its managed SDK constraint to `pyproject.toml`/`uv.lock`; every such change
+      is reviewed by ENGINEERING and ADVISOR before commit (incident 2026-12-08: GF+ added the
+      unrelated PyPI package `null` when the PDK name was unset; reverted);
+    - owner does not use "Install PDK", "Add package" or "Remove .venv" without ADVISOR review;
+    - GF+ AI assistant (ChipMonk) and cloud simulation are not used (ADR-0002 rule 1; the AI
+      re-sends file contents to a hosted model); local DRC and licence checks are allowed;
+    - Python stays 3.14 unless Worker Health fails on it; a 3.12 change needs a separate owner yes.

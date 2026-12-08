@@ -47,6 +47,7 @@ def _make_constraints() -> Constraints:
         line_min_space=1.3,
         line_min_area=4.2,
         wg_to_dicing=5.7,
+        curve_max_edge=0.06,  # test value
         dicing_overlap_min=4.3,
         dicing_overlap_max=16.0,
         opening_min_width=38.0,

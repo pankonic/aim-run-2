@@ -31,9 +31,11 @@ No milestone advances automatically.
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
+| T-M03-E6 | ENGINEERING | APPROVED | Guide curve rule (edge-segment limit, value local): PDK-wide chord control incl. routing bends; supplemental readback checker; GDS split vs OASIS XOR check; before M04 |
+| T-M03-E7 | ENGINEERING | APPROVED | GF+ compatibility: Hatchling packaging, `pdk` to `aim_run2_pdk`, `PDK` attribute, `[tool.gdsfactoryplus.pdk]`; tests/geometry unchanged |
 | T-M04-E1 | ENGINEERING | APPROVED (planning only) | Draft `plans/M04.md` in parallel (owner: parallelize) |
 | T-M05-E1 | ENGINEERING | APPROVED (planning only) | Draft `plans/M05.md` in parallel |
-| T-M03-E5 | ENGINEERING | APPROVED | `pdk/` gpdk-style layout (OD-25); geometry unchanged |
+| T-M03-E5 | ENGINEERING | DONE, GO PUSH `ab0ee47` (ADVISOR scan clean) | `pdk/` gpdk-style (get_pdk, layer_map, cross_section, tech, cells, drc); geometry unchanged |
 | T-M03-E4 | ENGINEERING | DONE, pushed `b193c42` (+ `78c3098` follow-up); ADVISOR scan clean | `layout/` PDK-agnostic: typed `LayoutConstraints(Constants)` from active PDK, no `pdk` import (ADR-0008) |
 | T-M03-E3 | ENGINEERING | DONE, pushed `4bb1b5b` (ADVISOR scan clean; milestone review pending) | `layout/resonator.py` ring + racetrack; moves to generic constraints in T-M03-E4 |
 | T-TOOL-01 | ENGINEERING | VERIFIED 2026-12-08 | SiEPIC-Tools 0.5.31; batch import OK; M01 DRC smoke unchanged; import makes one version-check GET to api.github.com (no design data, ADVISOR read source) |
@@ -56,6 +58,9 @@ labeling.
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
 | OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
+| OD-27 | Foundry question (owner relays to AIM): is guide "Drawing Curves" Rule 1 (edge-segment limit) enforced by the golden DRC, and measured how on the manufacturing grid (snapped edges, merged collinear edges)? Large-radius arcs cannot meet it edge-by-edge after grid snapping | OPEN, non-blocking; meanwhile pre-snap chords at the limit, residual reported as informational (T-M03-E6) |
+| OD-28 | GF+ checks must pass: package project, PDK renamed `aim_run2_pdk`, `[tool.gdsfactoryplus.pdk]`; GF+ file edits reviewed; no GF+ AI/cloud sim (supersedes OD-26) | ADR-0003 rule 11, T-M03-E7 |
+| OD-26 | GDSFactory+ = local viewer only (superseded by OD-28) | ADR-0003 rule 10 |
 | OD-25 | `pdk/` restructured like GDSFactory gpdk (get_pdk, layer_map, cross_section, tech, cells); one repo; AIM values local only | T-M03-E5 |
 | OD-24 | Owner MATLAB FEM solver is the primary simulation tool; femwell optional cross-check | ADR-0003 rule 9 |
 | OD-23 | Purge old commits from GitHub: owner files GitHub Support request (draft in INC-0001) | INC-0001 |

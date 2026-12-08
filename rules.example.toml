@@ -14,6 +14,7 @@ line_min_width = 0
 line_min_space = 0
 line_min_area = 0
 wg_to_dicing = 0
+curve_max_edge = 0
 dicing_overlap_min = 0
 dicing_overlap_max = 0
 opening_min_width = 0

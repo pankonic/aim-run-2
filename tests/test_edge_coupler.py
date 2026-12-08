@@ -33,7 +33,7 @@ def test_facets_only_left_right(side):
 @pytest.mark.parametrize(
     "kw",
     [
-        {"tip_width": 0.05},  # below minimum width
+        {"tip_width": 0.04},  # test value: below minimum width
         {"bus_width": 0.1},  # test value: narrower than tip
         {"length": 0},
         {"access_length": -1},

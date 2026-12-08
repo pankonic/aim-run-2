@@ -5,17 +5,9 @@ import math
 import gdsfactory as gf
 import klayout.db as kdb
 
-from layout.constraints import Constraints, get_constraints
+from layout.constraints import Constraints, effective_curve_edge, get_constraints
 
 KINDS = ("ring", "racetrack", "custom")
-SAGITTA_UM = (
-    0.0005  # largest gap between the polygon and the true circle, sets the point spacing on arcs
-)
-CHORD_CAP_UM = 1.0
-
-
-def _chord(radius: float) -> float:
-    return min(CHORD_CAP_UM, math.sqrt(8 * radius * SAGITTA_UM))
 
 
 def _validate(rules: Constraints, kind: str, radius: float, width: float, straight_length: float):
@@ -37,10 +29,14 @@ def _validate(rules: Constraints, kind: str, radius: float, width: float, straig
 
 @gf.cell
 def _resonator_cell(
-    kind: str, radius: float, width: float, straight_length: float, layer: gf.typings.LayerSpec
+    kind: str,
+    radius: float,
+    width: float,
+    straight_length: float,
+    layer: gf.typings.LayerSpec,
+    step: float,
 ) -> gf.Component:
     c = gf.Component()
-    step = _chord(radius)
     if kind == "ring":
         c << gf.components.ring(radius=radius, width=width, distance_resolution=step, layer=layer)
     else:
@@ -95,5 +91,8 @@ def create_resonator(
     Constraints come from the active PDK unless overridden; they are checked here and are not part of the cached cell.
     kind 'custom' is reserved.
     """
-    _validate(get_constraints(constraints), kind, radius, width, straight_length)
-    return _resonator_cell(kind, radius, width, straight_length, layer)
+    rules = get_constraints(constraints)
+    _validate(rules, kind, radius, width, straight_length)
+    # the polygon's outer edge is longer than the centreline chord by (radius + half width) / radius
+    step = effective_curve_edge(constraints) * radius / (radius + width / 2)
+    return _resonator_cell(kind, radius, width, straight_length, layer, step)

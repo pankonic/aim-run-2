@@ -87,3 +87,61 @@ def place_with_frame(
     )
     ly.write(str(out))
     return Path(out)
+
+
+# Value-free, local, supplemental. Kept as text (and written to a temporary file) because tracked *.drc files are not allowed here.
+SUPPLEMENTAL_CURVES = r"""
+# SUPPLEMENTAL, LOCAL: not a foundry check and not a substitute for the foundry deck.
+# Reports edges longer than a limit that are not within one degree of axis-parallel or 45 degrees, on the given layers
+# (curved outlines). On a grid, near-axis and near-45 edges of long run are grid effects, so they are left out.
+# Inputs arrive with -rd: input (GDS), report (output .lyrdb), limit (micrometres), layers ("layer/datatype,layer/datatype").
+source($input)
+report("supplemental curve edge check (local, informational)", $report)
+limit = $limit.to_f.um
+$layers.split(",").each do |ld|
+  layer, datatype = ld.split("/").map(&:to_i)
+  edges = input(layer, datatype).edges
+  long_edges = edges.with_length(limit * 1.001, nil)
+  curved = long_edges
+  [-90, -45, 0, 45, 90, 135, 180].each { |a| curved = curved.without_angle((a - 1).degree, (a + 1).degree) }
+  curved.output("curve_edge_#{layer}_#{datatype}", "edge longer than the limit on a curve")
+end
+"""
+
+
+def curve_edge_metric(
+    gds: str | Path,
+    report: str | Path,
+    layers: list[tuple[int, int]],
+    limit_um: float,
+    klayout_exe: str | Path,
+) -> dict[str, float]:
+    """Run the supplemental curve-edge deck (local and informational, not a foundry check) and return its metric.
+
+    Returns {"count": number of edges longer than the limit, "max_um": the longest}. The limit arrives at run time (it comes
+    from the local constraints); nothing about it is stored in the deck.
+    """
+    gds, report = Path(gds).resolve(), Path(report).resolve()
+    report.unlink(missing_ok=True)
+    spec = ",".join(f"{a}/{b}" for a, b in layers)
+    with tempfile.TemporaryDirectory() as td:
+        script = Path(td) / "supplemental_curves.drc"
+        script.write_text(SUPPLEMENTAL_CURVES, encoding="utf-8")
+        r = subprocess.run(
+            [
+                str(klayout_exe), "-b", "-r", str(script),
+                "-rd", f"input={gds}", "-rd", f"report={report}", "-rd", f"limit={limit_um}", "-rd", f"layers={spec}",
+            ],
+            capture_output=True, text=True, timeout=600, check=False,
+        )  # fmt: skip
+    if r.returncode != 0 or not report.is_file():
+        raise RuntimeError(f"curve deck failed (exit {r.returncode}): {r.stderr[-400:]}")
+    db = rdb.ReportDatabase("curves")
+    db.load(str(report))
+    count, longest = 0, 0.0
+    for item in db.each_item():
+        count += 1
+        for v in item.each_value():
+            if v.is_edge():
+                longest = max(longest, v.edge().length())  # report geometry is in micrometres
+    return {"count": count, "max_um": longest}

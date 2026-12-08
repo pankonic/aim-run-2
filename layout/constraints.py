@@ -31,6 +31,7 @@ class Constraints:
     line_min_space: float
     line_min_area: float
     wg_to_dicing: float
+    curve_max_edge: float
     dicing_overlap_min: float
     dicing_overlap_max: float
     opening_min_width: float
@@ -77,6 +78,7 @@ class LayoutConstraints(Constants):
     line_min_space: float = math.nan
     line_min_area: float = math.nan
     wg_to_dicing: float = math.nan
+    curve_max_edge: float = math.nan
     dicing_overlap_min: float = math.nan
     dicing_overlap_max: float = math.nan
     opening_min_width: float = math.nan
@@ -125,3 +127,9 @@ def get_assumptions(override: Assumptions | None = None) -> Assumptions:
         if override is not None
         else _pick(Assumptions, ASSUMPTION_KEYS, _active(), "assumption")
     )
+
+
+def effective_curve_edge(constraints: Constraints | None = None) -> float:
+    """Longest chord we draw on a curve: the technology limit minus the worst growth from snapping both ends to the grid."""
+    snap_growth = 2 * gf.kcl.dbu
+    return get_constraints(constraints).curve_max_edge - snap_growth
