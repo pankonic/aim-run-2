@@ -5,9 +5,9 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 ## Milestones
 | ID | Scope | Status |
 |---|---|---|
-| M00 | Repo, environment, coordination | IN_PROGRESS: T-M00-E1, T-M00-D1 VERIFIED; T-M00-E2 (cleanup, private remote) open |
-| M01 | PDK, email amendment and frame audit | PROPOSED: plan after T-M00-E2 |
-| M02 | Paper + legacy audit, provenance | PROPOSED: plan after T-M00-E2, may overlap M01 |
+| M00 | Repo, environment, coordination | CLOSED 2026-12-08 (private remote `main` = `be3bbb0`) |
+| M01 | PDK, email amendment and frame audit | PROPOSED: plan in progress |
+| M02 | Paper + legacy audit, provenance | PROPOSED: plan in progress, may overlap M01 |
 | M03 | Primitives (cross-sections, edge coupler, heater + pads) | PROPOSED |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
@@ -22,10 +22,10 @@ No milestone advances automatically.
 | ID | Assignee | Status | Next action |
 |---|---|---|---|
 | T-M00-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
-| T-M00-E2 | ENGINEERING | APPROVED | Guard cleanup, commit, then private remote after ADVISOR `GO PUSH` |
+| T-M00-E2 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-M00-D1 | DOCUMENTATION | VERIFIED 2026-12-08 | Refresh vault when STATUS changes |
-| T-M01-E1 | ENGINEERING | PROPOSED | Write `plans/M01.md` after T-M00-E2 push |
-| T-M02-E1 | ENGINEERING | PROPOSED | Write `plans/M02.md` after T-M00-E2 push |
+| T-M01-E1 | ENGINEERING | PROPOSED | Write `plans/M01.md` |
+| T-M02-E1 | ENGINEERING | PROPOSED | Write `plans/M02.md` |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables.
