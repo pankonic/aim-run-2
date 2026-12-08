@@ -34,7 +34,8 @@
    still requires ADVISOR review of tracked content. Visibility stays private; any change is
    owner-only.
 6. Leak response: stop, notify ADVISOR and owner, do not rewrite history without owner approval.
-7. The Obsidian vault receives no confidential values. Sync status is open owner decision OD-6;
-   no vault notes are written until it is resolved.
+7. The Obsidian vault receives no confidential values. Obsidian Sync and Publish are off for the
+   vault (owner turned Sync off 2026-12-08, OD-6; ADVISOR verified `core-plugins.json`). Turning
+   either on needs the owner.
 8. PDK-derived values are never committed, including to the private repository (owner, 2026-12-08,
    OD-10: "no dont do thaat"). They live in `.local/` and ignored local configuration only.

@@ -22,7 +22,7 @@ No milestone advances automatically.
 | ID | Assignee | Status | Next action |
 |---|---|---|---|
 | T-M00-E1 | ENGINEERING | APPROVED → IN_PROGRESS | Implement, handoff `handoffs/M00.md` |
-| T-M00-D1 | DOCUMENTATION | APPROVED; BLOCKED on OD-6 | Wait for owner OD-6, then `GO` |
+| T-M00-D1 | DOCUMENTATION | IN_PROGRESS (GO 2026-12-08) | Create 8 vault items, then `DONE` |
 | T-M01-E1 | ENGINEERING | QUEUED | Wait for T-M00-E1 VERIFIED |
 | T-M02-E1 | ENGINEERING | QUEUED | Wait for T-M00-E1 VERIFIED |
 
