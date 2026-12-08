@@ -1,0 +1,217 @@
+"""Row routing: every bus end of a row of two-bus devices goes to its own facet coupler, without crossings (native `route_single`).
+
+A row holds devices side by side; each device has a top bus and a bottom bus with an end on each side. All routes to the left facet
+leave through the channel above the devices, all routes to the right facet through the channel below, so the two directions never share
+a channel (two opposite nested families in one channel must cross). The device nearest a facet connects with plain S-bends; the other
+devices pass through the gaps between the devices and then follow nested lanes, so no two routes cross. The right side is planned in
+the mirror image (x and y reversed) with the same planner. Every number is an argument; the planner returns waypoints and metrics, and
+`draw_routes` draws them with `route_single`.
+"""
+
+import math
+from dataclasses import dataclass
+from itertools import pairwise
+
+import gdsfactory as gf
+
+DIGITS = 3  # rounding of the metrics (um)
+LEG_EPS = 1e-6  # floating-point slack when comparing leg lengths (um)
+LEG_PITCHES = 3  # column pitches between the four vertical legs in the gap between two devices
+
+
+@dataclass(frozen=True)
+class RouteSettings:
+    """Geometry of the routes (um); no defaults."""
+
+    radius: float  # bend radius of the routes
+    stub: float  # straight run from a device port before the first bend
+    clearance: float  # distance of the first lane from the device bodies
+    lane_pitch: float  # vertical pitch of the lanes
+    column_pitch: float  # horizontal pitch of the vertical legs
+    fan_margin: float  # distance between the facet end of the coupler and the first vertical leg
+    slot_pitch: float  # facet slot pitch
+    cross_section: str
+
+
+@dataclass(frozen=True)
+class RowDevice:
+    """One device of the row: port positions and body extents in the die frame (um)."""
+
+    x_left: float
+    x_right: float
+    y_top: float
+    y_bottom: float
+    ports: dict  # name -> (x, y)
+
+
+def gap_needed(rs: RouteSettings, margin: float) -> float:
+    """Least distance between two neighbouring device bodies: two stubs, three vertical legs and a margin."""
+    return 2 * rs.stub + LEG_PITCHES * rs.column_pitch + margin
+
+
+def window_slots(
+    n_routes: int, y_centre: float, pitch: float, y_bottom_port: float, min_leg: float
+) -> list[float]:
+    """Slot heights of one facet from the top down for `n_routes` routes, centred on `y_centre` when possible.
+
+    The lowest slot belongs to the bottom port of the device nearest the facet: it is straight (no bend) when the centred window starts
+    within two bend radii of that port, and otherwise the window starts at the centred position (an S-bend of at least two radii).
+    """
+    first = y_centre - (n_routes - 1) * pitch / 2
+    if first > y_bottom_port - min_leg:
+        first = y_bottom_port
+    return [first + (n_routes - 1 - i) * pitch for i in range(n_routes)]
+
+
+def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
+    """Plan the routes to a facet on the left of `devs` (ordered from the facet outward).
+
+    `slots` lists the facet slot heights from the top down for the routes [top of the farthest device, bottom of the farthest device,
+    ..., top of the nearest device, bottom of the nearest device]. Returns one dict per route with the waypoints (empty for a plain S).
+    """
+    n = len(devs)
+    if len(slots) != 2 * n:
+        raise ValueError("a facet needs two slots per device")
+    min_leg = 2 * rs.radius
+    y_top = max(d.y_top for d in devs)
+    routes = []
+    lane_last = None
+    entries = []
+    for k in range(
+        1, n
+    ):  # lane order from the devices outward: bottom port of k, top port of k, then k + 1 ...
+        entries.append((k, bottom_name, 2 * (k - 1)))
+        entries.append((k, top_name, 2 * (k - 1) + 1))
+    lanes = {}
+    kinds = {}
+    for k, name, m in entries:
+        slot = slots[_slot_index(n, k, name == top_name)]
+        port_y = devs[k].ports[name][1]
+        lane = y_top + rs.clearance + m * rs.lane_pitch
+        lane = max(lane, port_y + min_leg)
+        if lane_last is not None:
+            lane = max(lane, lane_last + rs.lane_pitch)
+        if (
+            0 <= slot - lane < min_leg
+        ):  # the slot is just above the lane: the lane is the slot, an L route
+            lane = slot
+            kinds[(k, name)] = "L"
+        elif 0 < lane - slot < min_leg:  # the slot is just below the lane: move the lane up
+            lane = slot + min_leg
+            kinds[(k, name)] = "U"
+        else:
+            kinds[(k, name)] = "U"
+        lanes[(k, name)] = lane
+        lane_last = lane
+    u_entries = [(k, name) for k, name, _ in entries if kinds[(k, name)] == "U"]
+    below = [
+        key for key in u_entries if slots[_slot_index(n, key[0], key[1] == top_name)] < lanes[key]
+    ]
+    above = [key for key in u_entries if key not in below]
+    columns = {}
+    x0 = tip_x + rs.fan_margin
+    for rank, key in enumerate(reversed(below)):  # the outermost lane goes closest to the facet
+        columns[key] = x0 + rank * rs.column_pitch
+    x1 = x0 + (len(below) + 1) * rs.column_pitch
+    for rank, key in enumerate(above):
+        columns[key] = x1 + rank * rs.column_pitch
+    x_s = (
+        x1 + (len(above) + 1) * rs.column_pitch
+    )  # descent columns of the nearest device, east of every other leg
+    for k, dev in enumerate(devs):
+        for name, is_top in ((top_name, True), (bottom_name, False)):
+            px, py = dev.ports[name]
+            slot = slots[_slot_index(n, k, is_top)]
+            if k == 0:
+                if abs(slot - py) < LEG_EPS:
+                    pts = []
+                elif (
+                    py - slot >= min_leg
+                ):  # the top port descends one column further from the facet than the bottom port
+                    col = x_s + (0.0 if is_top else rs.column_pitch)
+                    pts = [(col, py), (col, slot)]
+                else:
+                    raise ValueError(
+                        f"the nearest device's port {name} needs a descent of at least {min_leg} um (slot {slot}, port {py})"
+                    )
+                kind = "S"
+            else:
+                gap_x = px - rs.stub - (0 if is_top else rs.column_pitch)
+                kind = kinds[(k, name)]
+                if kind == "L":
+                    pts = [(gap_x, py), (gap_x, slot)]
+                else:
+                    lane, col = lanes[(k, name)], columns[(k, name)]
+                    pts = [(gap_x, py), (gap_x, lane), (col, lane), (col, slot)]
+            routes.append(
+                {
+                    "index": k,
+                    "port": name,
+                    "slot_y": slot,
+                    "kind": kind,
+                    "waypoints": pts,
+                    "start": (px, py),
+                }
+            )
+    return routes
+
+
+def _slot_index(n, k, is_top):
+    return 2 * (n - 1 - k) + (0 if is_top else 1)
+
+
+def _check_legs(route, min_leg):
+    chain = [route["start"], *route["waypoints"]]
+    for a, b in pairwise(chain[1:]):
+        if math.dist(a, b) < min_leg - LEG_EPS:
+            raise ValueError(
+                f"route {route['port']} of device {route['index']}: a leg of {math.dist(a, b):.1f} um is shorter than two bend radii"
+            )
+
+
+def mirror_devices(devs, die_width):
+    """The devices seen from the right facet: x and y reversed, ordered from the right facet outward."""
+    return [
+        RowDevice(
+            die_width - d.x_right,
+            die_width - d.x_left,
+            -d.y_bottom,
+            -d.y_top,
+            {k: (die_width - x, -y) for k, (x, y) in d.ports.items()},
+        )
+        for d in reversed(devs)
+    ]
+
+
+def draw_routes(
+    c: gf.Component, planned, port_of, target_of, rs: RouteSettings, transform=lambda p: p
+):
+    """Draw planned routes with native `route_single`; `transform` maps planned points back to the die frame. Returns route records."""
+    records = []
+    for r in planned:
+        _check_legs(r, 2 * rs.radius)
+        src, dst = port_of(r), target_of(r)
+        waypoints = [transform(p) for p in r["waypoints"]]
+        kwargs = {
+            "cross_section": rs.cross_section,
+            "radius": rs.radius,
+            "route_width": float(src.dwidth),
+        }  # the route keeps the bus width
+        if waypoints:
+            kwargs["waypoints"] = waypoints
+        route = gf.routing.route_single(c, src, dst, on_placer_error="error", **kwargs)
+        pts = [tuple(src.dcenter), *waypoints, tuple(dst.dcenter)]
+        length = sum(math.dist(a, b) for a, b in pairwise(pts))
+        records.append(
+            {
+                "port": r["port"],
+                "index": r["index"],
+                "kind": r["kind"],
+                "slot_y": r["slot_y"],
+                "length_um": round(length, DIGITS),
+                "bends": len(waypoints) + (2 if r["kind"] == "S" else 0),
+                "waypoints": waypoints,
+                "route": route,
+            }
+        )
+    return records

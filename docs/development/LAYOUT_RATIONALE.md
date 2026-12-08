@@ -169,3 +169,11 @@ factory no longer takes `resonator_kind`, `slot_pitch` or constraint overrides.
 
 The runnable scripts that call these and write `.gds` files live in `designs/` (ADR-0010), not in
 `layout/`.
+
+## Row routing (`routing.py`)
+- `routing.py`: the planner for a row of two-bus devices. All routes to the left facet leave through the channel above the devices, all routes to the right
+  facet through the channel below, so two opposite nested families never share a channel (they would cross). The device nearest a facet connects with
+  S-bends; the others pass through the gaps between devices and follow nested lanes. Waypoints are drawn with native `route_single`; the right facet is planned
+  in the mirror image with the same function. Every number is an argument (`RouteSettings`); the values live in `designs/rows.py`.
+- Why custom: `route_bundle` handles ports that face the same way at one position along the row; with ports spread along the row it produced overlapping
+  routes (checked on four devices). `route_single` with waypoints is the native call that takes an exact path.

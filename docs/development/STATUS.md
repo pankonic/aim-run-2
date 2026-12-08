@@ -9,10 +9,10 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
 | M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, resonator, PDK package, local solver) | CLOSED 2026-12-08 (ADVISOR): primitives, PDK package, curve rule, packaging, pulley, close-out rework pushed `f505c5f`+`108a4eb`; 371 tests, real deck clean (hard rules), M03 hashes unchanged, heater nets verified, previews rendered; GF+ zero failures (owner check). Deferred: lead widening / early pad-metal switch. CI: not configured (not run) |
-| M04 | `create_zhu_device` | REVIEW: pushed `108a4eb` (paper orientation, RC point / NR pulley, rc_bus_ii_clearance, manifests); closes when T-M06-E1 replaces placeholder gaps with approved coupling-matched values |
-| M05 | `create_victor_torres_device` | REVIEW: pushed `108a4eb` (two-bus standard, derived aux position, paper reference variant, manifests); closes with T-M06-E1 values |
-| M06 | Sweep and calibration plan | IN_PROGRESS: first pass per ADR-0012 (T-M06-E1); owner second pass later |
-| M07 | Placement + routing: `ZHU.gds`, `VICTOR_TORRES.gds` | PROPOSED |
+| M04 | `create_zhu_device` | CLOSED 2026-12-08 (ADVISOR): paper orientation, RC and NR pulleys (owner "Pulley for both"), coupling-matched values, run-time sweep floor; pushed `108a4eb`, `65840f9`; 389 tests, real deck clean on all cells. Open: pulley transitions not modelled |
+| M05 | `create_victor_torres_device` | CLOSED 2026-12-08 (ADVISOR): two-bus standard + paper reference, coupling-matched gaps at published radii; pushed `108a4eb`, `65840f9`; real deck clean |
+| M06 | Sweep and calibration plan | FIRST PASS DONE 2026-12-08 (`65840f9`, plans/M06.md, ADR-0012); owner second-pass review pending |
+| M07 | Placement + routing: `ZHU.gds`, `VICTOR_TORRES.gds` | IN_PROGRESS: T-M07-E0 capacity (density objective), then T-M07-E1 dies |
 | M08 | Verification of both | PROPOSED |
 | M09 | `AIM_RUN_2.gds` combination, release decision | PROPOSED |
 

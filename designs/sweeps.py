@@ -44,6 +44,14 @@ def around(reference: float, step: float, count: int) -> list[float]:
     return [p for p in pts if p >= floor - 1e-9]
 
 
+def window(reference: float, step: float, count: int) -> list[float]:
+    """`count` points from `reference` - m * step upward, where m is the largest number of steps below the reference that
+    keeps every point at or above the smallest allowed gap, at most count // 2. The reference is always a point of the list."""
+    floor = smallest_allowed_gap()
+    below = min(count // 2, math.floor((reference - floor) / step + 1e-9))
+    return [round(reference + (k - below) * step, DIGITS) for k in range(count)]
+
+
 def from_floor(step: float, count: int) -> list[float]:
     """`count` points starting at the smallest allowed gap, spaced by `step`."""
     floor = smallest_allowed_gap()

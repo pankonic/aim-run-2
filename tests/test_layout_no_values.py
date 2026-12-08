@@ -18,6 +18,8 @@ ALLOWED_CONSTANTS = {  # name -> why it is not a design choice
     "BEND_P": "share of the transition bend that is an Euler spiral (gdsfactory default)",
     "FEWEST": "smallest array count",
     "DIGITS": "metadata rounding",
+    "LEG_EPS": "floating-point slack when comparing leg lengths",
+    "LEG_PITCHES": "column pitches between the four vertical legs in the gap between two devices (structural)",
     "ROUNDING_EPS": "floating-point slack when comparing distances",
     "MEASURE_STEPS": "grid steps of slack when re-measuring a distance on snapped polygons",
     "SLACK_STEPS": "grid steps of slack on a computed heater offset after snapping",
