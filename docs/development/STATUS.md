@@ -8,10 +8,10 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (closing commit `e5b4f68` after the INC-0001 rewrite; was `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, resonator, PDK package, local solver) | IN_PROGRESS. Done: A `e11dae3`; B1 edge coupler; B2 heater + C DRC runner `ed25ed9`; B3 resonator `4bb1b5b`; E4 agnostic `b193c42`+`78c3098`; E5 gpdk PDK `ab0ee47`; E6 curve rule `0028a30` (OD-27 open); E7 packaging/3.12/GF+ `8ffdf8f`+`c605dfe`; handoff `8913610`. Close-out: the real-deck run and the curve rule are DONE via E6; OPEN: the net check and the previews re-rendered after the curve fix; then READY M03 CLOSE. SIM: T-M03-E2 phase 2 in progress |
-| M04 | `create_zhu_device` | IN_PROGRESS: plan APPROVED with conditions (ADR-0009/0010); implementation T-M04-E1 uncommitted |
-| M05 | `create_victor_torres_device` | IN_PROGRESS: plan APPROVED with conditions (ADR-0009/0010); implementation T-M05-E1 uncommitted |
-| M06 | Sweep plan (owner approval) | PROPOSED |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, resonator, PDK package, local solver) | CLOSED 2026-12-08 (ADVISOR): primitives, PDK package, curve rule, packaging, pulley, close-out rework pushed `f505c5f`+`108a4eb`; 371 tests, real deck clean (hard rules), M03 hashes unchanged, heater nets verified, previews rendered; GF+ zero failures (owner check). Deferred: lead widening / early pad-metal switch. CI: not configured (not run) |
+| M04 | `create_zhu_device` | REVIEW: pushed `108a4eb` (paper orientation, RC point / NR pulley, rc_bus_ii_clearance, manifests); closes when T-M06-E1 replaces placeholder gaps with approved coupling-matched values |
+| M05 | `create_victor_torres_device` | REVIEW: pushed `108a4eb` (two-bus standard, derived aux position, paper reference variant, manifests); closes with T-M06-E1 values |
+| M06 | Sweep and calibration plan | IN_PROGRESS: first pass per ADR-0012 (T-M06-E1); owner second pass later |
 | M07 | Placement + routing: `ZHU.gds`, `VICTOR_TORRES.gds` | PROPOSED |
 | M08 | Verification of both | PROPOSED |
 | M09 | `AIM_RUN_2.gds` combination, release decision | PROPOSED |

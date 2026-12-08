@@ -88,7 +88,7 @@ def straight_bus(
     if x1 - x0 <= 0:
         raise ValueError("the device is too short for its bus")
     xs = gf.cross_section.cross_section(width=width, layer=layer)
-    (c << gf.components.straight(length=round(x1 - x0, 3), cross_section=xs)).dmove((x0, y))
+    (c << gf.components.straight(length=round(x1 - x0, DIGITS), cross_section=xs)).dmove((x0, y))
     return x0, x1
 
 

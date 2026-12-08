@@ -7,6 +7,7 @@ import klayout.db as kdb
 import shapely
 
 MEASURE_STEPS = 1  # allowed unit steps of difference after snapping
+ROUNDING_EPS = 1e-9  # floating-point slack when comparing distances in um
 
 
 def to_dbu(value: float) -> int:
@@ -72,7 +73,7 @@ def check_gap(
     """Measured distance of two regions; raises when it differs from `wanted` by more than `steps` grid steps (default MEASURE_STEPS)."""
     got = region_distance(a, b)
     excess = abs(got - wanted) - steps * gf.kcl.dbu
-    if excess > 1e-9:
+    if excess > ROUNDING_EPS:
         raise ValueError(
             f"measured {label} {got:.4f} differs from the requested {wanted} by more than {steps} grid step(s)"
         )

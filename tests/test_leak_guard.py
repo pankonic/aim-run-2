@@ -28,6 +28,21 @@ def test_scanner_negative_cases():
     assert not find_leaks("gap 0.41 µm (Z p3)", nums)  # published citation exempt
 
 
+def test_simulated_value_marker():
+    nums = {7.0}
+    assert not find_leaks(
+        '"nr_bus_gap": 7.0,  # simulated value', nums, code=True
+    )  # coincident number passes
+    assert find_leaks(
+        '"gap": 7.0,  # simulated value: the recommended spacing', nums, code=True
+    )  # rule wording
+    assert find_leaks(
+        '"gap": 7.0,  # simulated value, minimum of the process', nums, code=True
+    )  # rule wording
+    assert find_leaks('"gap": 7.0,  # simulated value, rule GF999', nums, code=True)  # rule ID
+    assert find_leaks('"nr_bus_gap": 7.0,', nums, code=True)  # unmarked line still fails
+
+
 def test_code_mode_flags_literals_but_not_indexing():
     nums = {7.0, 9.0}
     assert find_leaks("pad_size = 7", nums, code=True)  # assignment next to a keyword

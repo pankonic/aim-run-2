@@ -162,7 +162,7 @@ def _ring_heater_cell(
         c.dmirror_y()
     arc_len = radius * math.radians(360 - o_deg)
     lead_len = (y1 - y0) + ((dx * math.sqrt(2) + (y_pad - y1 - dx)) if dx > 0 else (y_pad - y1))
-    c.info["heater_squares"] = round((arc_len + 2 * lead_len) / width, 3)
+    c.info["heater_squares"] = round((arc_len + 2 * lead_len) / width, DIGITS)
     c.info["assumed"] = (
         "pad size, pad pitch, heater width, via pitch, margins, clearance (not foundry values)"
     )

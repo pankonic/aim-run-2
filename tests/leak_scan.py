@@ -31,6 +31,12 @@ PUBLISHED = re.compile(
 )
 
 
+# A code line marked "# simulated value" is exempt only when it holds no rule wording: a value taken from a simulation table may coincide
+# with a rule value, but a line that talks about rules never gets the exemption. Reviewers check each use.
+SIMULATED = re.compile(r"# simulated value")
+RULE_WORDING = re.compile(r"recommend|minimum|\brules?\b|\bDRC\b|\bGF\d{3}", re.IGNORECASE)
+
+
 def _allowed(value: float, after: str, line: str) -> bool:
     return any(
         value == v and re.match(rf"[\s/\d.,~]*{u}", after) and re.search(ctx, line, re.IGNORECASE)
@@ -60,6 +66,8 @@ def find_leaks(
     hits = []
     for n, line in enumerate(text.splitlines(), 1):
         if PUBLISHED.search(line):
+            continue
+        if SIMULATED.search(line) and not RULE_WORDING.search(line):
             continue
         for a, b in layer_pairs:
             if re.search(rf"(?<!\d){a}\s*[/,]\s*{b}(?!\d)", line):

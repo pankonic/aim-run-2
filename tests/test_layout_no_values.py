@@ -18,10 +18,21 @@ ALLOWED_CONSTANTS = {  # name -> why it is not a design choice
     "BEND_P": "share of the transition bend that is an Euler spiral (gdsfactory default)",
     "FEWEST": "smallest array count",
     "DIGITS": "metadata rounding",
+    "ROUNDING_EPS": "floating-point slack when comparing distances",
     "MEASURE_STEPS": "grid steps of slack when re-measuring a distance on snapped polygons",
     "SLACK_STEPS": "grid steps of slack on a computed heater offset after snapping",
     "PLACED_STEPS": "grid steps of tolerance on a computed, snapped ring centre",
 }
+BODY_ALLOWED = {
+    0,
+    1,
+    2,
+    0.5,
+    -1,
+    90,
+    180,
+    360,
+}  # structure and degree conversions, not design choices
 FILES = sorted(
     p for p in LAYOUT.glob("*.py") if p.name != "defaults.py"
 )  # defaults.py is the one place for values
@@ -80,3 +91,44 @@ def test_defaults_values_are_labeled():
         if is_entry and not any(label in comment for label in LABELS):
             unlabeled.append(i)
     assert not unlabeled, f"defaults.py entries without a value label: {unlabeled}"
+
+
+def _body_hits(tree) -> list[str]:
+    bad = []
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        in_defaults = {
+            id(n)
+            for d in [*fn.args.defaults, *[x for x in fn.args.kw_defaults if x is not None]]
+            for n in ast.walk(d)
+        }
+        for node in ast.walk(fn):
+            if (
+                isinstance(node, ast.Constant)
+                and _is_number(node)
+                and id(node) not in in_defaults
+                and node.value not in BODY_ALLOWED
+            ):
+                bad.append(f"{fn.name} line {node.lineno}: {node.value}")
+    return bad
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.name)
+def test_no_design_numbers_inside_function_bodies(path):
+    """A number in a function body is a hidden design value unless it is structural: 0, 1, 2, 0.5, -1 or a degree conversion."""
+    bad = _body_hits(ast.parse(path.read_text(encoding="utf8")))
+    assert not bad, f"numeric literals in function bodies of {path.name}: {sorted(set(bad))}"
+
+
+def test_body_scan_finds_a_hidden_design_number():
+    source = (
+        "def f(a, k=7.0):"
+        + chr(10)
+        + "    x = a * 40.0"
+        + chr(10)
+        + "    return x + 2 - 0.5"
+        + chr(10)
+    )
+    tree = ast.parse(source)
+    assert _body_hits(tree) == ["f line 2: 40.0"]
