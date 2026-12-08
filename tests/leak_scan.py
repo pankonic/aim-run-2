@@ -4,7 +4,7 @@ import re
 
 UNITS = r"(?:µm²|um²|µm2|um2|µm|um|nm|mm²|mm2|mm|Ω|ohm)"
 KEYWORDS = re.compile(
-    r"width|space|spacing|gap|enclos|via\b|pad\b|pads\b|min\b|max\b|grid|dbu|database|thick|resist|"
+    r"width|space|spacing|gap|enclos|via(?![A-Za-z])|pads?(?![A-Za-z])|min(?![A-Za-z(])|max(?![A-Za-z(])|grid|dbu|database|thick|resist|"
     r"area|overlap|extension|opening|dicing|keepout|keep-out|sheet|clearance|within|inside|stack|frame",
     re.IGNORECASE,
 )
@@ -38,13 +38,24 @@ def _allowed(value: float, after: str, line: str) -> bool:
     )
 
 
-def _near_keyword(line: str, start: int) -> bool:
-    """Small integers count only when a keyword or rule ID sits within 20 characters before the number."""
+def _near_keyword(line: str, start: int, after: str = "", code: bool = False) -> bool:
+    """Small integers count when a keyword or rule ID sits within 20 characters before the number (anywhere on the line in code).
+
+    In code the same holds for assignments, comparisons and arithmetic; only indexing and range() are skipped.
+    """
     before = line[max(0, start - 20) : start]
-    return bool(KEYWORDS.search(before) or RULE_ID.search(before))
+    if code and (re.search(r"(\[|range\()\s*$", before) or re.match(r"\s*\]", after)):
+        return False
+    scope = line if code else before  # in code any keyword on the same line counts
+    return bool(KEYWORDS.search(scope) or RULE_ID.search(scope))
 
 
-def find_leaks(text: str, numbers: set[float], layer_pairs: set[tuple[int, int]] = frozenset()):
+def find_leaks(
+    text: str,
+    numbers: set[float],
+    layer_pairs: set[tuple[int, int]] = frozenset(),
+    code: bool = False,
+):
     """Return (line_number, reason) for lines holding a foundry number next to a rule keyword, rule ID or unit."""
     hits = []
     for n, line in enumerate(text.splitlines(), 1):
@@ -67,7 +78,7 @@ def find_leaks(text: str, numbers: set[float], layer_pairs: set[tuple[int, int]]
                     hits.append((n, "number near rule keyword or ID"))
             elif re.match(r"\s*%", after):
                 continue  # a percentage is not a foundry length or area
-            elif _near_keyword(line, m.start()):
+            elif _near_keyword(line, m.start(), after, code):
                 hits.append((n, "small integer right after rule keyword or ID"))
     return hits
 
@@ -82,7 +93,7 @@ def scan_files(root, files, numbers, layer_pairs=frozenset(), skip=()):
             text = (root / f).read_text(encoding="utf-8")
         except UnicodeDecodeError, OSError:
             continue
-        hits = find_leaks(text, numbers, layer_pairs)
+        hits = find_leaks(text, numbers, layer_pairs, code=f.endswith(".py"))
         if hits:
             bad[f] = hits
     return bad

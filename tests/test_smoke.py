@@ -7,7 +7,7 @@ from layout.config import REPO_ROOT
 
 def test_generic_pdk_gds_roundtrip():
     gf.gpdk.PDK.activate()
-    c = gf.components.straight(length=10, width=0.5)
+    c = gf.components.straight(length=10, width=0.5)  # test value
     out = REPO_ROOT / "out"
     out.mkdir(exist_ok=True)
     path = out / "smoke_straight.gds"

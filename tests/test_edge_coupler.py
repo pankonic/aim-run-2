@@ -39,7 +39,7 @@ def test_facets_only_left_right(fake_rules, side):
         {"access_length": -1},
         {"facet_overlap": 1.0},  # test value: below band minimum + margin
         {"facet_overlap": 15.5},  # above band maximum - margin
-        {"length": 5.0},  # does not leave the dicing band
+        {"length": 5.0},  # test value: does not leave the dicing band
     ],
 )
 def test_validation(fake_rules, kw):

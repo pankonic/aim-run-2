@@ -5,10 +5,10 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 ## Milestones
 | ID | Scope | Status |
 |---|---|---|
-| M00 | Repo, environment, coordination | CLOSED 2026-12-08 (private remote `main` = `be3bbb0`) |
+| M00 | Repo, environment, coordination | CLOSED 2026-12-08 (closing commit `e5b4f68` after the INC-0001 rewrite; was `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS (plan approved 2026-12-08; pushes frozen, INC-0001) |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner local, REVISE (unnamed rule-valued literals, guard code-mode); B3 resonator (T-M03-E3) and solver runs (T-M03-E2) in parallel worktrees (ADR-0001 amendment); Part D femwell replaced by MATLAB (OD-24) |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
 | M06 | Sweep plan (owner approval) | PROPOSED |
@@ -31,8 +31,9 @@ No milestone advances automatically.
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
-| T-TOOL-01 | ENGINEERING | APPROVED (verify only) | Owner installed SiEPIC-Tools 0.5.31 via KLayout GUI 2026-12-08 (ADVISOR saw salt grain); ENGINEERING verifies batch import + DRC regression |
-| T-M03-E2 | ENGINEERING | APPROVED | Audit of owner `Simulation/` MATLAB, then 750 nm runs (OD-24 resolved); replaces M03 Part D femwell |
+| T-M03-E3 | ENGINEERING | APPROVED | `layout/resonator.py`: ring + racetrack (custom reserved), ADR-0007 |
+| T-TOOL-01 | ENGINEERING | VERIFIED 2026-12-08 | SiEPIC-Tools 0.5.31; batch import OK; M01 DRC smoke unchanged; import makes one version-check GET to api.github.com (no design data, ADVISOR read source) |
+| T-M03-E2 | ENGINEERING | Audit VERIFIED; phase 2 APPROVED | 750 nm MATLAB runs (plan run list first; >2 h needs ADVISOR); ring-ring 735 MHz definition check |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables;

@@ -34,3 +34,10 @@ renamed to `CLAUDE.md` under T-M00-E1). The project sits inside the owner's Phot
 ## Consequences
 No file has two writers. A session that finds a record it does not own out of date reports it to
 ADVISOR instead of editing it.
+
+## Amendment 2026-12-08: parallel engineering (owner request)
+Owner: "can you write any of the python code in other parallel sessions to speed this up?"
+ENGINEERING may run Claude Code subagents in isolated git worktrees for independent file sets
+(one subagent per file set, no shared files). Subagents never commit to `main` or push;
+ENGINEERING reviews each diff, runs full pytest and the leak guard, merges, and remains the single
+accountable writer. ADR-0002 confidentiality and the no-AI-attribution rule apply to subagents.

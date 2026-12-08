@@ -52,7 +52,7 @@ def fake_assumed() -> Assumptions:
     return Assumptions(
         pad_size=84.0,
         pad_pitch=156.0,
-        opening_margin_extra=5.0,
+        opening_margin_extra=5.2,
         heater_width=2.2,
         via_pitch=1.1,
         patch_margin=0.7,

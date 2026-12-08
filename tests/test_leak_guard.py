@@ -28,6 +28,19 @@ def test_scanner_negative_cases():
     assert not find_leaks("gap 0.41 µm (Z p3)", nums)  # published citation exempt
 
 
+def test_code_mode_flags_literals_but_not_indexing():
+    nums = {7.0, 9.0}
+    assert find_leaks("pad_size = 7", nums, code=True)  # assignment next to a keyword
+    assert find_leaks("if width() <= 7:", nums, code=True)  # comparison
+    # arithmetic with a bare literal next to a keyword (shapes copied from a real miss, numbers made up)
+    assert find_leaks("y1 = y_pad - dx - patch_y / 2 - 7.0 if dx > 0 else y_pad", nums, code=True)
+    assert find_leaks("y_pad = max(radius + ps / 2, y0 + dx + patch_y / 2 + 9.0)", nums, code=True)
+    assert not find_leaks("x = min(7, y)", nums, code=True)  # builtin call, not the word 'min'
+    assert not find_leaks("size = widths[7]", nums, code=True)  # indexing
+    assert not find_leaks("for i in range(7):  # width loop", nums, code=True)  # range
+    assert find_leaks("pad size 7", nums)  # prose still flagged
+
+
 def test_allowlist_context_is_required(monkeypatch):
     monkeypatch.setattr(leak_scan, "ALLOW", [(7.0, "µm", "margin")])
     assert find_leaks("pad size 7 µm", {7.0})  # non-allowlisted value in rule context is caught

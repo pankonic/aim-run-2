@@ -90,7 +90,7 @@ def edge_coupler(
     label_offset: float = 15.0,
 ) -> gf.Component:
     """Inverse taper. Local origin is the die edge (inner edge of the dicing band); the tip sits
-    `facet_overlap` outside it. `label` (any string, e.g. '1Ai' or 'T12Bii') is drawn as a text label on `label_layer`
+    `facet_overlap` outside it. `label` (any string, such as a row, device and bus tag) is drawn as a text label on `label_layer`
     at the die edge, `label_offset` above the axis. side='left' runs toward +x, 'right' is mirrored. Port 'o1' is the bus end.
 
     Linear taper (assumed). No loss or coupling-efficiency claim. Rule values are checked here and
