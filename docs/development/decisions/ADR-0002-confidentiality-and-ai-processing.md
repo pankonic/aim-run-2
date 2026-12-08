@@ -14,6 +14,13 @@
 | Previous-run code and images | `Previous Run/` | Yes, read and check only; never imported or executed as a dependency | APPROVED by owner 2026-12-08 ("yes that is fine just check not import") |
 | Owner email rule amendment | `PDK/amendments/` (text file, dated 2026-11-30) | Yes (same class as PDK; never committed) | APPROVED: supplied by owner 2026-12-08 inside the authorized `PDK/` folder |
 
+## Distribution restriction (found 2026-12-08, OD-17 open)
+The design guide and the KLayout DRC user guide carry "DISTRIBUTION STATEMENT F. Further
+dissemination only as directed by AFRL/RYDI ... or higher DoD authority" and an RF SUNY/AIM
+confidential-and-proprietary notice. The owner's PDK authorization above is recorded as given; the
+owner is asked to confirm that it is consistent with this restriction. Until then: no new
+categories of PDK material are sent anywhere, and every rule below applies unchanged.
+
 ## Rules
 1. Authorization covers Claude Code sessions of this project only. No other AI service (OpenAI
    Codex, others) and no connector (Google Drive/Sheets, Claude Docs, artifacts, Apify, web-fetch)
