@@ -1,0 +1,34 @@
+# Placeholder key names for the ignored .local/rules.local.toml. Values come from the local PDK audit; do not commit them.
+[rules]
+wg_min_width = 0
+wg_min_space = 0
+wg_rec_space = 0
+heater_min_width = 0
+heater_min_space = 0
+heater_min_area = 0
+via_size = 0
+via_space = 0
+via_in_line = 0
+via_in_metal = 0
+line_min_width = 0
+line_min_space = 0
+line_min_area = 0
+to_diam = 0
+diam_overlap_min = 0
+diam_overlap_max = 0
+opening_min_width = 0
+opening_space = 0
+opening_min_area = 0
+opening_in_line = 0
+opening_required_area = 0
+
+[assumed]
+# Assumptions, labeled as such in generated metadata.
+pad_size = 0
+pad_pitch = 0
+opening_margin_extra = 0
+heater_width = 0
+via_pitch = 0
+patch_margin = 0
+facet_overlap = 0
+diam_overlap_margin = 0

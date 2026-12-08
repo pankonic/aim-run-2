@@ -39,7 +39,9 @@ def test_temporary_file_with_rule_value_fails(tmp_path):
 @pytest.mark.skipif(not RULES.is_file(), reason="no .local/rules.local.toml (local foundry values)")
 def test_no_foundry_numbers_in_tracked_files():
     data = tomllib.loads(RULES.read_text(encoding="utf-8"))
-    numbers = {float(v) for v in data["numbers"].values()}
+    numbers = {
+        float(v) for k, t in data.items() if k not in ("layers", "assumed") for v in t.values()
+    }
     pairs = {tuple(v) for v in data["layers"].values()}
     files = subprocess.run(
         ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
