@@ -31,7 +31,7 @@ No milestone advances automatically.
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old SHA reachable on GitHub by hash (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
-| T-TOOL-01 | ENGINEERING | BLOCKED (permission check denied the salt install) | Owner installs via KLayout GUI or approves in the Engineering session; ENGINEERING then verifies |
+| T-TOOL-01 | ENGINEERING | APPROVED (verify only) | Owner installed SiEPIC-Tools 0.5.31 via KLayout GUI 2026-12-08 (ADVISOR saw salt grain); ENGINEERING verifies batch import + DRC regression |
 | T-M03-E2 | ENGINEERING | APPROVED | Read-only audit of owner `Simulation/` MATLAB; running it waits for OD-24 |
 
 ## Decisions

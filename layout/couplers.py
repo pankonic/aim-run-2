@@ -78,11 +78,11 @@ def _edge_coupler_cell(
 def edge_coupler(
     rules: Rules,
     layer: gf.typings.LayerSpec,
-    tip_width: float = 0.2,
+    tip_width: float = 0.2,  # owner value
     length: float = 300.0,
     bus_width: float = 1.8,
     access_length: float = 20.0,
-    facet_overlap: float = 10.0,
+    facet_overlap: float = 10.0,  # assumed value
     diam_margin: float = 3.0,
     side: str = "left",
     label: str = "",

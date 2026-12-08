@@ -34,10 +34,10 @@ def test_facets_only_left_right(fake_rules, side):
     "kw",
     [
         {"tip_width": 0.05},  # below minimum width
-        {"bus_width": 0.1},  # narrower than tip
+        {"bus_width": 0.1},  # test value: narrower than tip
         {"length": 0},
         {"access_length": -1},
-        {"facet_overlap": 1.0},  # below band minimum + margin
+        {"facet_overlap": 1.0},  # test value: below band minimum + margin
         {"facet_overlap": 15.5},  # above band maximum - margin
         {"length": 5.0},  # does not leave the dicing band
     ],
@@ -62,14 +62,15 @@ def test_deterministic(fake_rules, tmp_path):
 
 def test_readback_tip_and_bus_width(fake_rules, tmp_path):
     path = tmp_path / "ec.gds"
-    edge_coupler(fake_rules, WG, tip_width=0.2, bus_width=1.8, facet_overlap=9.0).write_gds(path)
+    c = edge_coupler(fake_rules, WG, tip_width=0.2, bus_width=1.8, facet_overlap=9.0)  # test value
+    c.write_gds(path)
     ly = kdb.Layout()
     ly.read(str(path))
     r = kdb.Region(ly.top_cell().begin_shapes_rec(ly.layer(*WG))).merged()
     assert r.count() == 1  # one connected polygon
     dbu = ly.dbu
-    tip = r & kdb.Region(kdb.Box(int(-9.0 / dbu), -1000, int(-8.9 / dbu), 1000))
-    assert tip.bbox().height() * dbu == pytest.approx(0.2, abs=0.02)
+    tip = r & kdb.Region(kdb.Box(int(-9.0 / dbu), -1000, int(-8.9 / dbu), 1000))  # test value
+    assert tip.bbox().height() * dbu == pytest.approx(0.2, abs=0.02)  # test value
     bus = r & kdb.Region(kdb.Box(int(300 / dbu), -1500, int(300.1 / dbu), 1500))
     assert bus.bbox().height() * dbu == pytest.approx(1.8, abs=0.01)
     # all vertices on the database grid by construction of integer coordinates

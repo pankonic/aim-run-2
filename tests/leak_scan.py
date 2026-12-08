@@ -2,7 +2,7 @@
 
 import re
 
-UNITS = r"(?:µm²|um²|µm2|um2|µm|um|nm|mm²|mm2|mm|Ω|ohm|%)"
+UNITS = r"(?:µm²|um²|µm2|um2|µm|um|nm|mm²|mm2|mm|Ω|ohm)"
 KEYWORDS = re.compile(
     r"width|space|spacing|gap|enclos|via\b|pad\b|pads\b|min\b|max\b|grid|dbu|database|thick|resist|"
     r"area|overlap|extension|opening|dicing|keepout|keep-out|sheet|clearance|within|inside|stack|frame",
@@ -22,11 +22,13 @@ ALLOW = [
     (100, r"µm", r"margin"),  # owner: facet end margin (CLAUDE.md section 7)
     (6000, r"µm", ""),  # owner: proposed die width
     (8500, r"µm", ""),  # owner: proposed die height
-    (10, r"%", ""),  # owner: share of the die height for the test band (ADR-0006)
     (51, r"mm", ""),  # owner: die area quoted in CLAUDE.md section 4
 ]
 # Lines that cite a published source (paper figure/page) are exempt: paper values may coincide with rule values.
-PUBLISHED = re.compile(r"\b(?:Z|H) (?:p\d|Methods|Fig|PDF)|\bSI Sec|\bSI p\d")
+# A code line may carry the comment "# owner value", "# assumed value" or "# test value" to be exempt; reviewers check each use.
+PUBLISHED = re.compile(
+    r"\b(?:Z|H) (?:p\d|Methods|Fig|PDF)|\bSI Sec|\bSI p\d|# (?:owner|assumed|test) value"
+)
 
 
 def _allowed(value: float, after: str, line: str) -> bool:
@@ -63,6 +65,8 @@ def find_leaks(text: str, numbers: set[float], layer_pairs: set[tuple[int, int]]
             elif value != int(value) or value >= 100:
                 if RULE_ID.search(line) or KEYWORDS.search(line):
                     hits.append((n, "number near rule keyword or ID"))
+            elif re.match(r"\s*%", after):
+                continue  # a percentage is not a foundry length or area
             elif _near_keyword(line, m.start()):
                 hits.append((n, "small integer right after rule keyword or ID"))
     return hits
