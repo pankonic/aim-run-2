@@ -12,7 +12,7 @@
 | Foundry PDK, design guides, DRC deck, macros, frame GDS, waiver template | `PDK/` | Yes | APPROVED by owner |
 | Research papers (Zhu et al.; Helgason et al.) | `Papers/` | Yes | APPROVED by ADVISOR: published, public DOIs, owner directed designs from both papers. Owner may revoke. |
 | Previous-run code and images | `Previous Run/` | Yes, read and check only; never imported or executed as a dependency | APPROVED by owner 2026-12-08 ("yes that is fine just check not import") |
-| Owner email rule amendment | not yet supplied; owner gives date 11/30/26 | Yes once supplied (same class as PDK) | PENDING: file or text not yet in workspace |
+| Owner email rule amendment | `PDK/amendments/` (text file, dated 2026-11-30) | Yes (same class as PDK; never committed) | APPROVED: supplied by owner 2026-12-08 inside the authorized `PDK/` folder |
 
 ## Rules
 1. Authorization covers Claude Code sessions of this project only. No other AI service (OpenAI

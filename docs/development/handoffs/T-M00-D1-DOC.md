@@ -150,3 +150,26 @@ Not proposed now: Research, Design and Verification notes (no content exists; cr
 - Obsidian Sync connection state not verified; only the plugin flag was read.
 - Obsidian was not opened; I do not know whether any app state outside `.obsidian/` exists.
 - Statuses reflect STATUS.md on 2026-12-08. I have not verified any engineering claim, and none is recorded.
+
+## Completion (2026-12-08)
+
+Authorization: ADVISOR `GO T-M00-D1` after OD-6 resolved. Before writing I re-read `STATUS.md` (Updated 2026-12-08) and ADR-0002 (current text) and confirmed `"sync": false`, `"publish": false` in the vault `core-plugins.json`.
+
+Created (all under `AIM Run 2/Obsidian/`):
+1. `_templates/Note.md`
+2. `00 Dashboard/Dashboard.md`
+3. `01 Roadmap/Roadmap.md`
+4. `02 Milestones/M00 - Workspace and Environment.md`
+5. `03 Decisions/Decision Index.md`
+6. `07 Risks/Risk Register.md`
+7. `09 Fabrication/Deliverables.md`
+8. `08 Handoffs/Handoff Index.md`
+
+Deviations and judgment calls for ADVISOR review:
+- R-06 set to CLOSED with the OD-6 resolution, as instructed.
+- **R-08 also set to CLOSED** (as to `Previous Run/`: OD-9 and ADR-0002 allow read-and-check only). Not explicitly instructed; the email part is tracked by R-02. ADVISOR to confirm or reopen.
+- STATUS.md still shows M00 as "IN_PROGRESS: plans requested"; mirrored verbatim (wording is stale relative to the task table, flagged here, not edited).
+- Dashboard shows T-M00-D1 next action as "Vault items created; awaiting ADVISOR verification" (STATUS.md says "Create 8 vault items, then DONE").
+- Handoff Index lists `handoffs/M00.md` as "expected"; file does not exist yet.
+
+Checks: no PDK-derived values in any note (layer numbers, rule values, stack data and frame geometry absent). 750 nm SiN appears only as owner-selected. All checkboxes unticked. No other vault file or repo file changed. Not checked: rendering in the Obsidian app (not opened).

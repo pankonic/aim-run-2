@@ -5,9 +5,9 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 ## Milestones
 | ID | Scope | Status |
 |---|---|---|
-| M00 | Repo, environment, coordination | IN_PROGRESS: plans requested |
-| M01 | PDK and frame audit | QUEUED: after M00 verified |
-| M02 | Paper audit, provenance | QUEUED: after M00 verified, may overlap M01 |
+| M00 | Repo, environment, coordination | IN_PROGRESS: T-M00-E1, T-M00-D1 VERIFIED; T-M00-E2 (cleanup, private remote) open |
+| M01 | PDK, email amendment and frame audit | PROPOSED: plan after T-M00-E2 |
+| M02 | Paper + legacy audit, provenance | PROPOSED: plan after T-M00-E2, may overlap M01 |
 | M03 | Primitives (cross-sections, edge coupler, heater + pads) | PROPOSED |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
@@ -21,10 +21,11 @@ No milestone advances automatically.
 ## Tasks
 | ID | Assignee | Status | Next action |
 |---|---|---|---|
-| T-M00-E1 | ENGINEERING | APPROVED → IN_PROGRESS | Implement, handoff `handoffs/M00.md` |
-| T-M00-D1 | DOCUMENTATION | IN_PROGRESS (GO 2026-12-08) | Create 8 vault items, then `DONE` |
-| T-M01-E1 | ENGINEERING | QUEUED | Wait for T-M00-E1 VERIFIED |
-| T-M02-E1 | ENGINEERING | QUEUED | Wait for T-M00-E1 VERIFIED |
+| T-M00-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
+| T-M00-E2 | ENGINEERING | APPROVED | Guard cleanup, commit, then private remote after ADVISOR `GO PUSH` |
+| T-M00-D1 | DOCUMENTATION | VERIFIED 2026-12-08 | Refresh vault when STATUS changes |
+| T-M01-E1 | ENGINEERING | PROPOSED | Write `plans/M01.md` after T-M00-E2 push |
+| T-M02-E1 | ENGINEERING | PROPOSED | Write `plans/M02.md` after T-M00-E2 push |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables.
@@ -32,13 +33,14 @@ ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deli
 ## Open owner decisions
 | ID | Question | ADVISOR recommendation |
 |---|---|---|
-| OD-7 | Email rule amendment | OPEN: owner gives date 11/30/26; email text/file still needed in `PDK/amendments/` |
-| OD-8 | Are `ZHU.gds` / `VICTOR_TORRES.gds` full dies or blocks for one combined die? | OPEN: re-asked 2026-12-08 |
 
 ## Resolved owner decisions (2026-12-08)
 | ID | Decision | Recorded in |
 |---|---|---|
 | OD-6 | Owner turned Obsidian Sync off; ADVISOR verified `core-plugins.json` `"sync": false`, `"publish": false` | ADR-0002 rule 7 |
+| OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
+| OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full dies; `AIM_RUN_2.gds` one die split between both families | ADR-0004 |
+| OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
 | OD-3 | Private GitHub repo `aim-run-2` authorized after M00 verified | ADR-0002 rule 5 |
 | OD-9 | `Previous Run/` may be read and checked, never imported | ADR-0002, T-M02-E1 |
 | OD-10 | PDK-derived values never committed | ADR-0002 rule 8 |

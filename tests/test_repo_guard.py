@@ -24,11 +24,6 @@ FORBIDDEN = {
     ".key",
     ".pptx",
 }
-# ADVISOR-owned records, committed unchanged; they name the markers or the parent folder in prose.
-ABS_PATH_ALLOWLIST = {
-    "docs/development/decisions/ADR-0001-governance-and-coordination.md",
-    "docs/development/tasks/T-M00-E1.md",
-}
 ABS_PATH_MARKERS = ("D:\\", "D:/", "C:\\Users", "C:/Users")
 
 
@@ -55,7 +50,7 @@ def test_no_forbidden_names():
 def test_no_absolute_local_paths():
     hits = []
     for p in _tracked():
-        if p in ABS_PATH_ALLOWLIST or p.endswith(("uv.lock", "test_repo_guard.py")):
+        if p.endswith(("uv.lock", "test_repo_guard.py")):
             continue
         try:
             text = (REPO_ROOT / p).read_text(encoding="utf-8")

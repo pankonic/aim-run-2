@@ -7,7 +7,7 @@
 
 ## Context
 AIM Run 2 is run by three Claude Code sessions under `CLAUDE.md` (currently stored as `CLAUDE(1).md`;
-renamed to `CLAUDE.md` under T-M00-E1). The project sits inside `D:\Development\Photonics`, whose root
+renamed to `CLAUDE.md` under T-M00-E1). The project sits inside the owner's Photonics folder, whose root
 `CLAUDE.md` describes a separate ecosystem supervisor and the MRDK/PICFlow libraries.
 
 ## Decision

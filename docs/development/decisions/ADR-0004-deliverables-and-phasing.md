@@ -35,6 +35,17 @@ globally optimize placement. Density is maximized by a project script that searc
 layouts, routes each candidate with GDSFactory, rejects failures and ranks survivors
 (`CLAUDE.md` §7). The exact routing APIs are verified against the installed release.
 
-## Open
-OD-8: are `ZHU.gds` and `VICTOR_TORRES.gds` each full-die layouts, or blocks sized to merge into a
-single `AIM_RUN_2.gds` die?
+## OD-8 resolved (owner, 2026-12-08)
+Owner: "do a full die for this, and for the B) yes that is the idea".
+ADVISOR interpretation, to be confirmed by the owner in the next report:
+- `ZHU.gds` and `VICTOR_TORRES.gds` are each a full die (proposed 6000 x 8500 µm, subject to the
+  M01 frame check), packed with that family only.
+- `AIM_RUN_2.gds` is one die split between the two families, roughly half each.
+- Consequence: the placement/routing script takes a device candidate list and a die region as
+  inputs, so the same code packs a full die or a half die. `AIM_RUN_2.gds` is re-packed from a
+  selected subset, not a copy of the two full dies.
+## OD-11 resolved (owner, 2026-12-08)
+Owner: "only the AIM_RUN_2.gds". Only `AIM_RUN_2.gds` is a fabrication candidate. `ZHU.gds` and
+`VICTOR_TORRES.gds` are full-die development layouts: they must still pass official DRC (their
+devices feed `AIM_RUN_2.gds`), but they never go through the foundry export macro and are never
+submitted. M09 release gates (export, checksums, owner sign-off) apply to `AIM_RUN_2.gds` only.
