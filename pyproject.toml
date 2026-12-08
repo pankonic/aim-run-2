@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "aim-run-2"
+name = "aim-run2-pdk"
 version = "0.0.0"
 description = "AIM Photonics run 2 thick-SiN PIC design (private research project)"
 requires-python = ">=3.12,<3.13"

@@ -84,7 +84,7 @@ def test_get_pdk_is_cached_and_activates():
     assert get_pdk() is first
     assert activate_pdk() is first
     assert gf.get_active_pdk() is first
-    assert first.name == "aim_thick_sin"
+    assert first.name == "aim_run2_pdk"
 
 
 def test_importing_the_package_never_needs_local_config_and_PDK_fails_clearly(monkeypatch):

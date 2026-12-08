@@ -20,7 +20,7 @@ from aim_run2_pdk.tech import (
 )
 from layout.constraints import LayoutConstraints
 
-NAME = "aim_thick_sin"
+NAME = "aim_run2_pdk"
 VERSION = "0.1.0"
 WG_WIDTH = 1.8  # published width (Helgason Methods); replaced after the 750 nm solver runs
 WG_BEND_RADIUS = 100.0  # assumed value: nominal bend radius recorded on the waveguide cross-section

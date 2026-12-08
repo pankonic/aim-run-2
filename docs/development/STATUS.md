@@ -32,7 +32,7 @@ No milestone advances automatically.
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
 | T-M03-E6 | ENGINEERING | DONE, GO PUSH `6f7a81d`+`0028a30` (ADVISOR scan clean) | Curve limit PDK-wide incl. routed bends; supplemental local curve deck (informational) |
-| T-M03-E7 | ENGINEERING | APPROVED | GF+ compatibility: Hatchling packaging (local only, never published), `pdk` to `aim_run2_pdk`, `PDK` attribute, `[tool.gdsfactoryplus.pdk]`, Python 3.12 (OD-29); tests/geometry/DRC unchanged |
+| T-M03-E7 | ENGINEERING | DONE, GO PUSH `8ffdf8f` (ADVISOR review clean) | Hatchling (local only), `aim_run2_pdk`, Python 3.12.16, `[tool.gdsfactoryplus.pdk]`, GF+ managed entries (ADR-0003 rule 13); 142 tests, hashes identical, 0 package versions changed; GF+ checks all PASS after owner rename to `aim-run2-pdk` (ADR-0003 rule 14; commit pending) |
 | T-DES-01 | ENGINEERING | APPROVED | `designs/` scripts per design writing GDS (ADR-0010); after T-M03-E7 and with M04/M05 |
 | T-M04-E1 | ENGINEERING | Plan APPROVED with conditions (ADR-0009); implementation after T-M03-E7 push | `create_zhu_device`; native pulley via shared helper |
 | T-M05-E1 | ENGINEERING | Plan APPROVED with conditions (ADR-0009); implementation after T-M03-E7 push | `create_victor_torres_device`; reference + option A |

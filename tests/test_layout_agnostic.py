@@ -29,7 +29,7 @@ def test_layout_files_have_no_pdk_specifics(path, what):
 
 def test_factories_build_on_generic_pdk_with_generic_constants():
     """The active PDK here is the generic GDSFactory PDK carrying fake constants (conftest)."""
-    assert gf.get_active_pdk().name != "aim_thick_sin"
+    assert gf.get_active_pdk().name != "aim_run2_pdk"
     assert edge_coupler("WG", label="1Ai", label_layer="TEXT").ports["o1"]
     layers = {"heater": "HEATER", "via": "VIA1", "line": "M3", "opening": "M2"}
     assert [p.name for p in ring_heater(layers, 90.0, 1.8).ports] == ["e1", "e2"]

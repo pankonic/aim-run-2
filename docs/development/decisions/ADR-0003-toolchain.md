@@ -83,3 +83,7 @@
     check). Project code never imports `gdsfactoryplus`/`gfp`/`jax` (guard test), so the
     design remains plain gdsfactory + KLayout; GF+ stays an editor tool. Network-capable GF+
     features remain governed by rule 11 (no AI, no cloud simulation).
+14. (Owner, 2026-12-08) Distribution name `aim-run2-pdk` in `[project] name`; PDK `NAME`
+    `aim_run2_pdk`; import package unchanged (`aim_run2_pdk`). With this all GDSFactory+
+    health checks pass (owner report). The `uv.lock` revision may flip between 3 and 5 depending on which uv
+    writes it (GF+ bundled 0.12.x vs project 0.13.x); both are accepted.
