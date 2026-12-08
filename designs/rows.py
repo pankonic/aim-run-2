@@ -26,11 +26,10 @@ from layout.routing import (
 DIE_WIDTH = 6000.0  # owner value: proposed die width (um)
 DIE_HEIGHT = 8500.0  # owner value: proposed die height (um)
 SLOT_PITCH = 127.0  # owner value: facet pitch (um)
-COUPLER_END = 310.0  # assumed value: distance of the coupler bus end from the facet edge (taper plus access, um)
 ROUTES = RouteSettings(
     radius=60.0,  # assumed value: bend radius of the routes
     stub=60.0,  # assumed value
-    clearance=20.0,  # assumed value
+    clearance=40.0,  # assumed value: larger than the probe keep-out around the pads
     lane_pitch=12.0,  # assumed value
     column_pitch=12.0,  # assumed value
     fan_margin=130.0,  # assumed value
@@ -38,16 +37,45 @@ ROUTES = RouteSettings(
     cross_section="waveguide",
 )
 GAP_MARGIN = 20.0  # assumed value: extra distance between neighbouring devices
-JUNCTION_CLEAR = 320.0  # assumed value: facet-coupler junctions are not part of the spacing check
 
 
 @dataclass(frozen=True)
 class RowFamily:
     """What a family of devices needs from the row builder: its port names and how many components it has."""
 
-    top: str  # bus name above the rings (the one that leaves through the channel above)
-    bottom: str
+    top: (
+        str | None
+    )  # bus above the rings: the one that leaves through the channel above (None: no such bus)
+    bottom: str | None
     parts: int  # connected waveguide parts per device (buses and rings)
+
+    @property
+    def ports(self) -> int:
+        """Ports per device on one side."""
+        return (self.top is not None) + (self.bottom is not None)
+
+    @property
+    def lowest(self) -> str:
+        """The port that gets the lowest slot of the device nearest a facet."""
+        return self.bottom if self.bottom is not None else self.top
+
+
+TORRES_DUAL = RowFamily(top="ii", bottom="i", parts=4)  # two buses, main and auxiliary ring
+TORRES_SINGLE = RowFamily(
+    top=None, bottom="i", parts=3
+)  # paper reference: one bus, main and auxiliary ring
+ZHU_DUAL = RowFamily(top="i", bottom="ii", parts=4)  # two buses, RC and NR
+RING_SINGLE = RowFamily(top="s", bottom=None, parts=2)  # test ring: one bus and the ring
+
+
+def legs_between_devices(family: RowFamily) -> int:
+    """Column pitches between the vertical legs in a gap: one more than the number of ports per device on both sides, minus one."""
+    return 3 if family.ports == 2 else 1
+
+
+def device_gap(rs: RouteSettings, family: RowFamily, margin: float = GAP_MARGIN) -> float:
+    """Least distance between two neighbouring device bodies."""
+    return gap_needed(rs, margin, legs_between_devices(family))
 
 
 def build_row(
@@ -56,11 +84,17 @@ def build_row(
     rs: RouteSettings = ROUTES,
     gap: float | None = None,
     name: str = "row",
+    label_of=None,
+    on_grid: bool = False,
 ):
-    """Place `devices` (bodies without facet couplers, left to right) centred on the die, route them, return (component, records, row devices)."""
+    """Place `devices` (bodies without facet couplers, left to right) centred on the die, route them, return (component, records, row devices).
+
+    Facet couplers are matched to the width of each bus. `label_of(device index, port name, side)` gives the label text of a coupler
+    (None: no label). With `on_grid` every slot is a multiple of the slot pitch in the row frame. Each record carries its label, side, slot height and port.
+    """
     n = len(devices)
     if gap is None:
-        gap = gap_needed(rs, GAP_MARGIN)
+        gap = device_gap(rs, family)
     widths = [d.dbbox().width() for d in devices]
     between = n - 1
     total = sum(widths) + between * gap
@@ -80,62 +114,85 @@ def build_row(
         b = ref.dbbox()
         row_devices.append(RowDevice(b.left, b.right, b.top, b.bottom, ports))
         x += bb.width() + gap
-    left_bottom = row_devices[0].ports[f"o_L_{family.bottom}"][1]
-    right_top = row_devices[-1].ports[f"o_R_{family.top}"][1]
-    lslots = window_slots(2 * n, 0.0, rs.slot_pitch, left_bottom, 2 * rs.radius)
+    per = family.ports
+    left_port, right_port = (
+        f"o_L_{family.lowest}",
+        f"o_R_{family.top if family.top else family.bottom}",
+    )
+    lslots = window_slots(
+        per * n, 0.0, rs.slot_pitch, row_devices[0].ports[left_port][1], 2 * rs.radius, on_grid
+    )
     mslots = window_slots(
-        2 * n, 0.0, rs.slot_pitch, -right_top, 2 * rs.radius
-    )  # the right facet in the mirrored frame
-    rslots = [-y for y in mslots]
-    ec_left, ec_right = edge_coupler("WG", side="left"), edge_coupler("WG", side="right")
-    left = {round(y, 3): c << ec_left for y in lslots}
-    right = {round(y, 3): c << ec_right for y in rslots}
-    for y, ref in left.items():
-        ref.dmove((0, y))
-    for y, ref in right.items():
-        ref.dmove((DIE_WIDTH, y))
-    records = []
-    plan = plan_left(
-        row_devices, f"o_L_{family.top}", f"o_L_{family.bottom}", lslots, COUPLER_END, rs
+        per * n, 0.0, rs.slot_pitch, -row_devices[-1].ports[right_port][1], 2 * rs.radius, on_grid
     )
-    records += draw_routes(
-        c,
-        plan,
-        lambda r: refs[r["index"]].ports[r["port"]],
-        lambda r: left[round(r["slot_y"], 3)].ports["o1"],
-        rs,
-    )
+    tip = _coupler_tip()
     mirrored = mirror_devices(row_devices, DIE_WIDTH)
-    mplan = plan_left(
-        mirrored, f"o_R_{family.bottom}", f"o_R_{family.top}", [-y for y in rslots], COUPLER_END, rs
-    )
-    records += draw_routes(
-        c,
-        mplan,
-        lambda r: refs[n - 1 - r["index"]].ports[r["port"]],
-        lambda r: right[round(-r["slot_y"], 3)].ports["o1"],
+    lplan = plan_left(
+        row_devices,
+        f"o_L_{family.top}" if family.top else None,
+        f"o_L_{family.bottom}" if family.bottom else None,
+        lslots,
+        tip,
         rs,
-        transform=lambda p: (DIE_WIDTH - p[0], -p[1]),
     )
+    mplan = plan_left(
+        mirrored,
+        f"o_R_{family.bottom}" if family.bottom else None,
+        f"o_R_{family.top}" if family.top else None,
+        mslots,
+        tip,
+        rs,
+    )
+    records = []
+    for side, plan, port_of in (
+        ("left", lplan, lambda r: refs[r["index"]].ports[r["port"]]),
+        ("right", mplan, lambda r: refs[n - 1 - r["index"]].ports[r["port"]]),
+    ):
+        targets = {}
+        for r in plan:
+            src = port_of(r)
+            index = r["index"] if side == "left" else n - 1 - r["index"]
+            label = label_of(index, r["port"], side) if label_of else ""
+            ec = edge_coupler(
+                "WG",
+                bus_width=float(src.dwidth),
+                side=side,
+                label=label,
+                label_layer="LABEL" if label else None,
+            )
+            ref = c << ec
+            y = r["slot_y"] if side == "left" else -r["slot_y"]
+            ref.dmove((0 if side == "left" else DIE_WIDTH, y))
+            targets[id(r)] = ref.ports["o1"]
+            r["label"] = label
+        transform = (lambda p: p) if side == "left" else (lambda p: (DIE_WIDTH - p[0], -p[1]))
+        drawn = draw_routes(
+            c, plan, port_of, lambda r, t=targets: t[id(r)], rs, transform=transform
+        )
+        for rec, r in zip(drawn, plan, strict=True):
+            rec["side"] = side
+            rec["label"] = r["label"]
+            rec["device"] = r["index"] if side == "left" else n - 1 - r["index"]
+        records += drawn
     return c, records, row_devices
 
 
+def _coupler_tip() -> float:
+    """Distance of the bus end of the facet coupler from the facet edge (read from the cell, um)."""
+    return float(edge_coupler("WG", side="left").ports["o1"].dcenter[0])
+
+
 def check_row(c: gf.Component, n: int, family: RowFamily, path: str) -> dict:
-    """Read the row back: waveguide parts (a crossing or an overlap merges parts) and spacing violations away from the couplers."""
+    """Read the row back: waveguide parts (a crossing or an overlap merges parts) and spacing violations."""
     c.write_gds(path)
     ly = kdb.Layout()
     ly.read(path)
     region = kdb.Region(ly.top_cell().begin_shapes_rec(ly.layer(*levels()["wg"]))).merged()
     pairs = region.space_check(round(get_constraints().wg_min_space / ly.dbu))
-    inner = [
-        e
-        for e in pairs.each()
-        if JUNCTION_CLEAR < e.bbox().center().x * ly.dbu < DIE_WIDTH - JUNCTION_CLEAR
-    ]
     return {
         "parts": region.count(),
         "expected_parts": family.parts * n,
-        "space_violations": len(inner),
+        "space_violations": pairs.count(),
     }
 
 
@@ -149,11 +206,10 @@ def summarize(
     ys = [y for r in records for _, y in r["waypoints"]]
     top = max([d.y_top for d in row_devices] + ys)
     bottom = min([d.y_bottom for d in row_devices] + ys)
-    n = len(row_devices)
     return {
         "band_um": round(top - bottom, 1),
-        "slot_window_um": round(2 * n * slot_pitch, 1),
-        "row_pitch_um": round(max(top - bottom, 2 * n * slot_pitch), 1),
+        "slot_window_um": round((len(records) // 2) * slot_pitch, 1),
+        "row_pitch_um": round(max(top - bottom, (len(records) // 2) * slot_pitch), 1),
         "ok": check["parts"] == check["expected_parts"] and check["space_violations"] == 0,
         "height_um": round(c.dbbox().height(), 1),
         "routes": len(records),
@@ -186,12 +242,17 @@ def study(
             "family": label,
             "n": n,
             "ring_ring_um": gaps,
-            "device_gap_um": gap_needed(rs, margin),
+            "device_gap_um": device_gap(rs, family, margin),
         }
         try:
             devices = [make_device(g) for g in gaps]
             c, routes, row_devices = build_row(
-                devices, family, rs, gap_needed(rs, margin), name=f"row_{label}_{n}"
+                devices,
+                family,
+                rs,
+                device_gap(rs, family, margin),
+                name=f"row_{label}_{n}",
+                on_grid=True,
             )
             check = check_row(c, n, family, str(out_dir / f"row_{label}_{n}.gds"))
             rec.update(summarize(c, routes, check, row_devices, rs.slot_pitch))

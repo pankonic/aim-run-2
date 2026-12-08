@@ -14,7 +14,7 @@ def _activate_fake_pdk():
 
 
 def test_around_keeps_the_reference_in_the_middle_and_drops_points_below_the_floor(fake_rules):
-    floor = fake_rules.wg_rec_space
+    floor = sweeps.smallest_allowed_gap()
     pts = sweeps.around(floor + 0.05, 0.025, 5)  # test value
     assert pts == sorted(pts) and all(p >= floor - 1e-9 for p in pts)
     assert floor + 0.05 in [round(p, 3) for p in pts] or len(pts) < 5
@@ -24,7 +24,7 @@ def test_around_keeps_the_reference_in_the_middle_and_drops_points_below_the_flo
 
 def test_from_floor_starts_at_the_smallest_allowed_gap(fake_rules):
     pts = sweeps.from_floor(0.05, 5)  # test value
-    assert pts[0] == pytest.approx(fake_rules.wg_rec_space)
+    assert pts[0] == pytest.approx(sweeps.smallest_allowed_gap())
     assert len(pts) == 5  # test value
     assert all(b - a == pytest.approx(0.05) for a, b in pairwise(pts))  # test value
 

@@ -8,13 +8,11 @@ import json
 from pathlib import Path
 
 from designs import sweeps, zhu
-from designs.rows import RowFamily, study
+from designs.rows import ZHU_DUAL, study
 from layout.zhu import create_zhu_device
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "designs"
-FAMILY = RowFamily(
-    top="i", bottom="ii", parts=4
-)  # bus i on top; two buses and two rings per device
+FAMILY = ZHU_DUAL
 
 
 def make_device(device: str, ring_gap: float):

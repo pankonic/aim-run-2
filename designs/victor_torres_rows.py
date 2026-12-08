@@ -9,13 +9,12 @@ import json
 from pathlib import Path
 
 from designs import sweeps, victor_torres
-from designs.rows import RowFamily, study
+from designs.rows import TORRES_DUAL, TORRES_SINGLE, study
 from layout.victor_torres import create_victor_torres_device
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "designs"
-FAMILY = RowFamily(
-    top="ii", bottom="i", parts=4
-)  # bus ii on top; two buses and two rings per device
+FAMILY = TORRES_DUAL
+FAMILIES = {"dev1": TORRES_DUAL, "dev2": TORRES_DUAL, "dev1_ref": TORRES_SINGLE}
 
 
 def make_device(device: str, ring_gap: float):
@@ -33,9 +32,9 @@ def main(out: Path = OUT) -> list[dict]:
 
     activate_pdk()
     records = []
-    for device in ("dev1", "dev2"):
+    for device, family in FAMILIES.items():
         records += study(
-            f"torres_{device}", FAMILY, lambda g, d=device: make_device(d, g), gaps_for, out
+            f"torres_{device}", family, lambda g, d=device: make_device(d, g), gaps_for, out
         )
     (out / "rows_victor_torres.json").write_text(json.dumps(records, indent=1), encoding="utf8")
     for r in records:

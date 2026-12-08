@@ -44,21 +44,32 @@ class RowDevice:
     ports: dict  # name -> (x, y)
 
 
-def gap_needed(rs: RouteSettings, margin: float) -> float:
-    """Least distance between two neighbouring device bodies: two stubs, three vertical legs and a margin."""
-    return 2 * rs.stub + LEG_PITCHES * rs.column_pitch + margin
+def gap_needed(rs: RouteSettings, margin: float, pitches: int = LEG_PITCHES) -> float:
+    """Least distance between two neighbouring device bodies: two stubs, the column pitches between the vertical legs and a margin."""
+    return 2 * rs.stub + pitches * rs.column_pitch + margin
 
 
 def window_slots(
-    n_routes: int, y_centre: float, pitch: float, y_bottom_port: float, min_leg: float
+    n_routes: int,
+    y_centre: float,
+    pitch: float,
+    y_bottom_port: float,
+    min_leg: float,
+    on_grid: bool = False,
 ) -> list[float]:
     """Slot heights of one facet from the top down for `n_routes` routes, centred on `y_centre` when possible.
 
     The lowest slot belongs to the bottom port of the device nearest the facet: it is straight (no bend) when the centred window starts
     within two bend radii of that port, and otherwise the window starts at the centred position (an S-bend of at least two radii).
+    With `on_grid` the slots are multiples of `pitch` (a common grid for every block of a die) and the lowest slot lies at least two bend radii
+    below the port.
     """
     first = y_centre - (n_routes - 1) * pitch / 2
-    if first > y_bottom_port - min_leg:
+    if on_grid:
+        first = math.floor(first / pitch + LEG_EPS) * pitch
+        while first > y_bottom_port - min_leg + LEG_EPS:
+            first -= pitch
+    elif first > y_bottom_port - min_leg:
         first = y_bottom_port
     return [first + (n_routes - 1 - i) * pitch for i in range(n_routes)]
 
@@ -70,22 +81,30 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
     ..., top of the nearest device, bottom of the nearest device]. Returns one dict per route with the waypoints (empty for a plain S).
     """
     n = len(devs)
-    if len(slots) != 2 * n:
-        raise ValueError("a facet needs two slots per device")
+    active = [
+        (name, flag) for name, flag in ((top_name, True), (bottom_name, False)) if name is not None
+    ]
+    per = len(
+        active
+    )  # ports per device on this side: 2 for a two-bus device, 1 for a single-bus device
+    if per == 0 or len(slots) != per * n:
+        raise ValueError("a facet needs one slot per port")
     min_leg = 2 * rs.radius
     y_top = max(d.y_top for d in devs)
     routes = []
     lane_last = None
     entries = []
+    m = 0
     for k in range(
         1, n
     ):  # lane order from the devices outward: bottom port of k, top port of k, then k + 1 ...
-        entries.append((k, bottom_name, 2 * (k - 1)))
-        entries.append((k, top_name, 2 * (k - 1) + 1))
+        for name, flag in reversed(active):
+            entries.append((k, name, m))
+            m += 1
     lanes = {}
     kinds = {}
     for k, name, m in entries:
-        slot = slots[_slot_index(n, k, name == top_name)]
+        slot = slots[_slot_index(n, k, name == top_name, per)]
         port_y = devs[k].ports[name][1]
         lane = y_top + rs.clearance + m * rs.lane_pitch
         lane = max(lane, port_y + min_leg)
@@ -105,7 +124,9 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
         lane_last = lane
     u_entries = [(k, name) for k, name, _ in entries if kinds[(k, name)] == "U"]
     below = [
-        key for key in u_entries if slots[_slot_index(n, key[0], key[1] == top_name)] < lanes[key]
+        key
+        for key in u_entries
+        if slots[_slot_index(n, key[0], key[1] == top_name, per)] < lanes[key]
     ]
     above = [key for key in u_entries if key not in below]
     columns = {}
@@ -119,16 +140,16 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
         x1 + (len(above) + 1) * rs.column_pitch
     )  # descent columns of the nearest device, east of every other leg
     for k, dev in enumerate(devs):
-        for name, is_top in ((top_name, True), (bottom_name, False)):
+        for name, is_top in active:
             px, py = dev.ports[name]
-            slot = slots[_slot_index(n, k, is_top)]
+            slot = slots[_slot_index(n, k, is_top, per)]
             if k == 0:
                 if abs(slot - py) < LEG_EPS:
                     pts = []
                 elif (
                     py - slot >= min_leg
                 ):  # the top port descends one column further from the facet than the bottom port
-                    col = x_s + (0.0 if is_top else rs.column_pitch)
+                    col = x_s + (0.0 if is_top or per == 1 else rs.column_pitch)
                     pts = [(col, py), (col, slot)]
                 else:
                     raise ValueError(
@@ -136,13 +157,13 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
                     )
                 kind = "S"
             else:
-                gap_x = px - rs.stub - (0 if is_top else rs.column_pitch)
+                leg_x = px - rs.stub - (0 if is_top or per == 1 else rs.column_pitch)
                 kind = kinds[(k, name)]
                 if kind == "L":
-                    pts = [(gap_x, py), (gap_x, slot)]
+                    pts = [(leg_x, py), (leg_x, slot)]
                 else:
                     lane, col = lanes[(k, name)], columns[(k, name)]
-                    pts = [(gap_x, py), (gap_x, lane), (col, lane), (col, slot)]
+                    pts = [(leg_x, py), (leg_x, lane), (col, lane), (col, slot)]
             routes.append(
                 {
                     "index": k,
@@ -156,8 +177,8 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
     return routes
 
 
-def _slot_index(n, k, is_top):
-    return 2 * (n - 1 - k) + (0 if is_top else 1)
+def _slot_index(n, k, is_top, per):
+    return per * (n - 1 - k) + (0 if is_top or per == 1 else 1)
 
 
 def _check_legs(route, min_leg):

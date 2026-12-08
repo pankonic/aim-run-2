@@ -10,6 +10,7 @@ import math
 from layout.constraints import get_constraints
 
 DIGITS = 3  # sweep points are written to the nanometre
+SNAP_MARGIN = 0.003  # assumed value: keeps a measured gap at or above the allowed gap after grid snapping and polygon chords (um)
 
 # (spacing in um, J/2pi in GHz); every value is simulated, never measured
 J_TABLES = {
@@ -33,8 +34,8 @@ J_TABLES = {
 
 
 def smallest_allowed_gap() -> float:
-    """The smallest allowed gap of the active PDK (um)."""
-    return get_constraints().wg_rec_space
+    """The smallest gap a sweep may use (um): the active PDK's allowed gap plus a snapping margin."""
+    return get_constraints().wg_rec_space + SNAP_MARGIN
 
 
 def around(reference: float, step: float, count: int) -> list[float]:
