@@ -23,5 +23,10 @@
    the GDSFactory/KLayout family needs the owner.
 6. KLayout desktop 0.30.13 is installed at `%APPDATA%\KLayout\klayout_app.exe`. ENGINEERING checks
    it against the PDK's stated KLayout requirement during M01.
+8. Amendment 2026-12-08 (owner, OD-12: "you can use gplugins"): `gplugins` is permitted, with
+   local solvers only (e.g. femwell). Cloud solvers (e.g. Tidy3D) are not authorized: they would
+   send the process stack to an external service (ADR-0002 rule 1). ENGINEERING verifies
+   compatibility with Python 3.14 and gdsfactory 9.51.0 before adding it; an incompatibility goes
+   back to ADVISOR, never a silent downgrade.
 7. Project code written for this repository (placement search, verification scripts) is allowed;
    it stays inside `aim-run-2` and is not a reusable library.

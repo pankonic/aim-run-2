@@ -34,7 +34,6 @@ ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deli
 | ID | Question | ADVISOR recommendation |
 |---|---|---|
 
-| OD-12 | May ENGINEERING add `gplugins` (GDSFactory's plugin package) with a local mode solver for group index, dispersion and coupling estimates? | Yes, local solvers only, no cloud solvers; needed before M04 |
 
 ## Resolved owner decisions (2026-12-08)
 | ID | Decision | Recorded in |
@@ -43,6 +42,7 @@ ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deli
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
 | OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
+| OD-12 | `gplugins` permitted, local solvers only; added in M03 after compatibility check | ADR-0003 rule 8 |
 | OD-3 | Private GitHub repo `aim-run-2` authorized after M00 verified | ADR-0002 rule 5 |
 | OD-9 | `Previous Run/` may be read and checked, never imported | ADR-0002, T-M02-E1 |
 | OD-10 | PDK-derived values never committed | ADR-0002 rule 8 |
