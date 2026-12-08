@@ -1,7 +1,12 @@
-"""Technology constraints for this project's PDK, read at run time from an ignored local TOML (see rules.example.toml)."""
+"""Technology data of this project's PDK: constraints from an ignored local TOML (see rules.example.toml), connectivity,
+layer transitions and routing strategies."""
 
 import tomllib
+from functools import partial
 from pathlib import Path
+
+import gdsfactory as gf
+from gdsfactory.routing.factories import support_nets
 
 from layout.constraints import (
     ASSUMPTION_KEYS,
@@ -42,3 +47,18 @@ def load_rules(path: str | Path = DEFAULT_PATH) -> tuple[Constraints, Assumption
         Constraints(**{k: c[k] for k in CONSTRAINT_KEYS}),
         Assumptions(**{k: c[k] for k in ASSUMPTION_KEYS}),
     )
+
+
+# Layer stacks that conduct, as (lower, via, upper) generic layer names (heater metal, via, pad level).
+CONNECTIVITY = [("HEATER", "VIA", "PAD")]
+
+
+def layer_transitions(layers) -> dict:
+    """Taper cell used where a route changes cross-section on the waveguide layer."""
+    return {layers.WG: partial(gf.c.taper, cross_section="waveguide")}
+
+
+def routing_strategies() -> dict:
+    return {
+        "route_bundle": support_nets(partial(gf.routing.route_bundle, cross_section="waveguide")),
+    }

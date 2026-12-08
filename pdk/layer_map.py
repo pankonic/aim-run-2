@@ -3,6 +3,8 @@
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from gdsfactory.technology import LayerMap
+
 LYP_RELATIVE = "AIM_ThickSiN_PDK_Klayout/AIM_ThickSiN_PDK_Klayout/AIM_ThickSiN_PDK.lyp"
 
 
@@ -42,3 +44,25 @@ def load_layer_map(lyp_path: str | Path) -> dict[str, tuple[int, int]]:
             raise ValueError(f"layer name {name!r} defined twice with different sources")
         mapping[name] = pair
     return mapping
+
+
+# Generic layer names the layout/ code uses, mapped to this PDK's level names (names only, no numbers).
+GENERIC_ALIASES = {
+    "WG": "ZNAM",
+    "HEATER": "HMAM",
+    "VIA": "HVAM",
+    "PAD": "HLAM",
+    "PAD_OPEN": "PAAM",
+    "DICING": "DIAM",
+    "LABEL": "Text",
+}
+
+
+def make_layer_map(mapping: dict[str, tuple[int, int]], aliases: dict[str, str] | None = None):
+    """A LayerMap enum from {name: (layer, datatype)} plus generic aliases whose target exists in `mapping`."""
+    aliases = GENERIC_ALIASES if aliases is None else aliases
+    full = dict(mapping)
+    for generic, target in aliases.items():
+        if target in mapping and generic not in full:
+            full[generic] = mapping[target]
+    return LayerMap("AIMLayers", full)

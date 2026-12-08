@@ -3,9 +3,9 @@
 import gdsfactory as gf
 import pytest
 
-from pdk.activate import activate_pdk
+from pdk import build_pdk
 from pdk.config import load_config
-from pdk.layers import find_lyp, load_layer_map
+from pdk.layer_map import find_lyp, load_layer_map
 
 FAKE_LYP = """<?xml version="1.0" encoding="utf-8"?>
 <layer-properties>
@@ -34,9 +34,9 @@ def test_duplicate_name_with_different_source_is_error(tmp_path):
 
 
 def test_activate_fake_pdk_builds_straight():
-    mapping = {"AAA": (11, 3), "BBB": (12, 3)}
-    activate_pdk(mapping, wg_layer="AAA", metal_layers={"heater": "BBB"})
-    c = gf.components.straight(length=10, cross_section="wg")
+    mapping = {"WG": (11, 3), "HEATER": (12, 3), "VIA": (13, 3), "PAD": (14, 3)}
+    build_pdk(mapping).activate()
+    c = gf.components.straight(length=10, cross_section="waveguide")
     infos = {(i.layer, i.datatype) for i in c.kcl.layout.layer_infos()}
     assert (11, 3) in infos
     gf.gpdk.PDK.activate()

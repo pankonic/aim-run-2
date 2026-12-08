@@ -8,7 +8,7 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (closing commit `e5b4f68` after the INC-0001 rewrite; was `be3bbb0`) |
 | M01 | PDK, email amendment and frame audit | CLOSED 2026-12-08 (die fits frame; amendment in guide + deck; DRC runs headless; OD-13..16 raised) |
 | M02 | Paper + legacy audit, provenance | CLOSED 2026-12-08 (provenance matrix, radius estimate ~227 µm @ n_g 2.10; OD-18, OD-19 raised) |
-| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner pushed `ed25ed9`; B3 resonator pushed `4bb1b5b`; T-M03-E4 PDK-agnostic refactor in progress; solver runs (T-M03-E2) next; parallel subagents await owner authorization in the Engineering session; Part D femwell replaced by MATLAB (OD-24) |
+| M03 | Primitives (layer loader, cross-sections, edge coupler, heater + pads, local solver) | IN_PROGRESS: A part done; B1 edge coupler pushed; B2 heater + C DRC runner pushed `ed25ed9`; B3 resonator pushed `4bb1b5b`; E4 PDK-agnostic refactor pushed `b193c42`; M03 handoff pushed `8913610`, ADVISOR review: 4 close-out items (heater e1-e2 net check, deck on ring+heater, curve edge-segment rule, device-scale previews); pdk/ gpdk-style restructure T-M03-E5 approved (OD-25); solver runs (T-M03-E2) next; parallel worktree subagents authorized by the owner in the Engineering session (first used for the T-M03-E2 run plan); Part D femwell replaced by MATLAB (OD-24) |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
 | M06 | Sweep plan (owner approval) | PROPOSED |
@@ -31,7 +31,10 @@ No milestone advances automatically.
 | INC-0001 | ADVISOR | REMEDIATED 2026-12-08 | Residual: old commits reachable on GitHub by hash; owner files GitHub Support purge request (OD-23) |
 | T-INC-0001-E1 | ENGINEERING | VERIFIED 2026-12-08 | Remote clean; local old objects pruned; bundle deleted; identity guard in `tests/test_repo_guard.py` |
 | Pushes | — | UNFROZEN 2026-12-08 | Every push: full pytest (leak + identity guards), no AI attribution, self-review of plan/handoff diffs |
-| T-M03-E4 | ENGINEERING | APPROVED | `layout/` PDK-agnostic: generic constraints, no `pdk` import (ADR-0008) |
+| T-M04-E1 | ENGINEERING | APPROVED (planning only) | Draft `plans/M04.md` in parallel (owner: parallelize) |
+| T-M05-E1 | ENGINEERING | APPROVED (planning only) | Draft `plans/M05.md` in parallel |
+| T-M03-E5 | ENGINEERING | APPROVED | `pdk/` gpdk-style layout (OD-25); geometry unchanged |
+| T-M03-E4 | ENGINEERING | DONE, pushed `b193c42` (+ `78c3098` follow-up); ADVISOR scan clean | `layout/` PDK-agnostic: typed `LayoutConstraints(Constants)` from active PDK, no `pdk` import (ADR-0008) |
 | T-M03-E3 | ENGINEERING | DONE, pushed `4bb1b5b` (ADVISOR scan clean; milestone review pending) | `layout/resonator.py` ring + racetrack; moves to generic constraints in T-M03-E4 |
 | T-TOOL-01 | ENGINEERING | VERIFIED 2026-12-08 | SiEPIC-Tools 0.5.31; batch import OK; M01 DRC smoke unchanged; import makes one version-check GET to api.github.com (no design data, ADVISOR read source) |
 | T-M03-E2 | ENGINEERING | Audit VERIFIED; phase 2 APPROVED | 750 nm MATLAB runs (plan run list first; >2 h needs ADVISOR); ring-ring 735 MHz definition check |
@@ -53,6 +56,7 @@ labeling.
 | OD-7 | Email amendment supplied by owner: `PDK/amendments/` text file dated 2026-11-30; same handling as PDK | ADR-0002; input to T-M01-E1 |
 | OD-8 | `ZHU.gds`, `VICTOR_TORRES.gds` full test dies; `AIM_RUN_2.gds` one die, top/bottom halves, one family each (owner confirmed) | ADR-0004 |
 | OD-11 | Only `AIM_RUN_2.gds` is submitted; `ZHU.gds`, `VICTOR_TORRES.gds` are DRC-clean development dies, never exported | ADR-0004 |
+| OD-25 | `pdk/` restructured like GDSFactory gpdk (get_pdk, layer_map, cross_section, tech, cells); one repo; AIM values local only | T-M03-E5 |
 | OD-24 | Owner MATLAB FEM solver is the primary simulation tool; femwell optional cross-check | ADR-0003 rule 9 |
 | OD-23 | Purge old commits from GitHub: owner files GitHub Support request (draft in INC-0001) | INC-0001 |
 | OD-21 | Test-band rows use `T` prefix (`T1Ai`, ...) | ADR-0006 |

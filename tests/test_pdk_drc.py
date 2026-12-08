@@ -9,11 +9,10 @@ import pytest
 from layout.couplers import edge_coupler
 from layout.heaters import ring_heater
 from layout.resonator import create_resonator
-from pdk.activate import activate_from_local
+from pdk import activate_pdk
 from pdk.config import load_config
 from pdk.drc import FRAME_RELATIVE, category_count, place_with_frame, run_deck
-from pdk.layers import find_lyp, load_layer_map
-from pdk.rules import load_constants
+from pdk.layer_map import find_lyp, load_layer_map
 
 CFG = load_config()
 PDK = CFG.get("AIM_PDK_ROOT")
@@ -26,10 +25,9 @@ HEATER_LAYERS = {"heater": "HEATER", "via": "VIA", "line": "PAD", "opening": "PA
 def real():
     """Activate the real PDK (layers from the local .lyp, constants from the local rules file); return the layer map."""
     try:
-        constants = load_constants()
+        activate_pdk()
     except FileNotFoundError:
         pytest.skip("no local rules file")
-    activate_from_local(PDK, constants=constants)
     return load_layer_map(find_lyp(PDK))
 
 

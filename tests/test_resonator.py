@@ -4,8 +4,9 @@ import gdsfactory as gf
 import klayout.db as kdb
 import pytest
 
+from layout.constraints import LayoutConstraints
 from layout.resonator import create_resonator
-from pdk.activate import activate_pdk
+from pdk import build_pdk
 from tests.conftest import _fake_constants
 
 LAYER = (41, 3)
@@ -97,13 +98,11 @@ def test_deterministic(tmp_path):
 
 
 def test_default_layer_is_active_pdk_waveguide_layer(tmp_path):
-    activate_pdk(
+    build_pdk(
         {"WGX": LAYER, "HX": (42, 3)},
-        wg_layer="WGX",
-        metal_layers={"heater": "HX"},
-        aliases={"WG": "WGX"},
-        constants=_fake_constants(),
-    )
+        LayoutConstraints(**_fake_constants()),
+        aliases={"WG": "WGX", "HEATER": "HX", "VIA": "HX", "PAD": "HX"},
+    ).activate()
     try:
         c = create_resonator("ring", RADIUS, WIDTH_UM)
         _, r = _region(c, tmp_path)
