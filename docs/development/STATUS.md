@@ -6,8 +6,8 @@ Authoritative status source. Writer: ADVISOR only. Updated: 2026-12-08.
 | ID | Scope | Status |
 |---|---|---|
 | M00 | Repo, environment, coordination | CLOSED 2026-12-08 (private remote `main` = `be3bbb0`) |
-| M01 | PDK, email amendment and frame audit | PROPOSED: plan in progress |
-| M02 | Paper + legacy audit, provenance | PROPOSED: plan in progress, may overlap M01 |
+| M01 | PDK, email amendment and frame audit | IN_PROGRESS (plan approved 2026-12-08) |
+| M02 | Paper + legacy audit, provenance | IN_PROGRESS (plan approved 2026-12-08), parallel with M01 |
 | M03 | Primitives (cross-sections, edge coupler, heater + pads) | PROPOSED |
 | M04 | `create_zhu_device` | PROPOSED |
 | M05 | `create_victor_torres_device` | PROPOSED |
@@ -24,8 +24,8 @@ No milestone advances automatically.
 | T-M00-E1 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-M00-E2 | ENGINEERING | VERIFIED 2026-12-08 | none |
 | T-M00-D1 | DOCUMENTATION | VERIFIED 2026-12-08 | Refresh vault when STATUS changes |
-| T-M01-E1 | ENGINEERING | PROPOSED | Write `plans/M01.md` |
-| T-M02-E1 | ENGINEERING | PROPOSED | Write `plans/M02.md` |
+| T-M01-E1 | ENGINEERING | IN_PROGRESS | Audit; handoff `handoffs/M01.md` |
+| T-M02-E1 | ENGINEERING | IN_PROGRESS | Audit; handoff `handoffs/M02.md` |
 
 ## Decisions
 ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deliverables.
@@ -33,6 +33,8 @@ ADR-0001 governance; ADR-0002 confidentiality; ADR-0003 toolchain; ADR-0004 deli
 ## Open owner decisions
 | ID | Question | ADVISOR recommendation |
 |---|---|---|
+
+| OD-12 | May ENGINEERING add `gplugins` (GDSFactory's plugin package) with a local mode solver for group index, dispersion and coupling estimates? | Yes, local solvers only, no cloud solvers; needed before M04 |
 
 ## Resolved owner decisions (2026-12-08)
 | ID | Decision | Recorded in |
