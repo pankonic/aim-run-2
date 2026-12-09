@@ -85,7 +85,9 @@ def place_with_frame(
     top.insert(
         kdb.CellInstArray(comp.cell_index(), kdb.Trans(int(at[0] / ly.dbu), int(at[1] / ly.dbu)))
     )
-    ly.write(str(out))
+    options = kdb.SaveLayoutOptions()
+    options.gds2_max_vertex_count = 4000  # keeps every record below the signed 16-bit length
+    ly.write(str(out), options)
     return Path(out)
 
 

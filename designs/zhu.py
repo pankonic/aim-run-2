@@ -8,7 +8,7 @@ assumed, placeholder (not a design value). `parameters(device)` returns the keyw
 from pathlib import Path
 
 from designs import common, sweeps
-from designs.common import placeholders, settings, values
+from designs.common import placeholders, settings, values, write_gds
 from designs.manifest import write_manifest
 from layout.zhu import create_zhu_device
 
@@ -171,7 +171,7 @@ def main(out: Path = OUT) -> list[Path]:
     for device, table in DEVICES.items():
         path = out / f"zhu_{device}.gds"
         comp = build(device)
-        comp.write_gds(path)
+        write_gds(comp, path)
         write_manifest(
             out, path.stem, comp, family="zhu", variant=device,
             tables={"device": table, "ring_ring_sweep": ring_ring_sweep(device), "bus": BUS, "heater": common.HEATER, "coupler": common.COUPLER, "crossing": common.CROSSING},

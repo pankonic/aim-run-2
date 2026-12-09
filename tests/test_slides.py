@@ -1,0 +1,45 @@
+"""Slide generator: label words, text-fit estimate, and (when the generated files exist) the deck checks."""
+
+import pytest
+
+from designs import slides
+
+
+def test_tag_finds_label_words():
+    assert slides.tag("published: H Methods PDF p9") == "published"
+    assert slides.tag("simulated: FEM pulley scan") == "simulated"
+    assert slides.tag("assumed") == "assumed"
+    assert slides.tag("owner: pulley for both") == "owner"
+    assert slides.tag("") == "design"
+
+
+def test_row_height_grows_with_text():
+    widths = [1.0, 2.0]
+    short = slides.row_height(["a", "b"], widths)
+    long = slides.row_height(["a" * 80, "b"], widths)
+    assert long > short
+
+
+def test_cell_lines_counts_explicit_breaks():
+    assert slides.cell_lines("a\nb\nc", 3.0) == 3
+
+
+def test_every_test_structure_has_a_description():
+    pytest.importorskip("aim_run2_pdk")
+    try:
+        rows = slides.test_rows()
+    except (RuntimeError, FileNotFoundError, ValueError) as err:
+        pytest.skip(f"local PDK setup missing: {err}")
+    assert len(rows) == 14  # header plus 13 structures
+
+
+def test_deck_checks_when_dies_exist(tmp_path):
+    if not all((slides.DESIGNS / f"{d}.gds").exists() for d in slides.DIES) or not list(
+        slides.ANALYSIS.glob("*_summary.csv")
+    ):
+        pytest.skip("generated dies or analysis results missing")
+    out = slides.build(tmp_path / "deck.pptx")
+    result = slides.check(out)
+    assert result["slides"] == 4
+    assert result["pictures"] == 6
+    assert result["problems"] == []

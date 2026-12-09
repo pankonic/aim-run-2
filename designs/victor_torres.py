@@ -10,7 +10,7 @@ keyword arguments for the factory.
 from pathlib import Path
 
 from designs import common, sweeps
-from designs.common import placeholders, settings, values
+from designs.common import placeholders, settings, values, write_gds
 from designs.manifest import write_manifest
 from layout.victor_torres import create_victor_torres_device
 
@@ -201,7 +201,7 @@ def main(out_dir: Path = OUT) -> list[Path]:
     paths = []
     for name, comp in build_all().items():
         path = out_dir / f"{name}.gds"
-        comp.write_gds(path)
+        write_gds(comp, path)
         device = name.removeprefix("victor_torres_")
         write_manifest(
             out_dir, name, comp, family="victor_torres", variant=device,

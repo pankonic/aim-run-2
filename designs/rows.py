@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import gdsfactory as gf
 import klayout.db as kdb
 
+from designs.common import write_gds
 from layout.constraints import get_constraints
 from layout.couplers import edge_coupler
 from layout.layers import levels
@@ -184,7 +185,7 @@ def _coupler_tip() -> float:
 
 def check_row(c: gf.Component, n: int, family: RowFamily, path: str) -> dict:
     """Read the row back: waveguide parts (a crossing or an overlap merges parts) and spacing violations."""
-    c.write_gds(path)
+    write_gds(c, path)
     ly = kdb.Layout()
     ly.read(path)
     region = kdb.Region(ly.top_cell().begin_shapes_rec(ly.layer(*levels()["wg"]))).merged()

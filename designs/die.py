@@ -16,6 +16,7 @@ import gdsfactory as gf
 import klayout.db as kdb
 
 from designs import sweeps, test_band, victor_torres_rows, zhu_rows
+from designs.common import write_gds
 from designs.rows import (
     DIE_HEIGHT,
     DIE_WIDTH,
@@ -260,7 +261,7 @@ def _iter(rsi):
 
 def readback(die: gf.Component, path: str, parts_expected: int, boxes: list | None = None) -> dict:
     """Write the die, read it back: waveguide parts, minimum-space violations, pad keep-out violations, labels."""
-    die.write_gds(path)
+    write_gds(die, path)
     ly = kdb.Layout()
     ly.read(path)
     top = ly.top_cell()

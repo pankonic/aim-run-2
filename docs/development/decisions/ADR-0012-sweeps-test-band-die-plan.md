@@ -117,3 +117,9 @@ All test structures use straight horizontal buses at the 127 um pitch, labeled w
 OD-13 is narrowed: no sweep point below the recommended spacing. The bus gaps become simulated
 (coupling-matched) values, labeled as such in `designs/`. The test band calibrates the two biggest
 unknowns: the AIM intrinsic Q and the real coupling against gap.
+
+## Amendment 1 2026-12-08 (owner): V1 is the submission
+Asked which variant suits a chip meant "basically to try and recreate the results of those two
+papers", ADVISOR recommended V1, because only V1 carries all four published devices. The owner
+answered: "okay lets do V1 then". `AIM_RUN_2.gds` is the V1 Balanced die; V2 is retired. A Torres
+Device 1 single-bus reference row (the published topology) is added to V1 when height allows.
