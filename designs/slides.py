@@ -27,7 +27,7 @@ from aim_run2_pdk.layer_map import find_lyp
 from analysis import inputs
 from designs import test_band, victor_torres, zhu
 from designs.common import split
-from designs.rows import DIE_HEIGHT
+from designs.rows import DIE_HEIGHT, SLOT_PITCH
 
 ROOT = Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "out" / "designs"
@@ -160,7 +160,7 @@ def die_summary(die: str) -> list[str]:
     skipped = rep["skipped_slots"]
     return [
         f"{sum(rep['placed_per_family'].values())} devices in {len(rep['rows'])} rows plus a test band of {sum(t['count'] for t in rep['test_rows'])} structures",
-        f"{rep['slots_per_side']} facet slots per side on the 127 um grid (owner value); {rep['slots_per_side'] * 2} couplers; unused grid positions: left {skipped['left']}, right {skipped['right']}",
+        f"{rep['slots_per_side']} facet slots per side on the {rep.get('pitch_um', SLOT_PITCH):g} um grid (owner value); {rep['slots_per_side'] * 2} couplers; unused grid positions: left {skipped['left']}, right {skipped['right']}",
         f"content height {box[3] - box[1]:.0f} um of the {DIE_HEIGHT:g} um die height (owner value); the waveguide tips reach into the frame as the guide requires",
         f"bends per routed bus: maximum {bends['max']}, mean {bends['mean']}; {bends['two_or_fewer']} of {bends['routes']} routes have two bends or fewer",
     ]
@@ -486,7 +486,7 @@ ASSUMPTIONS = [
     f"Assumed values (not measured): facet loss {inputs.FACET_DB:g} dB, propagation {inputs.PROPAGATION_DB_PER_CM:g} dB/cm, bend and crossing losses, probe keep-out, snapping margin, end margins, bend radius, intrinsic Q {intrinsic_q}, test-structure spacings, first-pass sweep steps.",
     "Open: pulley wrap values assume a circular model (Euler transitions not modelled); Zhu Dev 3 mode picked by highest effective index only; Torres shift model is about 2.5 times the published shift.",
     "Not done: no fabrication export, no measured data; the official deck result is zero markers on the generated dies (checked), which is not a release.",
-    "Owner values: 1550 nm pump, 127 um facet pitch, 6000 x 8500 um die, 750 nm SiN, two buses per device, a heater above each ring.",
+    f"Owner values: 1550 nm pump, {SLOT_PITCH:g} um facet pitch, 6000 x 8500 um die, 750 nm SiN, two buses per device, a heater above each ring.",
 ]
 
 

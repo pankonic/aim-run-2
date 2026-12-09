@@ -73,9 +73,32 @@ def window_slots(
     return [first + (n_routes - 1 - i) * pitch for i in range(n_routes)]
 
 
-def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
+def bundle_slots(devs, top_name, bottom_name, pitch, clearance, min_leg):
+    """Slot heights from the top down for a bundle: every device beyond the nearest one gets a slot above the lanes, so each of its routes is
+    an L (two bends), and the nearest device gets slots at its own port heights: straight when the port lies on the slot grid, otherwise
+    the highest grid line at least two bend radii below the port (a long S). Slots are multiples of `pitch`.
+    """
+    active = [name for name in (top_name, bottom_name) if name is not None]
+    per = len(active)
+    near = []
+    for name in active:  # top first
+        py = devs[0].ports[name][1]
+        on_grid = abs(py / pitch - round(py / pitch)) * pitch < LEG_EPS
+        near.append(py if on_grid else math.floor((py - min_leg) / pitch + LEG_EPS) * pitch)
+    if per == 2 and near[0] <= near[1]:  # keep the order top above bottom
+        near[0] = near[1] + pitch
+    y_top = max(d.y_top for d in devs)
+    port_top = max(d.ports[name][1] for d in devs for name in active)
+    first = math.ceil(max(y_top + clearance, port_top + min_leg) / pitch - LEG_EPS) * pitch
+    far = [first + i * pitch for i in range(per * (len(devs) - 1))]
+    return [*reversed(far), *near]
+
+
+def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings, midway=False):
     """Plan the routes to a facet on the left of `devs` (ordered from the facet outward).
 
+    With `midway` the descent columns of the nearest device lie halfway between the coupler and the device, so no route runs a short stub into
+    the coupler before a bend.
     `slots` lists the facet slot heights from the top down for the routes [top of the farthest device, bottom of the farthest device,
     ..., top of the nearest device, bottom of the nearest device]. Returns one dict per route with the waypoints (empty for a plain S).
     """
@@ -136,6 +159,8 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
     x_s = (
         x1 + (len(above) + 1) * rs.column_pitch
     )  # descent columns of the nearest device, east of every other leg
+    if midway:
+        x_s = max(x_s, (tip_x + devs[0].x_left) / 2 - rs.column_pitch / 2)
     for k, dev in enumerate(devs):
         for name, is_top in active:
             px, py = dev.ports[name]

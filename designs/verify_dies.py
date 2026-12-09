@@ -14,11 +14,12 @@ from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import category_count, deck_path, run_deck
 from aim_run2_pdk.frame import check_frame
-from designs.die import _iter
+from designs.die import _iter, printed_parts
+from designs.rows import SLOT_PITCH
 from layout.layers import levels
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "designs"
-DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2")
+DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2", "AIM_RUN_2_V1_ROUTED")
 TEXT_PIECE_MAX = 40.0  # assumed value: largest size of one printed character piece (um)
 TEXT_ZONE = 200.0  # assumed value: how far from the die edge printed label text is looked for (um)
 RECOMMENDED_MARKER = (
@@ -37,9 +38,10 @@ def labels_of(gds: Path) -> list[str]:
     )
 
 
-def printed_labels(gds: Path, manifest: list[dict], max_distance: float = 60.0) -> dict:
-    """Every coupler has printed polygon text beside it: pieces on the waveguide level near the facet at the coupler's height,
-    inside the die; the texts are unique per facet (the manifest labels)."""
+def printed_labels(gds: Path, manifest: list[dict], pitch: float) -> dict:
+    """Every coupler has its own printed polygon text beside it: the character pieces on the waveguide level lie near the facet inside the
+    coupler's own band (from its axis up to the next coupler axis), their number equals that of the label's text, and no piece of another
+    label shares the band; the texts are unique per facet (the manifest labels)."""
     ly = kdb.Layout()
     ly.read(str(gds))
     top = ly.top_cell()
@@ -48,13 +50,14 @@ def printed_labels(gds: Path, manifest: list[dict], max_distance: float = 60.0) 
     pieces = [
         p for p in wg.each() if max(p.bbox().width(), p.bbox().height()) * dbu <= TEXT_PIECE_MAX
     ]
-    missing = []
+    missing, wrong_count = [], []
     for m in manifest:
         x_edge = m["x_um"]
         near = [
             p
             for p in pieces
-            if 0 < (p.bbox().bottom * dbu - m["y_um"]) <= max_distance
+            if m["y_um"] <= p.bbox().bottom * dbu
+            and p.bbox().top * dbu <= m["y_um"] + pitch
             and 0
             < (
                 p.bbox().left * dbu - x_edge
@@ -65,10 +68,13 @@ def printed_labels(gds: Path, manifest: list[dict], max_distance: float = 60.0) 
         ]
         if not near:
             missing.append(m["label"])
+        elif len(near) != printed_parts(m["label"], pitch):
+            wrong_count.append(m["label"])
     labels = [m["label"] for m in manifest]
     return {
         "couplers": len(manifest),
         "without_printed_text": missing,
+        "wrong_piece_count": wrong_count,
         "unique_per_facet": all(
             len({m["label"] for m in manifest if m["side"] == s})
             == len([m for m in manifest if m["side"] == s])
@@ -86,7 +92,10 @@ def verify(name: str, cfg: dict, out: Path = OUT) -> dict:
     gds_labels = labels_of(gds)
     manifest_labels = sorted(m["label"] for m in manifest)
     per_side = {s: [m["label"] for m in manifest if m["side"] == s] for s in ("left", "right")}
-    printed = printed_labels(gds, manifest)
+    pitch = json.loads((out / f"{name}.manifest.json").read_text(encoding="utf8"))["report"].get(
+        "pitch_um", SLOT_PITCH
+    )
+    printed = printed_labels(gds, manifest, pitch)
     frame = check_frame(gds, cfg["AIM_PDK_ROOT"], expected_tips=len(manifest))
     return {
         "die": name,

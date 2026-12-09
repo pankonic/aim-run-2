@@ -1,4 +1,4 @@
-"""Dies: blocks (device rows, test lines, test rings) stacked from the bottom, every facet slot on one 127 um grid, labels and manifests.
+"""Dies: blocks (device rows, test lines, test rings) stacked from the bottom, every facet slot on one grid (the die's facet pitch), labels and manifests.
 
 A block is built in its own frame, with its slots on the grid, and moved up by a multiple of the slot pitch. Rows are numbered from the
 bottom, columns A, B, ... from the left; test rows carry the prefix T. Each die is a list of rows (family, devices) from its design file.
@@ -28,7 +28,7 @@ from designs.rows import (
     TORRES_SINGLE,
     ZHU_DUAL,
     build_row,
-    routes,
+    label_kwargs,
 )
 from layout import defaults
 from layout.constraints import get_constraints
@@ -97,10 +97,12 @@ def _crossings(device) -> dict[str, int]:
     return out
 
 
-def printed_parts(label: str) -> int:
-    """Separate pieces of the printed polygon text of one label (a character can have several)."""
+def printed_parts(label: str, pitch: float = SLOT_PITCH) -> int:
+    """Separate pieces of the printed polygon text of one label (a character can have several) at a facet pitch."""
     text = gf.components.text_rectangular(
-        text=label, size=defaults.EDGE_COUPLER["text_pixel"], layer="WG"
+        text=label,
+        size=label_kwargs(pitch).get("text_pixel", defaults.EDGE_COUPLER["text_pixel"]),
+        layer="WG",
     )
     layer = text.kcl.layer(*layer_pair("WG"))
     return kdb.Region(text.kdb_cell.begin_shapes_rec(layer)).merged().count()
@@ -120,7 +122,9 @@ def _bus(port: str) -> str:
     return "" if tail == "s" else tail
 
 
-def dual_block(family: str, n: int, row: str) -> Block:
+def dual_block(
+    family: str, n: int, row: str, bundle: bool = False, pitch: float = SLOT_PITCH
+) -> Block:
     """A row of `n` devices of one family; labels are row, column and bus (for example 3Bii)."""
     fam, maker, device, gaps_for = FAMILIES[family]
     gaps = gaps_for(n)
@@ -128,11 +132,13 @@ def dual_block(family: str, n: int, row: str) -> Block:
     c, records, boxes = build_row(
         devices,
         fam,
-        routes(),
+        None,
         None,
         name=f"block_{family}_{n}_{row}_{next(_IDS)}",
         label_of=lambda k, port, side: f"{row}{column(k)}{_bus(port)}",
         on_grid=True,
+        bundle=bundle,
+        pitch=pitch,
     )
     lo, hi = c.dbbox().bottom, c.dbbox().top
     return Block(
@@ -154,17 +160,21 @@ def dual_block(family: str, n: int, row: str) -> Block:
     )
 
 
-def rings_block(specs: list[tuple[str, dict]], row: str) -> Block:
+def rings_block(
+    specs: list[tuple[str, dict]], row: str, bundle: bool = False, pitch: float = SLOT_PITCH
+) -> Block:
     """A row of single-bus test rings (labels T<row><column>)."""
     devices = [test_band.ring_structure(**kw) for _, kw in specs]
     c, records, boxes = build_row(
         devices,
         RING_SINGLE,
-        routes(),
+        None,
         None,
         name=f"block_rings_{row}_{next(_IDS)}",
         label_of=lambda k, port, side: f"T{row}{column(k)}",
         on_grid=True,
+        bundle=bundle,
+        pitch=pitch,
     )
     lo, hi = c.dbbox().bottom, c.dbbox().top
     return Block(
@@ -181,9 +191,9 @@ def rings_block(specs: list[tuple[str, dict]], row: str) -> Block:
     )
 
 
-def lines_block(lines: list[dict], row: str) -> Block:
+def lines_block(lines: list[dict], row: str, pitch: float = SLOT_PITCH) -> Block:
     """Test lines from the left to the right facet: one slot per side for each line."""
-    body, recs = test_band.lines_component(lines)
+    body, recs = test_band.lines_component(lines, pitch)
     c = gf.Component(f"block_lines_{row}_{next(_IDS)}")
     c << body
     tip_edge = edge_coupler("WG", side="left")
@@ -192,7 +202,12 @@ def lines_block(lines: list[dict], row: str) -> Block:
         label = f"T{row}{column(k)}"
         for side, y in (("left", rec["y_left"]), ("right", rec["y_right"])):
             ec = c << edge_coupler(
-                "WG", bus_width=test_band.BUS_WIDTH, side=side, label=label, label_layer="LABEL"
+                "WG",
+                bus_width=test_band.BUS_WIDTH,
+                side=side,
+                label=label,
+                label_layer="LABEL",
+                **label_kwargs(pitch),
             )
             ec.dmove((0 if side == "left" else DIE_WIDTH, y))
             records.append(
@@ -261,15 +276,15 @@ def _free_at(
     )
 
 
-def _place_lowest(b: Block, placed: dict, floor_y: float, dbu: float) -> int:
+def _place_lowest(b: Block, placed: dict, floor_y: float, dbu: float, pitch: float) -> int:
     """Smallest number of slot pitches the block can move up to (from `floor_y`) so that it is free of everything placed: a bisection
     between the floor and a position above everything, then a step down while the next lower position is still free."""
     wg, metal = _regions(b.component)
     metal_keep = metal.sized(placed["keep_dbu"])
-    pitch_dbu = round(SLOT_PITCH / dbu)
-    lowest = math.ceil((floor_y - b.y_min) / SLOT_PITCH - ROUND_SLACK)
+    pitch_dbu = round(pitch / dbu)
+    lowest = math.ceil((floor_y - b.y_min) / pitch - ROUND_SLACK)
     lo = lowest
-    hi = max(lo, math.ceil((placed["top"] + BLOCK_SEPARATION - b.y_min) / SLOT_PITCH))
+    hi = max(lo, math.ceil((placed["top"] + BLOCK_SEPARATION - b.y_min) / pitch))
     while lo < hi:
         mid = (lo + hi) // 2
         if _free_at(mid * pitch_dbu, wg, metal_keep, metal, placed):
@@ -281,7 +296,9 @@ def _place_lowest(b: Block, placed: dict, floor_y: float, dbu: float) -> int:
     return lo
 
 
-def stack(blocks: list[Block], name: str) -> tuple[gf.Component, list[dict]]:
+def stack(
+    blocks: list[Block], name: str, pitch: float = SLOT_PITCH
+) -> tuple[gf.Component, list[dict]]:
     """Stack blocks from the bottom: each is moved up by whole slot pitches to the lowest position where its waveguides and pads keep their
     distances to everything already placed (so a block can sit beside the slot window of the one below); returns the die and the shifted
     facet records."""
@@ -296,8 +313,8 @@ def stack(blocks: list[Block], name: str) -> tuple[gf.Component, list[dict]]:
     }
     done = []
     for b in blocks:
-        lines_up = _place_lowest(b, placed, END_MARGIN, dbu)
-        shift = lines_up * SLOT_PITCH
+        lines_up = _place_lowest(b, placed, END_MARGIN, dbu, pitch)
+        shift = lines_up * pitch
         b.detail["shift"] = shift
         b.detail["y_range"] = (b.y_min + shift, b.y_max + shift)
         b.detail["boxes_die"] = [
@@ -352,6 +369,7 @@ def bend_summary(records: list[dict]) -> dict:
         "routes": len(routed),
         "max": max(bends),
         "mean": round(sum(bends) / len(bends), 2),
+        "zero": sum(1 for b in bends if b == 0),
         "two_or_fewer": sum(1 for b in bends if b <= 2),
         "more_than_two": [
             {
@@ -372,12 +390,12 @@ def pitch_of(block: Block, order: list[Block]) -> float:
     return order[i + 1].detail["shift"] - block.detail["shift"] if i + 1 < len(order) else 0.0
 
 
-def skipped_slots(records: list[dict]) -> dict:
+def skipped_slots(records: list[dict], pitch: float = SLOT_PITCH) -> dict:
     """Unused slot positions between the lowest and the highest coupler of each facet (grid positions without a coupler)."""
     out = {}
     for side in ("left", "right"):
         ys = sorted(r["slot_y_die"] for r in records if r["side"] == side)
-        out[side] = round((ys[-1] - ys[0]) / SLOT_PITCH) + 1 - len(ys)
+        out[side] = round((ys[-1] - ys[0]) / pitch) + 1 - len(ys)
     return out
 
 
@@ -446,10 +464,14 @@ def readback(
 def test_blocks(variant: dict) -> list[Block]:
     """Test rows, bottom to top: the ring row and the lines; or two straight-throughs for the development dies."""
     blocks = []
+    pitch = variant.get("pitch", SLOT_PITCH)
     if variant["test"] == "band":
         rows = test_band.ring_rows()
-        blocks += [rings_block(specs, str(i + 1)) for i, specs in enumerate(rows)]
-        blocks.append(lines_block(test_band.line_blocks_spec(), str(len(rows) + 1)))
+        blocks += [
+            rings_block(specs, str(i + 1), variant.get("routed", False), pitch)
+            for i, specs in enumerate(rows)
+        ]
+        blocks.append(lines_block(test_band.line_blocks_spec(), str(len(rows) + 1), pitch))
     elif variant["test"] == "lines":
         blocks.append(
             lines_block(
@@ -458,6 +480,7 @@ def test_blocks(variant: dict) -> list[Block]:
                     for i in range(variant["lines"])
                 ],
                 "1",
+                pitch,
             )
         )
     return blocks
@@ -467,11 +490,16 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
     """Build, stack, read back and write one die; returns the report (placed devices per family, slots, heights, checks).
 
     `variant["rows"]` lists the device rows bottom to top as (family, devices); `variant["test"]` is "band" (test rings and lines),
-    "lines" (a few straight-throughs) or None. A die whose rows do not fit raises ValueError.
+    "lines" (a few straight-throughs) or None; `variant["pitch"]` is the facet pitch (default `SLOT_PITCH`) and `variant["routed"]`
+    selects the bundle routing (nearest device straight, every other route two bends). A die whose rows do not fit raises ValueError.
     """
+    pitch = variant.get("pitch", SLOT_PITCH)
     tests = test_blocks(variant)
-    duals = [dual_block(family, n, str(i + 1)) for i, (family, n) in enumerate(variant["rows"])]
-    die, records = stack(duals + tests, name)
+    duals = [
+        dual_block(family, n, str(i + 1), variant.get("routed", False), pitch)
+        for i, (family, n) in enumerate(variant["rows"])
+    ]
+    die, records = stack(duals + tests, name, pitch)
     parts = sum(b.count * FAMILIES[b.family][0].parts for b in duals)
     parts += sum(b.count * (2 if b.kind == "rings" else 1) for b in tests)
     pdk_root = load_config()["AIM_PDK_ROOT"]
@@ -485,7 +513,7 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
         pdk_root=pdk_root,
         tips=2 * slots,
     )
-    check["text_parts_expected"] = sum(printed_parts(r["label"]) for r in records)
+    check["text_parts_expected"] = sum(printed_parts(r["label"], pitch) for r in records)
     placed: dict[str, int] = {}
     for b in duals:
         placed[b.family] = placed.get(b.family, 0) + b.count
@@ -514,7 +542,8 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
             for b in tests
         ],
         "placed_per_family": placed,
-        "skipped_slots": skipped_slots(records),
+        "skipped_slots": skipped_slots(records, pitch),
+        "pitch_um": pitch,
         "bends": bend_summary(records),
         "slots_per_side": sum(b.slots_per_side for b in duals + tests),
         "check": {k: v for k, v in check.items() if k != "labels"},

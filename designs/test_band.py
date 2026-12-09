@@ -194,7 +194,9 @@ def metal_strips(c: gf.Component, x_centre: float, y: float, count: int) -> None
         x += pitch
 
 
-def lines_component(lines: list[dict]) -> tuple[gf.Component, list[dict]]:
+def lines_component(
+    lines: list[dict], pitch: float = SLOT_PITCH
+) -> tuple[gf.Component, list[dict]]:
     """Stack the lines at the slot pitch; returns the component and line records."""
     tip = _coupler_tip()
     x0, x1 = tip, DIE_WIDTH - tip
@@ -206,7 +208,7 @@ def lines_component(lines: list[dict]) -> tuple[gf.Component, list[dict]]:
         if spec["kind"] == "crossings":
             metal_strips(c, DIE_WIDTH / 2, y, spec["count"])
         records.append({**spec, "y_left": y, "y_right": y})
-        y += SLOT_PITCH
+        y += pitch
     return c, records
 
 

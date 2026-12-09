@@ -1,6 +1,6 @@
 """Rows of devices on the die: one row is N devices side by side with every bus routed to its own facet coupler.
 
-A row is N devices side by side; the routes of every device end at facet couplers on the left and right die edges (127 um slot pitch),
+A row is N devices side by side; the routes of every device end at facet couplers on the left and right die edges (slot pitch: one parameter of the die),
 planned by `layout.routing` (left facet through the channel above the devices, right facet through the channel below, no crossings).
 The functions here build a row from device components and check it on the polygons.
 """
@@ -19,6 +19,7 @@ from layout.layers import levels
 from layout.routing import (
     RouteSettings,
     RowDevice,
+    bundle_slots,
     draw_routes,
     gap_needed,
     mirror_devices,
@@ -28,7 +29,7 @@ from layout.routing import (
 
 DIE_WIDTH = 6000.0  # owner value: proposed die width (um)
 DIE_HEIGHT = 8500.0  # owner value: proposed die height (um)
-SLOT_PITCH = 127.0  # owner value: facet pitch (um)
+SLOT_PITCH = 127.0  # owner value: facet pitch of a standard fiber array (um); a die variant may set its own pitch
 ROUTE_GRID = 0.5  # assumed value: grid to which the lane pitch is rounded up (um)
 LANE_BUS_WIDTH = defaults.EDGE_COUPLER["bus_width"]  # assumed value: widest bus a lane carries (um)
 DIAGONAL = math.sqrt(2)  # neighbouring routes at a corner are offset along the diagonal
@@ -41,8 +42,8 @@ def lane_pitch() -> float:
     return math.ceil(needed / ROUTE_GRID) * ROUTE_GRID
 
 
-def routes() -> RouteSettings:
-    """The route settings of the dies (the active PDK must be set: the lane pitch follows from its constraints)."""
+def routes(slot_pitch: float = SLOT_PITCH) -> RouteSettings:
+    """The route settings of a die with facet pitch `slot_pitch` (the active PDK must be set: the lane pitch follows from its constraints)."""
     pitch = lane_pitch()
     return RouteSettings(
         radius=60.0,  # assumed value: bend radius of the routes
@@ -51,9 +52,30 @@ def routes() -> RouteSettings:
         lane_pitch=pitch,
         column_pitch=pitch,
         fan_margin=130.0,  # assumed value
-        slot_pitch=SLOT_PITCH,
+        slot_pitch=slot_pitch,
         cross_section="waveguide",
     )
+
+
+LABEL_CLEAR = 10.0  # assumed value: free distance between the printed label text and the next coupler axis (um)
+TEXT_ROWS = 5  # printed characters are five pixels high
+
+
+def label_style(pitch: float) -> tuple[float, float]:
+    """(pixel size, offset of the text above the coupler axis) of the printed labels for a facet pitch: the normal text when it clears the
+    next coupler, otherwise smaller text centred between two couplers."""
+    pixel, offset = defaults.EDGE_COUPLER["text_pixel"], defaults.EDGE_COUPLER["text_offset"]
+    if offset + TEXT_ROWS * pixel + LABEL_CLEAR <= pitch:
+        return pixel, offset
+    pixel = defaults.EDGE_COUPLER["text_pixel_tight"]
+    return pixel, (pitch - TEXT_ROWS * pixel) / 2
+
+
+def label_kwargs(pitch: float) -> dict:
+    """Arguments of `edge_coupler` for the printed text; empty when the normal text fits (the normal cells keep their names)."""
+    pixel, offset = label_style(pitch)
+    normal = (defaults.EDGE_COUPLER["text_pixel"], defaults.EDGE_COUPLER["text_offset"])
+    return {} if (pixel, offset) == normal else {"text_pixel": pixel, "text_offset": offset}
 
 
 GAP_MARGIN = 20.0  # assumed value: extra distance between neighbouring devices
@@ -106,14 +128,18 @@ def build_row(
     name: str = "row",
     label_of=None,
     on_grid: bool = False,
+    bundle: bool = False,
+    pitch: float = SLOT_PITCH,
 ):
     """Place `devices` (bodies without facet couplers, left to right) centred on the die, route them, return (component, records, row devices).
 
     Facet couplers are matched to the width of each bus. `label_of(device index, port name, side)` gives the label text of a coupler
-    (None: no label). With `on_grid` every slot is a multiple of the slot pitch in the row frame. Each record carries its label, side, slot height and port.
+    (None: no label). With `bundle` the routes leave as a bundle (see `layout.routing.bundle_slots`): the nearest device goes straight into its
+    coupler, every other route is an L of two bends; the row is moved so that the nearest device's top bus lies on the slot grid. With `on_grid` every slot is a multiple of the slot pitch in the row frame. Each record carries its label, side, slot height and port.
     """
-    rs = rs or routes()
+    rs = rs or routes(pitch)
     n = len(devices)
+    style = label_kwargs(rs.slot_pitch)
     if gap is None:
         gap = device_gap(rs, family)
     widths = [d.dbbox().width() for d in devices]
@@ -123,7 +149,10 @@ def build_row(
     refs, row_devices = [], []
     x = DIE_WIDTH / 2 - total / 2
     shift_y = 0.0
-    if on_grid:  # move the row up so that the lowest slot of the left facet lies exactly two bend radii below the nearest device's port
+    if bundle:
+        port_y = float(devices[0].ports[f"o_L_{family.top or family.bottom}"].dcenter[1])
+        shift_y = (-port_y) % rs.slot_pitch
+    elif on_grid:  # move the row up so that the lowest slot of the left facet lies exactly two bend radii below the nearest device's port
         port_y = float(devices[0].ports[f"o_L_{family.lowest}"].dcenter[1])
         shift_y = (-(port_y - 2 * rs.radius)) % rs.slot_pitch
     for dev in devices:
@@ -144,30 +173,31 @@ def build_row(
         f"o_L_{family.lowest}",
         f"o_R_{family.top if family.top else family.bottom}",
     )
-    lslots = window_slots(
-        per * n, 0.0, rs.slot_pitch, row_devices[0].ports[left_port][1], 2 * rs.radius, on_grid
-    )
-    mslots = window_slots(
-        per * n, 0.0, rs.slot_pitch, -row_devices[-1].ports[right_port][1], 2 * rs.radius, on_grid
-    )
     tip = _coupler_tip()
     mirrored = mirror_devices(row_devices, DIE_WIDTH)
-    lplan = plan_left(
-        row_devices,
-        f"o_L_{family.top}" if family.top else None,
-        f"o_L_{family.bottom}" if family.bottom else None,
-        lslots,
-        tip,
-        rs,
-    )
-    mplan = plan_left(
-        mirrored,
-        f"o_R_{family.bottom}" if family.bottom else None,
-        f"o_R_{family.top}" if family.top else None,
-        mslots,
-        tip,
-        rs,
-    )
+    ltop = f"o_L_{family.top}" if family.top else None
+    lbottom = f"o_L_{family.bottom}" if family.bottom else None
+    mtop = f"o_R_{family.bottom}" if family.bottom else None
+    mbottom = f"o_R_{family.top}" if family.top else None
+    if bundle:
+        lslots = bundle_slots(
+            row_devices, ltop, lbottom, rs.slot_pitch, rs.clearance, 2 * rs.radius
+        )
+        mslots = bundle_slots(mirrored, mtop, mbottom, rs.slot_pitch, rs.clearance, 2 * rs.radius)
+    else:
+        lslots = window_slots(
+            per * n, 0.0, rs.slot_pitch, row_devices[0].ports[left_port][1], 2 * rs.radius, on_grid
+        )
+        mslots = window_slots(
+            per * n,
+            0.0,
+            rs.slot_pitch,
+            -row_devices[-1].ports[right_port][1],
+            2 * rs.radius,
+            on_grid,
+        )
+    lplan = plan_left(row_devices, ltop, lbottom, lslots, tip, rs, midway=bundle)
+    mplan = plan_left(mirrored, mtop, mbottom, mslots, tip, rs, midway=bundle)
     records = []
     for side, plan, port_of in (
         ("left", lplan, lambda r: refs[r["index"]].ports[r["port"]]),
@@ -184,6 +214,7 @@ def build_row(
                 side=side,
                 label=label,
                 label_layer="LABEL" if label else None,
+                **style,
             )
             ref = c << ec
             y = r["slot_y"] if side == "left" else -r["slot_y"]

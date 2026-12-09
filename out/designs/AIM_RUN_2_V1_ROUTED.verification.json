@@ -1,0 +1,40 @@
+{
+ "die": "AIM_RUN_2_V1_ROUTED",
+ "frame_check": {
+  "frame_present": true,
+  "frame_matches_foundry_file": true,
+  "tips_in_frame": 110,
+  "tip_depth_um": [
+   10.0,
+   10.0
+  ],
+  "content_bbox_um": [
+   -10.0,
+   103.1,
+   6010.0,
+   7896.0
+  ],
+  "violations": []
+ },
+ "printed_labels": {
+  "couplers": 110,
+  "without_printed_text": [],
+  "wrong_piece_count": [],
+  "unique_per_facet": true,
+  "distinct_labels": 55
+ },
+ "sha256": "eda7800cd673bb07866e05319b7fdb09d2b985df0f1ebe4c9d872e74a75aa9c4",
+ "bytes": 17672288,
+ "deck_categories": 106,
+ "deck_markers": {},
+ "recommended_space_markers": 0,
+ "other_markers": {},
+ "labels_in_gds": 110,
+ "labels_in_manifest": 110,
+ "labels_agree": true,
+ "labels_unique_per_side": true,
+ "couplers_per_side": {
+  "left": 55,
+  "right": 55
+ }
+}

@@ -33,13 +33,22 @@ DIE_WITH_REFERENCE = {
     "test": "band",
 }
 
+ROUTED_SLOT_PITCH = (
+    26.0  # owner value: facet pitch of AIM_RUN_2_V1_ROUTED (um); 127.0 for a standard fiber array
+)
+# The routed alternate: the V1 devices plus the one-bus Torres reference row (it fits at this pitch) and the same test band, routed as bundles (the device nearest a facet goes straight into its coupler, every
+# other route has two bends) at the facet pitch above. `uv run python designs/aim_run_2.py routed` builds `AIM_RUN_2_V1_ROUTED.gds`.
+DIE_ROUTED = {**DIE_WITH_REFERENCE, "routed": True, "pitch": ROUTED_SLOT_PITCH}
+
 
 def main(out: Path = OUT, variant: str = "") -> dict:
     from aim_run2_pdk import activate_pdk
 
     activate_pdk()
-    spec = DIE_WITH_REFERENCE if variant == "with_reference" else DIE
-    name = "AIM_RUN_2_with_reference" if variant == "with_reference" else "AIM_RUN_2"
+    spec, name = {
+        "with_reference": (DIE_WITH_REFERENCE, "AIM_RUN_2_with_reference"),
+        "routed": (DIE_ROUTED, "AIM_RUN_2_V1_ROUTED"),
+    }.get(variant, (DIE, "AIM_RUN_2"))
     report = die.build_die(name, spec, out)
     (out / f"{name}_report.json").write_text(
         json.dumps({k: v for k, v in report.items() if k != "labels"}, indent=1), encoding="utf8"

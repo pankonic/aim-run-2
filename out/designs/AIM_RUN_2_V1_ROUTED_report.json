@@ -1,0 +1,148 @@
+{
+ "name": "AIM_RUN_2_V1_ROUTED",
+ "rows": [
+  {
+   "family": "torres_dev1",
+   "n": 5,
+   "row": "1",
+   "y_range_um": [
+    103.1,
+    1266.0
+   ],
+   "slots_per_side": 10,
+   "longest_route_um": 4605,
+   "pitch_um": 1040.0
+  },
+  {
+   "family": "torres_dev1_ref",
+   "n": 5,
+   "row": "2",
+   "y_range_um": [
+    1273.1,
+    2202.0
+   ],
+   "slots_per_side": 5,
+   "longest_route_um": 4487,
+   "pitch_um": 1222.0
+  },
+  {
+   "family": "torres_dev2",
+   "n": 4,
+   "row": "3",
+   "y_range_um": [
+    2209.1,
+    3710.0
+   ],
+   "slots_per_side": 8,
+   "longest_route_um": 5102,
+   "pitch_um": 1040.0
+  },
+  {
+   "family": "zhu_dev2",
+   "n": 4,
+   "row": "4",
+   "y_range_um": [
+    3717.1,
+    4828.0
+   ],
+   "slots_per_side": 8,
+   "longest_route_um": 4723,
+   "pitch_um": 1144.0
+  },
+  {
+   "family": "zhu_dev3",
+   "n": 4,
+   "row": "5",
+   "y_range_um": [
+    4835.1,
+    5972.0
+   ],
+   "slots_per_side": 8,
+   "longest_route_um": 4756,
+   "pitch_um": 1066.0
+  }
+ ],
+ "test_rows": [
+  {
+   "kind": "rings",
+   "count": 5,
+   "row": "1",
+   "y_range_um": [
+    5979.1,
+    6882.0
+   ],
+   "slots_per_side": 5
+  },
+  {
+   "kind": "rings",
+   "count": 5,
+   "row": "2",
+   "y_range_um": [
+    6889.1,
+    7714.0
+   ],
+   "slots_per_side": 5
+  },
+  {
+   "kind": "lines",
+   "count": 6,
+   "row": "3",
+   "y_range_um": [
+    7747.1,
+    7896.0
+   ],
+   "slots_per_side": 6
+  }
+ ],
+ "placed_per_family": {
+  "torres_dev1": 5,
+  "torres_dev1_ref": 5,
+  "torres_dev2": 4,
+  "zhu_dev2": 4,
+  "zhu_dev3": 4
+ },
+ "skipped_slots": {
+  "left": 237,
+  "right": 245
+ },
+ "pitch_um": 26.0,
+ "bends": {
+  "routes": 98,
+  "max": 2,
+  "mean": 1.71,
+  "zero": 14,
+  "two_or_fewer": 98,
+  "more_than_two": []
+ },
+ "slots_per_side": 55,
+ "check": {
+  "parts": 109,
+  "text_parts": 390,
+  "frame": {
+   "frame_present": true,
+   "frame_matches_foundry_file": true,
+   "tips_in_frame": 110,
+   "tip_depth_um": [
+    10.0,
+    10.0
+   ],
+   "content_bbox_um": [
+    -10.0,
+    103.1,
+    6010.0,
+    7896.0
+   ],
+   "violations": []
+  },
+  "parts_expected": 109,
+  "space_violations": 0,
+  "probe_keepout_violations": 0,
+  "bbox_um": [
+   -10.0,
+   103.1,
+   6010.0,
+   7896.0
+  ],
+  "text_parts_expected": 390
+ }
+}

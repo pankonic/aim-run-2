@@ -15,6 +15,7 @@ EDGE_COUPLER = {
     "text_pixel": 4.0,  # assumed value: pixel size of the printed label text (characters are five pixels high)
     "text_offset": 25.0,  # assumed value: distance of the printed text above the coupler axis
     "text_piece_max": 40.0,  # assumed value: largest size of one printed character piece; larger waveguide pieces are rings and buses
+    "text_pixel_tight": 2.0,  # assumed value: pixel size of the printed label text when the coupler pitch is too small for the normal size
     "text_start": 40.0,  # assumed value: distance of the printed text from the die edge
 }
 RING_HEATER = {

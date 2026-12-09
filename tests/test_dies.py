@@ -127,6 +127,7 @@ def test_every_coupler_has_printed_text_within_the_set_distance(mini):
 
     out, _, _, _ = mini
     manifest = json.loads((out / "mini_die.manifest.json").read_text(encoding="utf8"))["couplers"]
-    result = printed_labels(out / "mini_die.gds", manifest)
+    result = printed_labels(out / "mini_die.gds", manifest, SLOT_PITCH)
     assert result["couplers"] == len(manifest) and result["without_printed_text"] == []
+    assert result["wrong_piece_count"] == []
     assert result["unique_per_facet"]
