@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description/>
+ <version/>
+ <category>pymacros</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>true</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut/>
+ <show-in-menu>false</show-in-menu>
+ <group-name/>
+ <menu-path/>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name/>
+ <text>"""
+These libraries are provided under the terms of the
+TECHNICAL DATA USE AGREEMENT
+For RF SUNY/AIM Photonics Technologies
+© 2023 RF SUNY/AIM Photonics
+"""
+import pya
+
+class SiN_Frame(pya.Library):
+  """
+  The library where we will put the PCells and GDS into 
+  """
+
+  def __init__(self):
+  
+    tech_name = 'AIM_SiN_PDK'
+    library = 'AIM_SiN_chipframe'
+    
+    print("Initializing '%s' Library." % library)
+
+    self.description = "v0.5"
+
+    
+    # Import all the GDS files from the tech folder 
+    import os, fnmatch
+    dir_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "./gds/")
+    search_str = '*' + '.gds'
+    for root, dirnames, filenames in os.walk(dir_path, followlinks=True):
+        for filename in fnmatch.filter(filenames, search_str):
+            file1=os.path.join(root, filename)
+            print(" - reading %s" % file1 )
+            self.layout().read(file1) 
+            
+    klayout_minor_version = int(pya.Application.instance().version().split('.')[1])
+    if klayout_minor_version &gt; 26:
+      # KLayout v0.27 introduced multiple technology:
+      self.add_technology(tech_name) 
+      self.add_technology("AIM_SiN_VIS_PDK")
+      self.add_technology("AIM_ThickSiN_PDK")
+           
+    elif klayout_minor_version &gt; 24:
+      # KLayout v0.25 introduced technology variable:
+      self.technology=tech_name
+      
+    # Register us the library with the technology name
+    # If a library with that name already existed, it will be replaced then.
+    self.register(library)   
+    
+SiN_Frame()</text>
+</klayout-macro>

@@ -1,0 +1,2875 @@
+#This deck is provided under the terms of the
+#TECHNICAL DATA USE AGREEMENT
+#For RF SUNY/AIM Photonics Technologies
+#© 2023 RF SUNY/AIM Photonics
+
+#DRC SCRIPT to check AIM PHOTONICS PIC RULES
+# 10/12/2023
+#WARNING: This deck is not official sign off deck.
+
+if hierarchical_run
+  #  load layer list
+  ZLAM = input(701,727);
+  REAM = input(702,727);
+  SEAM = input(709,727);
+  M1AM = input(710,727);
+  V1AM = input(715,727);
+  TRAM = input(718,727);
+  ESAM = input(720,727);
+  CAAM = input(721,727);
+  CBAM = input(722,727);
+  M2AM = input(725,727);
+  DIAM = input(726,727);
+  PBAM = input(730,727);
+  FNAM = input(733,727);
+  ZNAM = input(919,727);
+  SNAM = input(735,727);
+  TZAM = input(737,727);
+  TPAM = input(740,727);
+  TCAM = input(741,727);
+  VAAM = input(771,727);
+  NGAM = input(776,727);
+  PAAM = input(779,727);
+  MLAM = input(780,727);
+  NDAM = input(791,727);
+  NNAM = input(792,727);
+  NNNAM = input(793,727);
+  PDAM = input(794,727);
+  PPAM = input(795,727);
+  PPPAM = input(796,727);
+  NZAM = input(798, 727);
+  PZAM = input(797, 727);
+  MZAM = input(799, 727);
+  NXAM = input(712, 727);
+  PXAM = input(714, 727);  
+  NLAM = input(876, 727);
+  PLAM = input(875, 727);
+  WGKOAM = input(802,727);
+  METKOAM = input(803,727);
+  ABSTRACTAM = input(804,727);
+  MkrPhoCrys = input(991,727);  
+    
+  #	BLOCK LAYERS
+  BESAMFILL = input(723,727);
+  BCAAMFILL = input(724,727);
+  BSEAMFILL = input(727,727);
+  BPBAMFILL = input(731,727);
+  BFNAMFILL = input(734,727);
+  BZNAMFILL = input(1009,727);
+  BSNAMFILL = input(736,727);
+  BTCAMFILL = input(742,727);
+  BM1AMFILL = input(751,727);
+  BM1AMCHE = input(752,727);
+  BM2AMFILL = input(755,727);
+  BM2AMCHE = input(756,727);
+  BMLAMFILL = input(782,727);
+  BMLAMCHE = input(784,727);
+    
+  # AI layers
+  TNAM = input(738,727);
+  SLAM = input(749,727);
+  ZLAA = input(801,727);
+  TSVA = input(800,727);  
+  VFAA = input(805,727);    
+  M1AA = input(810,727);
+  V1AA = input(815,727);
+  M2AA = input(820,727);
+  RDLA = input(840,727);
+  VBAA = input(845,727);  
+  DIAA = input(853,727);    
+  PABA = input(870,727);
+    
+  BM1AAFILL = input(860,727);
+  BM1AACHE = input(861,727);
+  BM2AAFILL = input(862,727);
+  BM2AACHE = input(863,727);
+  BRDLAAFILL = input(864,727);
+  BRDLAACHE = input(865,727);
+  
+  MOVM = input(761,727);
+  HOVM = input(762,727);
+  BMAM = input(765,727);
+  VAFA = input(769,727);
+  MLFA = input(770,727); 
+  PABM = input(768,727);
+
+  BTNAMFILL = input(744,727);
+  BSLAMFILL = input(750,727); 
+  BBMAMFILL = input(785,727);
+  BBMAMCHE = input(786,727);  
+  BMLFAFILL = input(787,727);
+  BMLFACHE = input(788,727); 
+  
+  METKOAA = input(873,727);
+  ABSTRACTAA = input(874,727);
+
+  # Quantum layers  
+  RYAM = input(760, 727);
+  PNAM = input(922, 727);
+  WNAM = input(924, 727);
+  BPNAMFILL = input(923,727);
+  BWNAMFILL = input(928,727); 
+  ANAM = input(912,727);
+  AOAM = input(917,727); 
+  BANAMFILL = input(913,727);
+  BAOAMFILL = input(918,727);    
+  ECMARKER = input(989,727);   
+
+  P1AI = input(940, 727);  
+  P2AI = input(941, 727);    
+  P3AI = input(942, 727);    
+  P4AI = input(943, 727);    
+  P5AI = input(949, 727);    
+  N1AI = input(944, 727);   
+  N2AA = input(945, 727);   
+  N3AI = input(946, 727);   
+  N4AI = input(947, 727);   
+  N5AI = input(948, 727);
+  P0AI = input(925, 727);
+  N0AI = input(926, 727);      
+    
+  TBAM = input(963, 727); 
+  TUAM = input(777, 727); 
+  TDAM = input(743, 727); 
+  ITAM = input(1020, 727);
+  BITAMGEN = input(1026, 727); 
+  
+  # BSC layers
+  CN1 = input(822, 727);
+  CN2 = input(824, 727);
+  CN3 = input(826, 727);
+  NRAM = input(896, 727);
+  BCN1FILL = input(823, 727);
+  BCN2FILL = input(825, 727);
+  BCN3FILL = input(827, 727);
+
+  N1CD = input(891, 727);
+  N2CD = input(892, 727);
+  P1CD = input(894, 727);
+  P2CD = input(895, 727);
+  NLAM = input(876, 727);
+  PLAM = input(875, 727);
+   
+  V2AM = input(902, 727);
+  M3AM = input(903, 727);
+  V3AM = input(1022, 727);
+  M4AM = input(1021, 727);  
+  V4AM = input(1029, 727);
+  M5AM = input(1028, 727);   
+  BM3AMFILL = input(900, 727);
+  BM3AMCHE = input(901, 727);
+  BM4AMFILL = input(1024, 727);
+  BM4AMCHE = input(1025, 727); 
+  BM5AMFILL = input(1031, 727);
+  BM5AMCHE = input(1032, 727);    
+
+  TEAM = input(790, 727);
+  
+  HMAM = input(832, 727);
+  HVAM = input(834, 727);
+  HLAM = input(836, 727);
+  BHMAMFILL = input(833, 727);
+  BHLAMFILL = input(837, 727);
+  BHLAMCHE = input(839, 727);
+    
+  # Gain block marker
+  LTMKRSHAPE = input(995, 727);
+        
+  # enable  deep operations
+  deep
+  print "deep operations \n"
+  
+else
+  #  load layer list
+  ZLAM = input(701,727).merge;
+  REAM = input(702,727).merge;
+  SEAM = input(709,727).merge;
+  M1AM = input(710,727).merge;
+  V1AM = input(715,727).merge;
+  TRAM = input(718,727).merge;
+  ESAM = input(720,727).merge;
+  CAAM = input(721,727).merge;
+  CBAM = input(722,727).merge;
+  M2AM = input(725,727).merge;
+  DIAM = input(726,727).merge;
+  PBAM = input(730,727).merge;
+  FNAM = input(733,727).merge;
+  ZNAM = input(919,727).merge;
+  SNAM = input(735,727).merge;
+  TZAM = input(737,727).merge;
+  TPAM = input(740,727).merge;
+  TCAM = input(741,727).merge;
+  VAAM = input(771,727).merge;
+  NGAM = input(776,727).merge;
+  PAAM = input(779,727).merge;
+  MLAM = input(780,727).merge;
+  NDAM = input(791,727).merge;
+  NNAM = input(792,727).merge;
+  NNNAM = input(793,727).merge;
+  PDAM = input(794,727).merge;
+  PPAM = input(795,727).merge;
+  PPPAM = input(796,727).merge;
+  NZAM = input(798, 727).merge;
+  PZAM = input(797, 727).merge;
+  MZAM = input(799, 727).merge;
+  NXAM = input(712, 727).merge;
+  PXAM = input(714, 727).merge;   
+  WGKOAM = input(802,727).merge;
+  METKOAM = input(803,727).merge;
+  ABSTRACTAM = input(804,727).merge;
+  MkrPhoCrys = input(991,727).merge;
+  
+  #	BLOCK LAYERS
+  BESAMFILL = input(723,727).merge;
+  BCAAMFILL = input(724,727).merge;
+  BSEAMFILL = input(727,727).merge;
+  BPBAMFILL = input(731,727).merge;
+  BFNAMFILL = input(734,727).merge;
+  BZNAMFILL = input(1009,727).merge;
+  BSNAMFILL = input(736,727).merge;
+  BTCAMFILL = input(742,727).merge;
+  BM1AMFILL = input(751,727).merge;
+  BM1AMCHE = input(752,727).merge;
+  BM2AMFILL = input(755,727).merge;
+  BM2AMCHE = input(756,727).merge;
+  BMLAMFILL = input(782,727).merge;
+  BMLAMCHE = input(784,727).merge;
+  
+  # AI layers
+  TNAM = input(738,727).merge;
+  SLAM = input(749,727).merge;    
+  ZLAA = input(801,727).merge;
+  TSVA = input(800,727).merge;  
+  VFAA = input(805,727).merge;    
+  M1AA = input(810,727).merge;
+  V1AA = input(815,727).merge;
+  M2AA = input(820,727).merge;
+  RDLA = input(840,727).merge;
+  VBAA = input(845,727).merge;  
+  DIAA = input(853,727).merge;    
+  PABA = input(870,727).merge;
+   
+  BM1AAFILL = input(860,727).merge;
+  BM1AACHE = input(861,727).merge;
+  BM2AAFILL = input(862,727).merge;
+  BM2AACHE = input(863,727).merge;
+  BRDLAAFILL = input(864,727).merge;
+  BRDLAACHE = input(865,727).merge;
+  
+  MOVM = input(761,727).merge;
+  HOVM = input(762,727).merge;
+  BMAM = input(765,727).merge;
+  VAFA = input(769,727).merge;
+  MLFA = input(770,727).merge; 
+  PABM = input(768,727).merge;
+
+  BTNAMFILL = input(744,727).merge;
+  BSLAMFILL = input(750,727).merge; 
+  BBMAMFILL = input(785,727).merge;
+  BBMAMCHE = input(786,727).merge;  
+  BMLFAFILL = input(787,727).merge;
+  BMLFACHE = input(788,727).merge; 
+  
+  METKOAA = input(873,727).merge;
+  ABSTRACTAA = input(874,727).merge;
+
+  # Quantum layers  
+  RYAM = input(760, 727).merge;
+  PNAM = input(922, 727).merge;
+  WNAM = input(924, 727).merge;
+  BPNAMFILL = input(923,727).merge;
+  BWNAMFILL = input(928,727).merge; 
+  ANAM = input(912,727).merge;
+  AOAM = input(917,727).merge; 
+  BANAMFILL = input(913,727).merge;
+  BAOAMFILL = input(918,727).merge;    
+  ECMARKER = input(989,727).merge;     
+
+  P1AI = input(940, 727).merge;  
+  P2AI = input(941, 727).merge;    
+  P3AI = input(942, 727).merge;    
+  P4AI = input(943, 727).merge;    
+  P5AI = input(949, 727).merge;    
+  N1AI = input(944, 727).merge;   
+  N2AA = input(945, 727).merge;   
+  N3AI = input(946, 727).merge;   
+  N4AI = input(947, 727).merge;   
+  N5AI = input(948, 727).merge; 
+  P0AI = input(925, 727).merge;
+  N0AI = input(926, 727).merge;       
+    
+  TBAM = input(963, 727).merge; 
+  TUAM = input(777, 727).merge;  
+  TDAM = input(743, 727).merge;     
+  ITAM = input(1020, 727).merge;
+  BITAMGEN = input(1026, 727).merge; 
+    
+  # BSC layers
+  CN1 = input(822, 727).merge;
+  CN2 = input(824, 727).merge;
+  CN3 = input(826, 727).merge;
+  NRAM = input(896, 727).merge;
+  BCN1FILL = input(823, 727).merge;
+  BCN2FILL = input(825, 727).merge;
+  BCN3FILL = input(827, 727).merge;
+
+  N1CD = input(891, 727).merge;
+  N2CD = input(892, 727).merge;
+  P1CD = input(894, 727).merge;
+  P2CD = input(895, 727).merge;
+  NLAM = input(876, 727).merge;
+  PLAM = input(875, 727).merge;
+   
+  V2AM = input(902, 727).merge;
+  M3AM = input(903, 727).merge;
+  V3AM = input(1022, 727).merge;
+  M4AM = input(1021, 727).merge;  
+  V4AM = input(1029, 727).merge;
+  M5AM = input(1028, 727).merge;   
+  BM3AMFILL = input(900, 727).merge;
+  BM3AMCHE = input(901, 727).merge;
+  BM4AMFILL = input(1024, 727).merge;
+  BM4AMCHE = input(1025, 727).merge; 
+  BM5AMFILL = input(1031, 727).merge;
+  BM5AMCHE = input(1032, 727).merge;    
+  
+  TEAM = input(790, 727).merge;
+  
+  HMAM = input(832, 727).merge;
+  HVAM = input(834, 727).merge;
+  HLAM = input(836, 727).merge;
+  BHMAMFILL = input(833, 727).merge;
+  BHLAMFILL = input(837, 727).merge;
+  BHLAMCHE = input(839, 727).merge;
+    
+  # Gain block marker
+  LTMKRSHAPE = input(995, 727).merge;
+     
+  if use_tiles
+    tiles(tile_size)
+    tile_borders(tile_boder_size)
+    threads(threadsNo)
+  else
+    flat
+  end
+end
+
+#rule set
+report("AIM PIC DRC RESULTS")
+
+#density check function
+def dens_check(output, input, tile_size, tile_overlap, threads, min, max)
+
+  tp = RBA::TilingProcessor::new
+  # Region inputs need an explicit layout frame to establish the density tiles.
+  tp.frame = extent.bbox
+
+  tp.tile_size(tile_size, tile_size) # -2.0*tile_overlap
+  tp.tile_border(tile_overlap, tile_overlap)
+  tp.output("res", output.data)
+  tp.input("input", input.data)
+  tp.dbu = 1.dbu # establish the real database unit
+  tp.var("vmin", min)
+  tp.var("vmax", max)
+  tp.var("overlap", tile_overlap / tp.dbu)
+  tp.threads = threads
+  tp.queue(<<"SCRIPT")
+    _tile && (
+      var bx = _tile.bbox.enlarged(overlap, overlap);
+      var d = to_f(input.area(bx)) / to_f(bx.area);
+      (d < vmin || d > vmax) && _output(res, bx, false)
+    )
+SCRIPT
+  tp.execute("Density check")
+
+end
+
+def PhoCrys(all_wg)
+    all_wg.each do |dwg|
+        layer = binding.eval("#{dwg}")
+        crystal = layer.drc(with_holes > 10)
+        crystal.holes.not_inside(MkrPhoCrys).output("GF991a.#{dwg}", "Photonic crystal structure must be covered by MkrPhoCrys." ) 
+        layer.hulls.enclosing(MkrPhoCrys,1.nm).first_edges()
+        .or( MkrPhoCrys.interacting(layer).not_inside( layer.hulls ).edges())
+        .output("GF991b.#{dwg}", "MkrPhoCrys must be within the hull of waveguide layers")
+    end   
+end
+
+#========================================
+#common rules
+metal_all = MLAM.or(VAAM).or(M5AM).or(V4AM).or(M4AM).or(V3AM).or(M3AM).or(V2AM).or(M2AM).or(V1AM).or(M1AM).or(CBAM).or(CAAM).or(HLAM).or(HMAM).or(HVAM)
+metal_low = (M1AM).or(CBAM).or(CAAM)
+cx_all = (CBAM).or(CAAM)
+
+# Grid check
+if GRIDSIZE
+  grid = 1.0.nm
+  layers.each do |dwg|
+    # a Ruby idiom to get the value of a variable whose name is in "dwg" (as symbol)
+    #layer = binding.eval("#{dwg}")
+    #r_grid = layer.ongrid(grid).polygons(10.nm)
+    r_grid = input(dwg).ongrid(grid).polygons(10.nm)
+    r_grid.output("GRIDSIZE.#{dwg}","#{'%.12g' % (grid / 1.nm)}nm design grid")
+  end
+end
+
+#  Stairsteps Rule 
+if  GFsteps
+  wg_drawing = [:REAM, :RYAM, :SEAM, :FNAM, :ZNAM, :SNAM, :PNAM, :WNAM, :CN1, :CN2, :CN3, :NRAM, :AOAM, :ANAM]
+  wg_drawing.each do |wg|
+     layer = binding.eval("#{wg}")
+     c_x = layer.corners(-90).not_interacting(layer.edges.without_length(0,0.035.micron))
+     c_v = layer.corners(90).not_interacting(layer.edges.without_length(0,0.035.micron))
+     layer.edges.with_length(0,0.016.micron).interacting(c_x).interacting(c_v).output(" GFsteps_#{wg}","stair-steps on waveguide level #{wg}")   
+  end
+end
+
+# Non-simple polygon check
+if OddPolygon_check
+  source.layers.each do |l| 
+    input(l).odd_polygons.output("OddPolygon_#{l}","Self-intersecting polygons on level #{l}") 
+  end
+end
+
+# BSC layer check
+if GFbsc
+  if bsc and active
+    bsclayer =  [:RYAM,:CN1,:CN2,:CN3,:NRAM,:N1CD,:N2CD,:P1CD,:P2CD,:NLAM,:PLAM,:V2AM,:M3AM,:V3AM,:M4AM,:V4AM,:M5AM,:TCAM,:TZAM,:TPAM,:TUAM]
+  elsif bsc and passive
+    bsclayer =  [:RYAM,:CN1,:CN2,:CN3,:NRAM,:TCAM,:TPAM]     
+  elsif bsc and sensor
+    bsclayer =  [:CN1,:CN2,:CN3,:NRAM,:HMAM,:HVAM,:HLAM,:TUAM]
+  else
+    bsclayer =  []    
+  end 
+  bsclayer.each do |wg|
+     layer = binding.eval("#{wg}")
+     layer_t = polygon_layer
+     layer_t.insert(layer.bbox)
+     layer_t.output(" GFbsc_#{wg}","Bite Size Custom level #{wg} is used")  
+  end  
+end
+
+# REAM 
+if GF702
+    REAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF702a" , "REAM minimum width >= 0.500um" )
+  
+    REAM.space( 0.400.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF702c" , "REAM minimum space >= 0.400um" )
+  
+    REAM.with_area( nil , 2.0.micron2 )
+      .output( "GF702d" , "REAM minimum area >= 2.000um2" )
+  
+    REAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree )).first_edges()
+      .output( "GF702f" , "REAM outside SEAM by >= 0.250um" )
+  
+    SENORE=SEAM.not(REAM)
+    SENORE.width( 0.150.micron , projection, angle_limit( 45.degree ) ).polygons().sized(1.nm).interacting(REAM)
+      .output( "GF702g" , "SEAM no REAM minimum width >= 0.150um" )    
+
+    WGKOAM.and(REAM)
+      .output( "GF802a" , "REAM must not overlap WGKOAM" )
+    
+    PhoCrys([:REAM])
+    
+    # RE density
+    re_flat = REAM.merged
+    re_density = re_flat.with_density(
+      0.75 .. 1.0,
+      tile_size(20.micron, 20.micron)
+    )
+    
+    re_density.output(
+      "GF702i",
+      "RE max density (per 20um tile) <=75%"
+    ) 
+end
+
+# SEAM 
+if GF709
+    SEAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF709a" , "SEAM minimum width >= 0.150um" )
+  
+    SEAM.space( 0.100.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF709c" , "SEAM minimum space >= 0.100um **CNSE needs to be advised on usage**" )
+  
+    SEAM.with_area( nil , 0.09 )
+     .output( "GF709e" , "SEAM minimum area >= 0.090um2" )
+  
+    if activeInterposer
+    SEAM.separation( DIAA , 6.00.micron , euclidian ).polygons(0.001)
+      .or(SEAM.and( DIAA))  
+      .output( "GF709g" , "SEAM minimum distance from DIAA >= 6.0um" )  
+    else
+    SEAM.separation( DIAM , 6.00.micron , euclidian ).polygons(0.001)
+      .or(SEAM.and( DIAM))  
+      .output( "GF709g" , "SEAM minimum distance from DIAM >= 6.0um" )
+    end
+
+    WGKOAM.and(SEAM)
+      .output( "GF802b" , "SEAM must not overlap WGKOAM" )
+
+    WGKOAM.and(BSEAMFILL)
+      .output( "GF802k" , "BSEAMFILL must not overlap WGKOAM" )
+
+    PhoCrys([:SEAM])
+end
+
+# FNAM
+if GF733
+  FNAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF733a" , "FNAM minimum width >= 0.150um")
+
+  if thickSiN
+    FNAM.space( 0.200.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF733c" , "FNAM minimum space 0.200 micron" )
+    FNAM.space( 1.000.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF733cr" , "FNAM recommneded minimum space 1.000 micron" )      
+  else
+    FNAM.space( 0.100.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF733c" , "FNAM minimum space 0.100 micron" )
+  end
+       
+  if quantum
+      IMP=N1AI.join(N2AA).join(N3AI).join(N4AI).join(N5AI).join(P1AI).join(P2AI).join(P3AI).join(P4AI).join(P5AI).join(P0AI).join(N0AI)
+      FNAM.and(IMP.sized(1.0.micron))  
+      .output("GF733e","FNAM minimum space to all implants >= 1.0um")
+  else
+    if lowloss or laser or activeInterposer 
+        IMP=NDAM.join(NNAM).join(NNNAM).join(PDAM).join(PPAM).join(PPPAM).join(N1CD).join(N2CD).join(P1CD).join(P2CD).join(NZAM).join(PZAM).join(MZAM).join(NXAM).join(PXAM)
+        FNAM.and(IMP.sized(1.0.micron))  
+        .output("GF733e","FNAM minimum space to all implants >= 1.0um")
+    end
+  end
+
+  if GF733gdp4
+    # don't upsize the polygons to skip the abut case for separation
+    FNAM.separation( DIAM , 6.00.micron , angle_limit(80), without_touching_edges ).polygons()
+      .or(FNAM.and(DIAM)) 
+      .or(FNAM.edges().inside(DIAM.edges()).outside(ECMARKER).extended_out(0.002))  
+      .output( "GF733f" , "FNAM minimum distance from DIAM >= 6.0um" )   
+  end
+
+  WGKOAM.and(FNAM)
+    .output( "GF802c" , "FNAM must not overlap WGKOAM" )
+
+  WGKOAM.and(BFNAMFILL)
+    .output( "GF802l" , "BFNAMFILL must not overlap WGKOAM" )
+
+  PhoCrys([:FNAM])
+
+end 
+
+# ZNAM: ThickSiN 2p0 only; keep legacy FNAM/GDP4 rules unchanged.
+if GF919
+  ZNAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF919a" , "ZNAM minimum width >= 0.150um" )
+
+  ZNAM.space( 0.200.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF919c" , "ZNAM minimum space >= 0.200um" )
+
+  ZNAM.space( 0.400.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF919cr" , "ZNAM recommended minimum space >= 0.400um; advised to avoid gap fill issues" )
+
+  WGKOAM.and(ZNAM)
+    .output( "GF802.ZN" , "ZNAM must not overlap WGKOAM" )
+
+  WGKOAM.and(BZNAMFILL)
+    .output( "GF802.bZNf" , "BZNAMFILL must not overlap WGKOAM" )
+
+  PhoCrys([:ZNAM])
+end
+
+# SNAM 
+if GF735  
+  SNAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF735a" , "SNAM minimum width >= 0.150um")
+
+  SNAM.space( 0.100.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF735c" , "SNAM minimum space >= 0.100um" )
+ 
+  WGKOAM.and(SNAM)
+    .output( "GF802j" , "SNAM must not overlap WGKOAM" )
+
+  WGKOAM.and(BSNAMFILL)
+    .output( "GF802m" , "BSNAMFILL must not overlap WGKOAM" )
+
+  PhoCrys([:SNAM])
+
+end
+
+#RYAM
+if GF760
+  RYAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ) )
+    .output( "GF760a" , "RYAM minimum width >= 0.500um" )
+
+  RYAM.space( 0.400.micron , euclidian , angle_limit( 45.degree ) )
+    .output( "GF760c" , "RYAM minimum space >= 0.400um" )
+
+  RYAM.with_area( nil , 2.0.micron2 )
+    .output( "GF760d" , "RYAM minimum area >= 2.000um2" )
+
+  RYAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree )).first_edges()
+    .output( "GF760f" , "RYAM outside SEAM by >= 0.250um" )
+
+  SENORY=SEAM.not(RYAM)
+  SENORY.width( 0.150.micron , projection, angle_limit( 45.degree ) ).polygons().sized(1.nm).interacting(RYAM)
+    .output( "GF760g" , "SEAM no RYAM minimum width >= 0.150um" )    
+
+  RYAM.separation( REAM , 0.5.micron , euclidian ).polygons(0.001)
+    .or(RYAM.and( REAM))
+    .output( "GF760h" , "RYAM to REAM >= 0.5um" )
+
+  WGKOAM.and(RYAM)
+    .output( "GF802a1" , "RYAM must not overlap WGKOAM" )
+
+  PhoCrys([:RYAM])
+  
+  # RY density
+  ry_flat = RYAM.merged
+  ry_density = ry_flat.with_density(
+    0.75 .. 1.0,
+    tile_size(20.micron, 20.micron)
+  )
+  
+  ry_density.output(
+    "GF760i",
+    "RY max density (per 20um tile) <=75%"
+  )   
+  
+end
+
+# CN1 
+if GF822  
+  CN1.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF822a" , "CN1 minimum width >= 0.150um")
+
+  CN1.space( 0.100.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF822c" , "CN1 minimum space >= 0.100um" )
+
+  WGKOAM.and(CN1)
+    .output( "GF802w1" , "CN1 must not overlap WGKOAM" )
+
+  WGKOAM.and(BCN1FILL)
+    .output( "GF802z1" , "BCN1FILL must not overlap WGKOAM" )
+  
+  PhoCrys([:CN1])
+end
+
+# CN2 
+if GF824  
+  CN2.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF824a" , "CN2 minimum width >= 0.150um")
+
+  CN2.space( 0.100.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF824c" , "CN2 minimum space >= 0.100um" )
+
+  WGKOAM.and(CN2)
+    .output( "GF802w2" , "CN2 must not overlap WGKOAM" )
+
+  WGKOAM.and(BCN2FILL)
+    .output( "GF802z2" , "BCN2FILL must not overlap WGKOAM" )
+  
+  PhoCrys([:CN2])
+end
+
+# CN3 
+if GF826  
+  CN3.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF826a" , "CN3 minimum width >= 0.150um")
+
+  CN3.space( 0.100.micron , euclidian, angle_limit( 45.degree ))
+    .output( "GF826c" , "CN3 minimum space >= 0.100um" )
+
+  WGKOAM.and(CN3)
+    .output( "GF802w3" , "CN3 must not overlap WGKOAM" )
+
+  WGKOAM.and(BCN3FILL)
+    .output( "GF802z3" , "BCN3FILL must not overlap WGKOAM" )
+  
+  PhoCrys([:CN3])
+end
+
+# NRAM 
+if GF896
+  NRAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ) )
+    .output( "GF896a" , "NRAM minimum width >= 0.500um" )
+
+  NRAM.space( 0.400.micron , euclidian , angle_limit( 45.degree ) )
+    .output( "GF896c" , "NRAM minimum space >= 0.400um" )
+
+  NRAM.with_area( nil , 2.0.micron2 )
+    .output( "GF896d" , "NRAM minimum area >= 2.000um2" )
+
+  NRAM.enclosing( FNAM , 0.250.micron, angle_limit( 45.degree )).first_edges()
+    .output( "GF896f" , "NRAM outside FNAM by >= 0.250um" )
+
+  FNNONR=FNAM.not(NRAM)
+  FNNONR.width( 0.150.micron , projection, angle_limit( 45.degree ) ).polygons().sized(1.nm).interacting(NRAM)
+    .output( "GF896g" , "FNAM no NRAM minimum width >= 0.150um" )    
+
+  WGKOAM.and(NRAM)
+    .output( "GF802x" , "NRAM must not overlap WGKOAM" )
+
+  PhoCrys([:NRAM])
+end
+
+# DIAM
+if GF726  
+    DIAM.width( 100.000.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF726a" , "DIAM minimum width >= 100um" )
+  
+    DIAM.with_bbox_max( nil , 1000.000.micron )
+      .output( "GF726b" , "DIAM minimum length >= 1000um" )
+  
+    DIAM.space( 1000.000.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF726c" , "DIAM minimum space >= 1000um" )
+
+    if quantum
+        DIAM
+        .interacting(TRAM.join(TBAM).join(metal_all))
+        .output( "GF726d" , "DIAM must not intersect TRAM, TBAM, CAAM, CBAM, MxAM, FILL" )
+    else
+    if laser 
+        DIAM
+        .interacting(TRAM.join(metal_all))
+        .output( "GF726d" , "DIAM must not intersect TRAM, CAAM, CBAM, MxAM, FILL" )
+    else
+    if active  
+        DIAM
+        .interacting(TRAM.join(metal_all))
+        .output( "GF726d" , "DIAM must not intersect TRAM, CAAM, CBAM, MxAM, FILL" )
+    end
+    end
+    end
+
+    [FNAM, ZNAM, SNAM, PNAM].each do |wg|
+      penetration = (wg & DIAM).merged
+    
+      too_short = penetration.drc(bbox_max < 5.000.micron)
+      too_long  = penetration.drc(bbox_max > 15.000.micron)
+    
+      too_short.or(too_long).output("GF726e","SiN WG overlap of DI must be 5 - 15um")
+    end    
+    
+end
+
+# TCAM 
+if GF741 
+    TCAM.width(19.998, projection, angle_limit(45.degree)).polygons()
+      .or(TCAM.interacting(TCAM.sized(-10.001.micron)))
+      .output( "GF741a" , "TCAM width =20um" )
+
+    TCAM.with_bbox_max( nil , 75.000.micron)
+    .or(TCAM.without_bbox_max( nil , 1000.001.micron))
+    .output( "GF741b" , "TCAM lenth >= 75.000um and <= 1000.000um" )
+
+    TCAM.space( 25.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF741c" , "TCAM minimum space >= 25um" )
+
+    TCAM.separation( SEAM , 6.0.micron , euclidian ).polygons(0.001)
+      .or(TCAM.and( SEAM))
+      .output( "GF741d" , "TCAM to SEAM >= 6um" )
+  
+    TCandDI = TCAM.and(DIAM)
+    TCandDI.without_bbox_min( 5.0.micron)
+      .or(TCAM.outside(DIAM))
+      .output( "GF741e" , "TCAM must Overlap DIAM = 5.0um" )
+    
+    # Density check on the chip
+    chip_extent = extent
+    chip_box = extent.bbox  
+    tc_flat = TCAM.merged
+    if chip_box.area > 0
+      density = tc_flat.area / chip_box.area
+      if density > 0.03    
+        chip_extent.output("GF741f", format("TC max density in chip <=3%%; measured density= %.4f%%", density * 100.0))
+      end
+    end
+end 
+
+# TPAM 
+if GF740  
+    TPAM.width(25.000.micron , euclidian , angle_limit( 45.degree )).polygons()
+      .or(TPAM.with_bbox_max(nil, 50.0.micron ))
+      .output( "GF740ab" , "TPAM minimum width >= 25um, minimum length >= 50um" )
+  
+    tpam_n250 = TPAM.sized(-250.micron)
+    tpam_n250.sized(250.micron, diamond_limit)
+      .output( "GF740a1" , "TPAM maximum width <= 500um" )
+  
+    TPAM.space( 25.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF740c" , "TPAM minimum space >= 25.000um" )  
+  
+    FNAM.enclosing( TPAM , 1.000.micron, angle_limit( 45.degree ) ).first_edges()
+      .or(TPAM.not_inside(FNAM).edges())
+      .output( "GF740d" , "TPAM must be enclosed within FNAM by >= 1.0um" )
+  
+    TPAM.separation( DIAM.or(TZAM) , 15.micron , euclidian ).polygons(0.001)
+      .or(TPAM.and( DIAM.or(TZAM)))
+      .output("GF740e", "TPAM minimum distance from DIAM, TZAM >=  15um")
+
+
+    s_740g = "TPAM minimum distance from MxAM, CBAM, CAAM >=  5.0um"
+    if passive
+        wg_740 = SNAM.or(CN1).or(CN2).or(CN3)
+        s_740h = "TPAM minimum distance from SNAM, CN1, CN2, CN3 >=  1.0um"
+    else
+        wg_740 = SNAM.or(CN1).or(CN2).or(CN3).or(ESAM)
+        s_740h = "TPAM minimum distance from SNAM, CN1, CN2, CN3, ESAM >=  1.0um"
+    end
+
+
+    TPAM.separation( metal_all , 5.micron , euclidian ).polygons(0.001)
+      .or(TPAM.and( metal_all))
+      .output("GF740g", s_740g)
+
+  
+    TPAM.separation( wg_740 , 1.0.micron , euclidian ).polygons(0.001)
+      .or(TPAM.and( wg_740))
+      .output("GF740h", s_740h)
+
+end 
+ 
+# TZAM 
+if GF737  
+    TZAM.width(200.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF737ab" , "TZAM minimum width and length >= 200um" )
+
+    tzam_n250 = TZAM.sized(-250.micron)
+    tzam_n250.sized(250.micron, diamond_limit)
+      .output( "GF737a1" , "TZAM maximum width <= 500um" )
+      
+    #GF737b not needed.
+
+    TZAM.space( 100.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF737c" , "TZAM minimum space >= 100.000um" )  
+
+    SNAM.enclosing( TZAM , 1.000.micron, angle_limit( 45.degree ) ).first_edges()
+      .or(TZAM.not_inside(SNAM).edges())
+      .output( "GF737d" , "TZAM must be enclosed within SNAM by >= 1.0um" )
+
+    TZAM.separation( DIAM , 10.0.micron , euclidian ).polygons(0.001)
+      .or(TZAM.and( DIAM))
+      .output("GF737e", "TZAM minimum distance from DIAM >=  10.0um")
+
+    TZAM.enclosing( FNAM , 4.0.micron, angle_limit( 45.degree )).first_edges()
+      .output( "GF737f" , "TZAM outside FNAM by >= 4.0um" )
+ 
+
+    TZAM.separation( metal_all , 5.micron , euclidian ).polygons(0.001)
+        .or(TZAM.and( metal_all))
+        .output("GF737g", "TZAM minimum distance from MxAM, CBAM, CAAM, HxAM >=  5.0um")
+  
+    if active
+        wg_737 = CN1.or(CN2).or(CN3).or(ESAM)
+        s_737 = "TZAM minimum distance from CN1, CN2, CN3, ESAM >=  1.0um"
+    else
+        wg_737 = CN1.or(CN2).or(CN3)
+        s_737 = "TZAM minimum distance from CN1, CN2, CN3 >=  1.0um"
+    end
+
+    TZAM.separation( wg_737 , 1.0.micron , euclidian ).polygons(0.001)
+      .or(TZAM.and( wg_737))
+      .output("GF737h", s_737)
+end
+
+#PAAM
+if GF779
+    PAAM.width( 40.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF779a" , " PAAM min width>= 40um" )  
+
+    PAAM.space( 25.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF779c" , "PAAM minimum space to PAAM >= 25.0um" )
+
+    PAAM.with_area( nil , 1600.0.micron2 )
+      .output( "GF779d" , "PAAM min area >= 1600um2" )
+   
+    if sensor
+    HLAM.enclosing( PAAM ,4.5.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( PAAM.not_inside(HLAM ).edges())
+      .output( "GF779e" , "PAAM within HLAM >= 4.5um" )
+    largeHL = HLAM.with_area( 2500.0.micron2, nil )
+    largeHL.not_interacting(PAAM)
+      .output( "GF779.PAD" , "PAD must have PAAM opening" )          
+    else  
+    MLAM.enclosing( PAAM ,4.5.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( PAAM.not_inside(MLAM ).edges())
+      .output( "GF779e" , "PAAM within MLAM >= 4.5um" )
+    largeML = MLAM.with_area( 2500.0.micron2, nil )
+    largeML.not_interacting(PAAM)
+      .output( "GF779.PAD" , "PAD must have PAAM opening" )
+    end
+    
+    
+end
+
+# M1AM 
+if GF710
+    M1AM.width( 0.480.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF710a" , "M1AM minimum width >= 0.480um" )
+
+    M1AM.space( 0.480.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF710c" , "M1AM minimum space >= 0.480um" )
+
+    M1AM.with_area( nil , 0.2304.micron2 )
+        .output( "GF710d" , "M1AM minimum area >= 0.2304um2" )
+
+    if activeInterposer 
+    M1AM.separation( DIAA , 5.00.micron , euclidian ).polygons(0.001)
+        .or(M1AM.and( DIAA))
+        .output( "GF710h" , "M1AM space to DIAA  >= 5.000um" )  
+    else   
+    M1AM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(M1AM.and( DIAM))
+        .output( "GF710h" , "M1AM space to DIAM  >= 5.000um" )
+    end
+
+    METKOAM.and(M1AM)
+        .output( "GF803.M1" , "M1AM must not overlap METKOAM" )
+
+    METKOAM.and(BM1AMFILL)
+        .output( "GF803.BM1f" , "BM1AMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BM1AMCHE)
+        .output( "GF803.BM1c" , "BM1AMCHE must not overlap METKOAM" )
+end 
+
+# V1AM
+if GF715 
+    V1AM.without_bbox_min( 0.400.micron )
+        .or(V1AM.without_bbox_max( 0.400.micron ) )
+        .or(V1AM.non_rectangles() )
+        .output( "GF715a,b" , "V1AM exact width & length == 0.400um" )
+
+    V1AM.space( 0.400.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF715c" , "V1AM minimum space to V1AM >= 0.400um" )
+
+    M1AM.enclosing( V1AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( V1AM.not_inside( M1AM ).edges())
+        .output( "GF715d.M1" ," V1AM inside M1AM >= 0.100um" )
+
+    M2AM.enclosing( V1AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( V1AM.not_inside( M2AM ).edges())
+        .output( "GF715d.M2" ," V1AM inside M2AM >= 0.100um" )
+
+    M1AM.edges.with_length( 0,0.7.micron).not_interacting(V1AM.or(M1AM.corners(45 .. 135)))
+        .enclosing( V1AM.interacting( M1AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+        .output( "GF715e.M1" , "V1AM within M1AM at line end >= 0.150um" ) 
+
+    M2AM.edges.with_length( 0,0.7.micron).not_interacting(V1AM.or(M2AM.corners(45 .. 135)))
+        .enclosing( V1AM.interacting( M2AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+        .output( "GF715e.M2" , "V1AM within M2AM at line end >= 0.150um" ) 
+
+    METKOAM.and(V1AM)
+        .output( "GF803.V1" , "V1AM must not overlap METKOAM" )
+end 
+
+# TRAM 
+if GF718
+    if laser
+        TRAM.with_bbox_min( nil, 4.00.micron )
+            .or(TRAM.without_bbox_min( nil , 8.001.micron))
+            .or(TRAM.non_rectangles())
+            .output( "GF718a" , "TRAM width >= 4.000um and  <= 8.000um" )
+        TRAM.with_bbox_max( nil , 8.000.micron)
+            .or(TRAM.without_bbox_max( nil , 25.001.micron))
+            .or(TRAM.non_rectangles())
+            .output( "GF718b" , "TRAM lenth >= 8.000um and <= 25.000um" )
+    else
+        TRAM.without_bbox_min( 4.00.micron )
+            .or(TRAM.with_bbox_max( nil , 8.000.micron))
+            .or(TRAM.non_rectangles())
+            .output( "GF718a,b" , "TRAM exact width = 4.000um, minimum length >= 8.000um" )
+
+        TRAM.without_bbox_max( nil , 25.001.micron )
+            .output( "GF718a1" , "TRAM maximum length <= 25.0um" )
+    end
+
+    TRAM.space( 0.500.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF718c" , "TRAM minimum space >= 0.500um" )
+
+    SEAM.enclosing( TRAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( TRAM.not_inside( SEAM ).edges())
+        .output( "GF718e" , "TRAM within SEAM >= 0.250um" )
+
+    tr_den = polygon_layer
+    dens_check(tr_den, TRAM, 100.um, 0, 4, nil,  0.02)
+    tr_den.output("GF718f","TRAM maximum density <= 2% per 100um tile")
+end 
+
+# ESAM 
+if GF720  
+    ESAM.width( 4.700.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF720a" , "ESAM minimum width >= 4.700um" )
+
+    ESAM.space( 1.500.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF720c" , "ESAM minimum space >= 1.500um" )
+
+    ESAM.with_area( nil , 40.900.micron2 )
+        .output( "GF720d" , "ESAM minimum area >= 40.900um2" )
+
+    ESAM.enclosing( TRAM , 0.350.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( TRAM.not_inside( ESAM ).edges())
+        .output( "GF720e" , "ESAM outside TRAM by >= 0.350um" )
+
+    if quantum
+        ESAM.enclosing( TBAM , 0.350.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( TBAM.not_inside( ESAM ).edges())
+        .output( "GF720f" , "ESAM outside TBAM by >= 0.350um" )
+    end 
+
+    METKOAM.and(BESAMFILL)
+        .output( "GF803h" , "BESAMFILL must not overlap METKOAM" )
+end
+ 
+# CAAM
+if GF721
+    if laser
+        TRAM.enclosing(CAAM, 1.150.micron, angle_limit( 45.degree )).first_edges()
+        .output( "GF721d" , "CAAM within TRAM >= 1.150um" )
+
+        NGAM.enclosing( CAAM , 0.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( CAAM.not_inside( NGAM ).edges())
+        .output( "GF721d1" , "CAAM within NGAM >=0.500 um" ) 
+    
+        CAAM.with_bbox_min(nil, 1.700.micron )
+        .or(CAAM.without_bbox_min( nil , 3.401.micron ))
+        .or(CAAM.non_rectangles())  
+        .output( "GF721f" , "CAAM width> = 1.700um and <=3.400um" )
+    
+        CAAM.with_bbox_max(nil, 5.500.micron )
+        .or(CAAM.without_bbox_max( nil , 22.501.micron ))
+        .or(CAAM.non_rectangles())  
+        .output( "GF721h" , "CAAM length > = 5.500um and <=22.500um" )
+    else
+        TRAM.edges.without_length(nil, 8.000.micron).enclosing(CAAM.interacting(TRAM).edges(), 1.800.micron, angle_limit( 45.degree )).first_edges()
+        .output( "GF721d" , "CAAM within TRAM along length direction >= 1.800um" )
+
+        NGAM.enclosing( CAAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( CAAM.not_inside( NGAM ).edges())
+        .output( "GF721d1" , "CAAM within NGAM >=0.250 um" ) 
+    
+        if quantum
+            TBAM.enclosing(CAAM, 1.150.micron, angle_limit( 45.degree )).first_edges()
+                .output( "GF721d2" , "CAAM within TBAM >= 1.150um" )
+        end  
+    
+        CAAM.without_bbox_min( 0.400.micron )
+            .or(CAAM.with_bbox_max( nil , 5.500.micron))
+            .or(CAAM.without_bbox_max( nil , 22.501.micron ))
+            .or(CAAM.non_rectangles())  
+            .output( "GF721f" , "CAAM exact width = 0.400um, and length >= 5.5um <= 22.50um" )
+        
+        TRAM.edges.with_length(4.0.micron).enclosing( CAAM.interacting(TRAM).edges() , 1.250.micron, angle_limit( 45.degree ) ).first_edges()
+            .output( "GF721g" , "CAAM within TRAM along width direction (line end) >= 1.250um" )
+    end
+
+    CAAM.space( 0.800.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF721i" , "CAAM minimum space to CAAM >= 0.800um" )
+
+    M1AM.enclosing( CAAM , 0.060.micron, angle_limit( 45.degree ) ).first_edges()
+        .or(M1AM.edges.with_length( 0,0.7.micron).not_interacting(CAAM.or(M1AM.corners(45 .. 135)))
+        .enclosing( CAAM.interacting( M1AM ).edges() , 0.120.micron, angle_limit( 45.degree ) ).first_edges())
+        .or(CAAM.not_inside( M1AM).edges())
+        .output( "GF721j" , "CAAM within M1AM by 0.06um, >= 0.120um at line end" )
+
+    CAAM.separation( CBAM , 2.500.micron , euclidian ).polygons(0.001)
+        .or(CAAM.and( CBAM))
+        .output( "GF721k" , "CAAM space to CBAM >= 2.500um" )
+
+    if quantum
+        CAAM.not_inside(TRAM.or(TBAM))
+        .output( "GF721l" , "CAAM outside of TRAM or TBAM")
+    else
+        CAAM.not_inside( TRAM)
+        .output( "GF721l" , "CAAM outside of TRAM")
+    end
+
+    METKOAM.and(CAAM)
+        .output( "GF803a" , "CAAM must not overlap METKOAM" )
+
+    METKOAM.and(BCAAMFILL)
+        .output( "GF803i" , "BCAAMFILL must not overlap METKOAM" )
+end
+ 
+# CBAM 
+if GF722    
+    CBAM.non_rectangles()
+        .or(CBAM.without_bbox_min( 0.400.micron ))
+        .or(CBAM.without_bbox_max(nil, 10.001.micron ) )
+        .output( "GF722a,b" , "CB exact width= 0.400um and length >= 0.400um <= 10.000um" )
+
+    CBAM.space( 0.400.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF722c" , "CB minimum space >= 0.400um" )
+
+    if electronics
+        SEAM.enclosing( CBAM , 0.1.micron, angle_limit( 45.degree ) ).first_edges()
+        .output( "GF722d" , "CBAM within SEAM >= 0.100um" )
+    else
+        SEAM.enclosing( CBAM , 0.1.micron, angle_limit( 45.degree ) ).first_edges()
+        .or(CBAM.not_inside(SEAM).edges())
+        .output( "GF722d" , "CBAM within SEAM >= 0.100um" )
+    end #if electronics
+
+    CBAM.separation( TRAM , 0.700.micron , euclidian ).polygons(0.001)
+        .or(CBAM.and(TRAM))
+        .output( "GF722m" , "CBAM to TRAM >= 0.700um" )
+
+    if quantum
+        CBAM.separation( TBAM , 0.700.micron , euclidian ).polygons(0.001)
+        .or(CBAM.and(TBAM))
+        .output( "GF722m1" , "CBAM to TBAM >= 0.700um" )
+    end
+
+    M1AM.enclosing( CBAM , 0.040.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( CBAM.not_inside( M1AM).edges())
+        .or(M1AM.edges.with_length( 0,0.7.micron).not_interacting(CBAM.or(M1AM.corners(45.. 135)))
+        .enclosing( CBAM.interacting( M1AM ).edges() , 0.080.micron, angle_limit( 45.degree ) ).first_edges())
+        .output( "GF722n" , "CBAM within M1AM by 0.040um, >= 0.080um at line end" )
+
+    CBAM.separation( ESAM , 0.350.micron , euclidian ).polygons(0.001)
+        .or(CBAM.and( ESAM))
+        .output( "GF722o" , "CBAM to ESAM >= 0.350um" )
+
+    CBAM.separation( REAM , 0.100.micron , euclidian ).polygons(0.001)
+        .or(CBAM.and( REAM))
+        .output( "GF722p" , "CBAM to REAM >= 0.100um" )
+
+    if quantum or bsc or laser
+        CBAM.separation( RYAM , 0.100.micron , euclidian ).polygons(0.001)
+        .or(CBAM.and( RYAM))
+        .output( "GF722p1" , "CBAM to RYAM >= 0.100um" )
+    end 
+
+    unless electronics
+        if quantum or bsc or laser or lowloss
+            CBAM.not_inside( SEAM )
+                .or(CBAM.interacting( REAM.or(RYAM) ))
+                .output( "GF722q" , "CBAM must always land on full-height silicon (SEAM)" )
+        else
+            CBAM.not_inside( SEAM )
+                .or(CBAM.interacting( REAM ))
+                .output( "GF722q" , "CBAM must always land on full-height silicon (SEAM)" )
+        end
+    end #unless electronics
+
+    METKOAM.and(CBAM)
+        .output( "GF803b" , "CBAM must not overlap METKOAM" )
+end
+ 
+# M2AM 
+if GF725
+    M2AM.width( 0.480.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF725a" , "M2AM minimum width >= 0.480um" )
+
+    M2AM.space( 0.480.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF725c" , "M2AM minimum space >= 0.480um" )
+
+    M2AM.with_area( nil , 1.824000.micron2 )
+        .output( "GF725d" , "M2AM minimum area >= 1.824um2" )
+
+    if activeInterposer 
+    M2AM.separation( DIAA , 5.00.micron , euclidian ).polygons(0.001)
+        .or(M2AM.and( DIAA))
+        .output( "GF725h" , "M2AM space to DIAA >= 5.000um" )  
+    else
+    M2AM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(M2AM.and( DIAM))
+        .output( "GF725h" , "M2AM space to DIAM >= 5.000um" )
+    end
+
+    METKOAM.and(M2AM)
+        .output( "GF803.M2" , "M2AM must not overlap METKOAM" )
+
+    METKOAM.and(BM2AMFILL)
+        .output( "GF803.BM2f" , "BM2AMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BM2AMCHE)
+        .output( "GF803.BM2c" , "BM2AMCHE must not overlap METKOAM" )
+
+end 
+
+# VAAM
+if GF771
+    VAAM.without_bbox_min( 3.600.micron )
+        .or(VAAM.without_bbox_max( 3.600.micron ) )
+        .or(VAAM.non_rectangles())
+        .output( "GF771a,b" , "VAAM exact width & length == 3.600um" )
+
+    VAAM.space( 2.400.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF771c" , "VAAM minimum space to VAAM >= 2.400um" )
+
+    MLAM.enclosing( VAAM , 1.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( VAAM.not_inside( MLAM ).edges())
+        .output( "GF771e" , "VAAM within MLAM >= 1.500um" )
+    
+    if M5AM.is_empty?
+      if M4AM.is_empty?
+        if M3AM.is_empty?
+          M2AM.enclosing( VAAM , 1.000.micron, angle_limit( 45.degree )).first_edges()
+              .or( VAAM.not_inside( M2AM ).edges())
+              .output( "GF771f_M2" , "VAAM within M2AM >= 1.000um" )
+        else
+          M3AM.enclosing( VAAM , 1.000.micron, angle_limit( 45.degree )).first_edges()
+              .or( VAAM.not_inside( M3AM ).edges())
+              .output( "GF771f_M3" , "VAAM within M3AM >= 1.000um" )
+        end
+      else
+        M4AM.enclosing( VAAM, 1.000.micron, angle_limit( 45.degree )).first_edges()
+            .or( VAAM.not_inside( M4AM ).edges())
+            .output( "GF771f_M4" , "VAAM within M4AM >= 1.000um" )
+      end
+    else
+      M5AM.enclosing( VAAM, 1.000.micron, angle_limit( 45.degree )).first_edges()
+          .or( VAAM.not_inside( M5AM ).edges())
+          .output( "GF771f_M5" , "VAAM within M5AM >= 1.000um" )    
+    end 
+
+    METKOAM.and(VAAM)
+        .output("GF803.VA" , "VAAM must not overlap METKOAM" )
+end 
+
+# NGAM 
+if GF776  
+    NGAM.width( 0.900.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF776a" , "NGAM minimum width >= 0.900um" )
+
+    NGAM.space( 0.500.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF776c" , "NGAM minimum space >= 0.500um" )
+
+    NGAM.with_area( nil , 5.400000.micron2 )
+        .output( "GF776d" , "NGAM minimum area >= 5.400um2" )  
+
+    TRAM.enclosing(NGAM, 0.650.micron, angle_limit(45.degree)).first_edges( )
+    .or(NGAM.not_inside(TRAM).edges())
+        .output( "GF776e" , "NGAM minimum within TRAM >= 0.650um" )  
+end 
+
+# MLAM 
+if GF780
+    MLAM.width( 1.500.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF780a" , "MLAM minimum width >= 1.500um" )
+
+    MLAM.space( 1.500.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF780c" , "MLAM minimum space >= 1.500um" )
+
+    MLAM.with_area( nil , 4.000000.micron2 )
+        .output( "GF780d" , "MLAM minimum area (non-pad) >= 4.000um2" )
+
+    MLAM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(MLAM.and( DIAM))
+        .output( "GF780h" , "MLAM space to DIAM >= 5.000um") 
+
+    METKOAM.and(MLAM)
+        .output("GF803.ML" , "MLAM must not overlap METKOAM" )
+
+    METKOAM.and(BMLAMFILL)
+        .output( "GF803.BMLf" , "BMLAMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BMLAMCHE)
+        .output( "GF803.BMLc" , "BMLAMCHE must not overlap METKOAM" )
+end
+
+# ITAM 
+if GF1020
+    ITAM.width( 1.500.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF1020a" , "ITAM minimum width >= 1.500um" )
+
+    ITAM.space( 1.500.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF1020c" , "ITAM minimum space >= 1.500um" )
+
+    ITAM.with_area( nil , 4.000000.micron2 )
+        .output( "GF1020d" , "ITAM minimum area (non-pad) >= 4.000um2" )
+
+    #ITAM.enclosing( MLAM ,0.5.micron, angle_limit( 45.degree ) ).first_edges()
+    #  .output( "GF1020f" , "ITAM outside MLAM >= 0.5um" )
+end
+
+# N0AI 
+if GF926
+    N0AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF926a" , "N0AI minimum width >= 0.500um" )
+  
+    N0AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF926c" , "N0AI minimum space >= 0.500um" )
+  
+    N0AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF926d" , "N0AI minimum area >= 0.400um2" )
+  
+    N0AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF926j" , "N0AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(N0AI)
+      .output( "GF802p0" , "N0AI must not overlap WGKOAM" )
+end
+
+# N1AI 
+if GF944
+    N1AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF944a" , "N1AI minimum width >= 0.500um" )
+  
+    N1AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF944c" , "N1AI minimum space >= 0.500um" )
+  
+    N1AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF944d" , "N1AI minimum area >= 0.400um2" )
+  
+    N1AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF944j" , "N1AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(N1AI)
+      .output( "GF802p1" , "N1AI must not overlap WGKOAM" )
+end
+
+# N2AA 
+if GF945
+    N2AA.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF945a" , "N2AA minimum width >= 0.500um" )
+  
+    N2AA.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF945c" , "N2AA minimum space >= 0.500um" )
+  
+    N2AA.with_area( nil , 0.400000.micron2 )
+      .output( "GF945d" , "N2AA minimum area >= 0.400um2" )
+  
+    N2AA.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF945j" , "N2AA outside SEAM >=0.250um" )
+
+    WGKOAM.and(N2AA)
+      .output( "GF802p2" , "N2AA must not overlap WGKOAM" )
+end
+
+# N3AI 
+if GF946
+    N3AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF946a" , "N3AI minimum width >= 0.500um" )
+  
+    N3AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF946c" , "N3AI minimum space >= 0.500um" )
+  
+    N3AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF946d" , "N3AI minimum area >= 0.400um2" )
+  
+    N3AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF946j" , "N3AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(N3AI)
+      .output( "GF802p3" , "N3AI must not overlap WGKOAM" )
+end
+  
+# N4AI 
+if GF947
+    N4AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF947a" , "N4AI minimum width >= 0.500um" )
+  
+    N4AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF947c" , "N4AI minimum space >= 0.500um" )
+  
+    N4AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF947d" , "N4AI minimum area >= 0.400um2" )
+  
+    N4AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF947j" , "N4AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(N4AI)
+      .output( "GF802p4" , "N4AI must not overlap WGKOAM" )
+end
+  
+# N5AI 
+if GF948
+    N5AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF948a" , "N5AI minimum width >= 0.500um" )
+  
+    N5AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF948c" , "N5AI minimum space >= 0.500um" )
+  
+    N5AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF948d" , "N5AI minimum area >= 0.400um2" )
+  
+    N5AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF948j" , "N5AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(N5AI)
+      .output( "GF802p5" , "N5AI must not overlap WGKOAM" )
+end
+  
+# P0AI 
+if GF925
+    P0AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF925a" , "P0AI minimum width >= 0.500um" )
+  
+    P0AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF925c" , "P0AI minimum space >= 0.500um" )
+  
+    P0AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF925d" , "P0AI minimum area >= 0.400um2" )
+  
+    P0AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF925j" , "P0AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(P0AI)
+      .output( "GF802q0" , "P0AI must not overlap WGKOAM" )
+end
+    
+# P1AI 
+if GF940
+    P1AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF940a" , "P1AI minimum width >= 0.500um" )
+  
+    P1AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF940c" , "P1AI minimum space >= 0.500um" )
+  
+    P1AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF940d" , "P1AI minimum area >= 0.400um2" )
+  
+    P1AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF940j" , "P1AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(P1AI)
+      .output( "GF802q1" , "P1AI must not overlap WGKOAM" )
+end
+  
+# P2AI 
+if GF941
+    P2AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF941a" , "P2AI minimum width >= 0.500um" )
+  
+    P2AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF941c" , "P2AI minimum space >= 0.500um" )
+  
+    P2AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF941d" , "P2AI minimum area >= 0.400um2" )
+  
+    P2AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF941j" , "P2AI outside SEAM >=0.250um" )
+ 
+    WGKOAM.and(P2AI)
+      .output( "GF802q2" , "P2AI must not overlap WGKOAM" )
+end
+  
+# P3AI 
+if GF942
+    P3AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF942a" , "P3AI minimum width >= 0.500um" )
+  
+    P3AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF942c" , "P3AI minimum space >= 0.500um" )
+  
+    P3AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF942d" , "P3AI minimum area >= 0.400um2" )
+  
+    P3AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF942j" , "P3AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(P3AI)
+      .output( "GF802q3" , "P3AI must not overlap WGKOAM" )
+end
+  
+# P4AI 
+if GF943
+    P4AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF943a" , "P4AI minimum width >= 0.500um" )
+  
+    P4AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF943c" , "P4AI minimum space >= 0.500um" )
+  
+    P4AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF943d" , "P4AI minimum area >= 0.400um2" )
+  
+    P4AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF943j" , "P4AI outside SEAM >=0.250um" )
+ 
+    WGKOAM.and(P4AI)
+      .output( "GF802q4" , "P4AI must not overlap WGKOAM" )
+end
+
+# P5AI 
+if GF949
+    P5AI.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF949a" , "P5AI minimum width >= 0.500um" )
+  
+    P5AI.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF949c" , "P5AI minimum space >= 0.500um" )
+  
+    P5AI.with_area( nil , 0.400000.micron2 )
+      .output( "GF949d" , "P5AI minimum area >= 0.400um2" )
+  
+    P5AI.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF949j" , "P5AI outside SEAM >=0.250um" )
+
+    WGKOAM.and(P5AI)
+      .output( "GF802q5" , "P5AI must not overlap WGKOAM" )
+end
+
+# NDAM 
+if GF791
+    NDAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF791a" , "NDAM minimum width >= 0.500um" )
+  
+    NDAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF791c" , "NDAM minimum space >= 0.500um" )
+  
+    NDAM.with_area( nil , 0.400000.micron2 )
+      .output( "GF791d" , "NDAM minimum area >= 0.400um2" )
+  
+    NDAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF791j" , "NDAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(NDAM)
+      .output( "GF802d" , "NDAM must not overlap WGKOAM" )
+ 
+end 
+  
+# NNAM 
+if GF792
+    NNAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF792a" , "NNAM minimum width >= 0.500um" )
+  
+    NNAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF792c" , "NNAM minimum space >= 0.500um" )
+  
+    NNAM.with_area( nil , 0.400000.micron2 )
+      .output( "GF792d" , "NNAM minimum area >= 0.400um2" )
+  
+    NNAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF792j" , "NNAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(NNAM)
+      .output( "GF802e" , "NNAM must not overlap WGKOAM" )
+end 
+  
+# NNNAM 
+if GF793
+    NNNAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF793a" , "NNNAM minimum width >= 0.500um" )
+  
+    NNNAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF793c" , "NNNAM minimum space >= 0.500um" )
+  
+    NNNAM.with_area( nil , 1.000000.micron2 )
+      .output( "GF793d" , "NNNAM minimum area >= 1.000um2" )
+  
+    NNNAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF793j" , "NNNAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(NNNAM)
+      .output( "GF802f" , "NNNAM must not overlap WGKOAM" )
+end 
+  
+# PDAM 
+if GF794  
+    PDAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF794a" , "PDAM minimum width >= 0.500um" )
+  
+    PDAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF794c" , "PDAM minimum space >= 0.500um" )
+  
+    PDAM.with_area( nil , 0.400000.micron2 )
+      .output( "GF794d" , "PDAM minimum area >= 0.400um2" )
+  
+    PDAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF794j" , "PDAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(PDAM)
+      .output( "GF802g" , "PDAM must not overlap WGKOAM" )
+end 
+  
+# PPAM 
+if GF795
+    PPAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF795a" , "PPAM minimum width >= 0.500um" )
+  
+    PPAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF795c" , "PPAM minimum space >= 0.500um" )
+  
+    PPAM.with_area( nil , 0.400000.micron2 )
+      .output( "GF795d" , "PPAM minimum area >= 0.400um2" )
+  
+    PPAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF795j" , "PPAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(PPAM)
+      .output( "GF802h" , "PPAM must not overlap WGKOAM" )
+end 
+  
+# PPPAM 
+if GF796
+    PPPAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF796a" , "PPPAM minimum width >= 0.500um" )
+  
+    PPPAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF796c" , "PPPAM minimum space >= 0.500um" )
+  
+    PPPAM.with_area( nil , 1.000000.micron2 )
+      .output( "GF796d" , "PPPAM minimum area >= 1.000um2" )
+  
+    PPPAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF796j" , "PPPAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(PPPAM)
+      .output( "GF802i" , "PPPAM must not overlap WGKOAM" )
+end
+
+# NZAM 
+if GF798
+    NZAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF798a" , "NZAM minimum width >= 0.500um" )
+  
+    NZAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF798c" , "NZAM minimum space >= 0.500um" )
+  
+    NZAM.with_area( nil , 1.000000.micron2 )
+      .output( "GF798d" , "NZAM minimum area >= 1.000um2" )
+  
+    NZAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF798j" , "NZAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(NZAM)
+      .output( "GF802.NZ" , "NZAM must not overlap WGKOAM" )
+end 
+
+# PZAM 
+if GF797
+    PZAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF797a" , "PZAM minimum width >= 0.500um" )
+  
+    PZAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF797c" , "PZAM minimum space >= 0.500um" )
+  
+    PZAM.with_area( nil , 1.000000.micron2 )
+      .output( "GF797d" , "PZAM minimum area >= 1.000um2" )
+  
+    PZAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF797j" , "PZAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(PZAM)
+      .output( "GF802.PZ" , "PZAM must not overlap WGKOAM" )
+end
+
+# MZAM 
+if GF799
+    MZAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF799a" , "MZAM minimum width >= 0.500um" )
+  
+    MZAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF799c" , "MZAM minimum space >= 0.500um" )
+  
+    MZAM.with_area( nil , 1.000000.micron2 )
+      .output( "GF799d" , "MZAM minimum area >= 1.000um2" )
+  
+    MZAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF799j" , "MZAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(MZAM)
+      .output( "GF802.MZ" , "MZAM must not overlap WGKOAM" )
+end
+
+# NXAM 
+if GF712
+    NXAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF712a" , "NXAM minimum width >= 0.500um" )
+  
+    NXAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF712c" , "NXAM minimum space >= 0.500um" )
+  
+    NXAM.with_area( nil , 0.400000.micron2 )
+      .output( "GF712d" , "NXAM minimum area >= 0.400um2" )
+  
+    NXAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF712j" , "NXAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(NXAM)
+      .output( "GF802.NX" , "NXAM must not overlap WGKOAM" )
+end
+
+# PXAM 
+if GF714
+    PXAM.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF714a" , "PXAM minimum width >= 0.500um" )
+  
+    PXAM.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF714c" , "PXAM minimum space >= 0.500um" )
+  
+    PXAM.with_area( nil , 0.400000.micron2 )
+      .output( "GF714d" , "PXAM minimum area >= 0.400um2" )
+  
+    PXAM.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF714j" , "PXAM outside SEAM >=0.250um" )
+
+    WGKOAM.and(PXAM)
+      .output( "GF802.PX" , "PXAM must not overlap WGKOAM" )
+end
+
+# N1CD 
+if GF891
+    N1CD.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF891a" , "N1CD minimum width >= 0.500um" )
+  
+    N1CD.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF891c" , "N1CD minimum space >= 0.500um" )
+  
+    N1CD.with_area( nil , 0.400000.micron2 )
+      .output( "GF891d" , "N1CD minimum area >= 0.400um2" )
+  
+    N1CD.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF891j" , "N1CD outside SEAM >=0.250um" )
+
+    WGKOAM.and(N1CD)
+      .output( "GF802y1" , "N1CD must not overlap WGKOAM" )
+end 
+
+# N2CD 
+if GF892
+    N2CD.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF892a" , "N2CD minimum width >= 0.500um" )
+  
+    N2CD.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF892c" , "N2CD minimum space >= 0.500um" )
+  
+    N2CD.with_area( nil , 0.400000.micron2 )
+      .output( "GF892d" , "N2CD minimum area >= 0.400um2" )
+  
+    N2CD.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF892j" , "N2CD outside SEAM >=0.250um" )
+
+    WGKOAM.and(N2CD)
+      .output( "GF802y2" , "N2CD must not overlap WGKOAM" )
+end 
+ 
+# P1CD 
+if GF894
+    P1CD.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF894a" , "P1CD minimum width >= 0.500um" )
+  
+    P1CD.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF894c" , "P1CD minimum space >= 0.500um" )
+  
+    P1CD.with_area( nil , 0.400000.micron2 )
+      .output( "GF894d" , "P1CD minimum area >= 0.400um2" )
+  
+    P1CD.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF894j" , "P1CD outside SEAM >=0.250um" )
+
+    WGKOAM.and(P1CD)
+      .output( "GF802y3" , "P1CD must not overlap WGKOAM" )
+end 
+       
+# P2CD 
+if GF895
+    P2CD.width( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF895a" , "P2CD minimum width >= 0.500um" )
+  
+    P2CD.space( 0.500.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF895c" , "P2CD minimum space >= 0.500um" )
+  
+    P2CD.with_area( nil , 0.400000.micron2 )
+      .output( "GF895d" , "P2CD minimum area >= 0.400um2" )
+  
+    P2CD.enclosing( SEAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF895j" , "P2CD outside SEAM >=0.250um" )
+
+    WGKOAM.and(P2CD)
+      .output( "GF802y4" , "P2CD must not overlap WGKOAM" )
+end 
+  
+# NLAM 
+if GF876  
+    NLAM.width( 0.900.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF876a" , "NLAM minimum width >= 0.900um" )
+
+    NLAM.space( 0.500.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF876c" , "NLAM minimum space >= 0.500um" )
+
+    NLAM.with_area( nil , 5.400000.micron2 )
+      .output( "GF876d" , "NLAM minimum area >= 5.400um2" )  
+
+    TRAM.enclosing(NLAM, 0.650.micron, angle_limit(45.degree)).first_edges( )
+    .or(NLAM.not_inside(TRAM).edges())
+      .output( "GF876e" , "NLAM minimum within TRAM >= 0.650um" )  
+end 
+  
+# PLAM 
+if GF875  
+    PLAM.width( 0.900.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF875a" , "PLAM minimum width >= 0.900um" )
+
+    PLAM.space( 0.500.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF875c" , "PLAM minimum space >= 0.500um" )
+
+    PLAM.with_area( nil , 5.400000.micron2 )
+      .output( "GF875d" , "PLAM minimum area >= 5.400um2" )  
+
+    TRAM.enclosing(PLAM, 0.650.micron, angle_limit(45.degree)).first_edges( )
+    .or(PLAM.not_inside(TRAM).edges())
+      .output( "GF875e" , "PLAM minimum within TRAM >= 0.650um" )  
+end 
+ 
+# V2AM
+if GF902 
+    V2AM.without_bbox_min( 0.400.micron )
+      .or(V2AM.without_bbox_max( 0.400.micron ) )
+      .or(V2AM.non_rectangles() )
+      .output( "GF902a,b" , "V2AM exact width & length == 0.400um" )
+
+    V2AM.space( 0.400.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF902c" , "V2AM minimum space to V2AM >= 0.400um" )
+
+    M2AM.enclosing( V2AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( V2AM.not_inside( M2AM ).edges())
+      .output( "GF902d.M2" ," V2AM inside M2AM >= 0.100um" )
+
+    M3AM.enclosing( V2AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( V2AM.not_inside( M3AM ).edges())
+      .output( "GF902d.M3" ," V2AM inside M3AM >= 0.100um" )
+
+    M2AM.edges.with_length( 0,0.7.micron).not_interacting(V2AM.or(M2AM.corners(45 .. 135)))
+      .enclosing( V2AM.interacting( M2AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF902e.M2" , "V2AM within M2AM at line end >= 0.150um" ) 
+
+    M3AM.edges.with_length( 0,0.7.micron).not_interacting(V2AM.or(M3AM.corners(45 .. 135)))
+      .enclosing( V2AM.interacting( M3AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF902e.M3" , "V2AM within M3AM at line end >= 0.150um" ) 
+
+    METKOAM.and(V2AM)
+      .output("GF803.V2" , "V2AM must not overlap METKOAM" )
+end 
+
+# M3AM 
+if GF903
+    M3AM.width( 0.480.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF903a" , "M3AM minimum width >= 0.480um" )
+
+    M3AM.space( 0.480.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF903c" , "M3AM minimum space >= 0.480um" )
+
+    M3AM.with_area( nil , 1.824000.micron2 )
+      .output( "GF903d" , "M3AM minimum area >= 1.824um2" )
+
+    M3AM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+      .or(M3AM.and( DIAM))
+      .output( "GF903h" , "M3AM space to DIAM >= 5.000um" )
+
+    METKOAM.and(M3AM)
+      .output("GF803.M3" , "M3AM must not overlap METKOAM" )
+
+    METKOAM.and(BM3AMFILL)
+      .output("GF803.BM3f" , "BM3AMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BM3AMCHE)
+      .output("GF803.BM3c" , "BM3AMCHE must not overlap METKOAM" )
+end
+
+# V3AM
+if GF1022 
+    V3AM.without_bbox_min( 0.400.micron )
+      .or(V3AM.without_bbox_max( 0.400.micron ) )
+      .or(V3AM.non_rectangles() )
+      .output( "GF1022a,b" , "V3AM exact width & length == 0.400um" )
+
+    V3AM.space( 0.400.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF1022c" , "V3AM minimum space to V3AM >= 0.400um" )
+
+    M3AM.enclosing( V3AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( V3AM.not_inside( M3AM ).edges())
+      .output( "GF1022d.M3" ," V3AM inside M3AM >= 0.100um" )
+
+    M4AM.enclosing( V3AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( V3AM.not_inside( M4AM ).edges())
+      .output( "GF1022d.M4" ," V3AM inside M4AM >= 0.100um" )
+
+    M3AM.edges.with_length( 0,0.7.micron).not_interacting(V3AM.or(M3AM.corners(45 .. 135)))
+      .enclosing( V3AM.interacting( M3AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF1022e.M3" , "V3AM within M3AM at line end >= 0.150um" ) 
+
+    M4AM.edges.with_length( 0,0.7.micron).not_interacting(V3AM.or(M4AM.corners(45 .. 135)))
+      .enclosing( V3AM.interacting( M4AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF1022e.M4" , "V3AM within M4AM at line end >= 0.150um" ) 
+
+    METKOAM.and(V3AM)
+      .output("GF803.V3" , "V3AM must not overlap METKOAM" )
+end 
+
+# M4AM 
+if GF1021
+    M4AM.width( 0.480.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF1021a" , "M4AM minimum width >= 0.480um" )
+
+    M4AM.space( 0.480.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF1021c" , "M4AM minimum space >= 0.480um" )
+
+    M4AM.with_area( nil , 1.824000.micron2 )
+      .output( "GF1021d" , "M4AM minimum area >= 1.824um2" )
+
+    M4AM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+      .or(M4AM.and( DIAM))
+      .output( "GF1021h" , "M4AM space to DIAM >= 5.000um" )
+
+    METKOAM.and(M4AM)
+      .output("GF803.M4" , "M4AM must not overlap METKOAM" )
+
+    METKOAM.and(BM4AMFILL)
+      .output("GF803.BM4f" , "BM4AMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BM4AMCHE)
+      .output("GF803.BM4c" , "BM4AMCHE must not overlap METKOAM" )
+end
+
+# V4AM
+if GF1029 
+    V4AM.without_bbox_min( 0.400.micron )
+      .or(V4AM.without_bbox_max( 0.400.micron ) )
+      .or(V4AM.non_rectangles() )
+      .output( "GF1029a,b" , "V4AM exact width & length == 0.400um" )
+
+    V4AM.space( 0.400.micron , euclidian , angle_limit( 85.degree ))
+      .output( "GF1029c" , "V4AM minimum space to V4AM >= 0.400um" )
+
+    M4AM.enclosing( V4AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( V4AM.not_inside( M4AM ).edges())
+      .output( "GF1029d.M4" ," V4AM inside M4AM >= 0.100um" )
+
+    M5AM.enclosing( V4AM , 0.100.micron, angle_limit( 45.degree ) ).first_edges()
+      .or( V4AM.not_inside( M5AM ).edges())
+      .output( "GF1029d.M5" ," V4AM inside M5AM >= 0.100um" )
+
+    M4AM.edges.with_length( 0,0.7.micron).not_interacting(V4AM.or(M4AM.corners(45 .. 135)))
+      .enclosing( V4AM.interacting( M4AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF1029e.M4" , "V4AM within M4AM at line end >= 0.150um" ) 
+
+    M5AM.edges.with_length( 0,0.7.micron).not_interacting(V4AM.or(M5AM.corners(45 .. 135)))
+      .enclosing( V4AM.interacting( M5AM ).edges() , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+      .output( "GF1029e.M5" , "V4AM within M5AM at line end >= 0.150um" ) 
+
+    METKOAM.and(V4AM)
+      .output("GF803.V4" , "V4AM must not overlap METKOAM" )
+end 
+
+# M5AM 
+if GF1028
+    M5AM.width( 0.480.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF1028a" , "M5AM minimum width >= 0.480um" )
+
+    M5AM.space( 0.480.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF1028c" , "M5AM minimum space >= 0.480um" )
+
+    M5AM.with_area( nil , 1.824000.micron2 )
+      .output( "GF1028d" , "M5AM minimum area >= 1.824um2" )
+
+    M5AM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+      .or(M5AM.and( DIAM))
+      .output( "GF1028h" , "M5AM space to DIAM >= 5.000um" )
+
+    METKOAM.and(M5AM)
+      .output("GF803.M5" , "M5AM must not overlap METKOAM" )
+
+    METKOAM.and(BM5AMFILL)
+      .output("GF803.BM5f" , "BM5AMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BM5AMCHE)
+      .output("GF803.BM5c" , "BM5AMCHE must not overlap METKOAM" )
+end
+
+# TEAM 
+if GF790
+    TEAM.width(25.000.micron , euclidian , angle_limit( 45.degree )).polygons()
+      .or(TEAM.with_bbox_max(nil, 50.0.micron ))
+      .output( "GF790ab" , "TEAM minimum width >= 25um, minimum length >= 50um" )  
+  
+    team_n250 = TEAM.sized(-250.micron)
+    team_n250.sized(250.micron, diamond_limit)
+      .output( "GF790a1" , "TEAM maximum width <= 500um" )
+  
+    TEAM.space( 25.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF790c" , "TEAM minimum space >= 25.000um" )  
+          
+    # TEAM shapes failing SNAM enclosure
+    bad_snam = TEAM.interacting(SNAM.enclosing(TEAM, 1.000.micron, angle_limit(45.degree)).second_edges())      
+      .or(TEAM.not_inside(SNAM))
+    
+    # TEAM shapes failing PNAM enclosure
+    bad_pnam = TEAM.interacting(PNAM.enclosing(TEAM, 0.150.micron, angle_limit(45.degree)).second_edges())
+      .or(TEAM.not_inside(PNAM))
+    
+    # Violation only if both alternatives fail
+    bad_snam.and(bad_pnam).edges()
+      .output("GF790d", "TEAM must be enclosed by SNAM >=1.0um or PNAM >=0.15um")
+       
+    TEAM.separation( DIAM , 15.micron , euclidian ).polygons(0.001)
+      .or(TEAM.and( DIAM))
+      .output("GF790e", "TEAM minimum distance from DIAM >=  15um")
+      
+    s_790g = "TEAM minimum distance from MxAM, CBAM, CAAM >=  5.0um"  
+    if quantum
+        wg_790 = WNAM.or(PNAM).or(ESAM).or(FNAM).or(ANAM).or(AOAM)
+        s_790h = "TEAM minimum distance from WNAM, PNAM, ESAM, FNAM, ANAM, AOAM >=  1.0um"  
+    else
+        wg_790 = ESAM.or(FNAM)
+        s_790h = "TEAM minimum distance from ESAM, FNAM >=  1.0um"
+    end
+
+    TEAM.separation( metal_all , 5.micron , euclidian ).polygons(0.001)
+      .or(TEAM.and( metal_all))
+      .output("GF790g", s_790g)  
+      
+    # Quantum: exempt TEAM shapes properly enclosed by PNAM
+    # Non-quantum: check all TEAM shapes.
+    teOutpn = TEAM.not_inside(PNAM)
+    team_790h = quantum ? teOutpn : TEAM
+    
+    team_790h.separation(wg_790, 1.0.micron, euclidian).polygons(0.001)
+      .or(team_790h.and(wg_790))
+      .output("GF790h", s_790h)  
+      
+end 
+
+# TUAM 
+if GF777  
+    TUAM.width(5.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF777a" , "TUAM minimum width >= 5um" )
+   
+    TUAM.with_area( nil , 50.micron2 )
+      .output( "GF777b" , "TUAM minimum area >= 50um2" )
+   
+    tuam_n32p5 = TUAM.sized(-32.500.micron)
+    tuam_n32p5.sized(32.500.micron, diamond_limit)
+      .or(TUAM.without_bbox_max(nil, 200.001.micron))
+      .output( "GF777a1" , "TUAM maximum width <= 65um, maximum length <=200um" )
+  
+    TUAM.space( 7.5.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF777c" , "TUAM minimum space >= 7.5um" )  
+
+    TUAM.space( 9.0.micron , euclidian , angle_limit( 45.degree ), projecting > 125.um)
+      .output( "GF777d" , "TUAM minimum space >= 9.0um for common run length > 125um" )
+
+    notch(TUAM, 500.um, projecting > 10.um)
+      .output( "GF777g" , "U shape TU design is prohibited" )
+               
+    if quantum
+        TUAM.separation( DIAM.or(TEAM).or(TDAM) , 15.micron , euclidian ).polygons(0.001)
+            .or(TUAM.and( DIAM.or(TEAM).or(TDAM)))
+            .output("GF777e", "TUAM minimum distance from DIAM, TEAM, TDAM >=  15um")
+    elsif lowloss
+        TUAM.separation( DIAM.or(TEAM) , 15.micron , euclidian ).polygons(0.001)
+            .or(TUAM.and( DIAM.or(TEAM)))
+            .output("GF777e", "TUAM minimum distance from DIAM, TEAM >=  15um")    
+    elsif sensor
+        TUAM.separation( DIAM.or(TZAM) , 15.micron , euclidian ).polygons(0.001)
+            .or(TUAM.and( DIAM.or(TZAM)))
+            .output("GF777e", "TUAM minimum distance from DIAM, TZAM >=  15um")     
+    else
+        TUAM.separation( DIAM.or(TPAM).or(TZAM) , 15.micron , euclidian ).polygons(0.001)
+            .or(TUAM.and( DIAM.or(TPAM).or(TZAM)))
+            .output("GF777e", "TUAM minimum distance from DIAM or TPAM or TZAM >=  15um")
+    end
+    
+    if quantum
+        wg_777 = FNAM.or(SNAM).or(SEAM).or(PNAM).or(WNAM).or(ESAM).or(ANAM).or(AOAM)
+        s_777f = "TUAM minimum distance from MxAM, CBAM, CAAM >=  3.75um"
+        s_777h = "TUAM minimum distance from waveguides, ESAM >=  3.75um"
+    elsif lowloss
+        wg_777 = FNAM.or(SNAM).or(SEAM).or(ESAM)
+        s_777f = "TUAM minimum distance from MxAM, CBAM, CAAM >=  3.75um"
+        s_777h = "TUAM minimum distance from FNAM, SNAM, SEAM, ESAM >=  3.75um"        
+    elsif sensor
+        wg_777 = FNAM.or(SNAM).or(CN1).or(CN2).or(CN3)
+        s_777f = "TUAM minimum distance from HMAM, HLAM, HVAM >=  3.75um"
+        s_777h = "TUAM minimum distance from FNAM, SNAM, CN1, CN2, CN3 >=  3.75um"    
+    else
+        wg_777 = FNAM.or(SNAM).or(SEAM).or(CN1).or(CN2).or(CN3).or(ESAM)
+        s_777f = "TUAM minimum distance from MxAM, CBAM, CAAM >=  3.75um"
+        s_777h = "TUAM minimum distance from FNAM, SNAM, SEAM, CN1, CN2, CN3, ESAM >=  3.75um"
+    end
+
+    TUAM.separation( metal_all , 3.75.micron , euclidian ).polygons(0.001)
+      .or(TUAM.and( metal_all))
+      .output("GF777f", s_777f)
+  
+    TUAM.separation( wg_777 , 3.75.micron , euclidian ).polygons(0.001)
+      .or(TUAM.and( wg_777))
+      .output("GF777h", s_777h)
+
+    # Calculate an undercut expansion separately for each input shape.  
+    # tuam = TUAM.merged
+    # grid_um = dbu
+    
+    # tu_ex = tuam.collect do |poly|
+    #   perimeter_um = poly.perimeter
+    
+    #   if perimeter_um <= 0.0
+    #     nil
+    #   else
+    #     undercut_um = 1.3317 * poly.area / perimeter_um + 8.16
+    
+    #     # Match Python int(undercut / dbu): truncate to integer DBU.
+    #     bias_dbu = (undercut_um / grid_um).to_i
+    
+    #     # Convert to integer-grid geometry and apply Region sizing.
+    #     region = RBA::Region.new(poly.to_itype(grid_um))
+    #     region.sized(bias_dbu)
+    #   end
+    # end
+    # tu_ex.output("UnderCut", "Estimated TU undercut region. The undercut amount will vary with the TU shape and process. The estimation is crude and is for reference only")      
+      
+end  
+
+# TDAM 
+if GF743  
+    TDAM.width(25.000.micron , euclidian , angle_limit( 45.degree )).polygons()
+      .or(TDAM.with_bbox_max(nil, 50.0.micron ))
+      .output( "GF743ab" , "TDAM minimum width >= 25um, minimum length >= 50um" )
+  
+    TDAM.space( 25.000.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF743c" , "TDAM minimum space >= 25.000um" )  
+   
+    TDAM.separation( DIAM , 15.micron , euclidian ).polygons(0.001)
+      .or(TDAM.and( DIAM))
+      .output("GF743e", "TDAM minimum distance from DIAM >=  15um")
+
+    TDAM.separation( metal_all , 5.micron , euclidian ).polygons(0.001)
+      .or(TDAM.and( metal_all))
+      .output("GF743g", "TDAM minimum distance to metals and contacts >=  5um")
+
+    SEAN = SEAM.or(ANAM)
+    TDAM.separation( SEAN , 6.00.micron , euclidian ).polygons(0.001) 
+      .or(TDAM.and(SEAN)) 
+      .output( "GF743h" , "TDAM must avoid SEAM and ANAM >= 6.0um" )        
+
+    TDAM.separation( AOAM , 6.0.micron , euclidian, without_touching_edges ).polygons()
+      .or(AOAM.and(TDAM)) 
+      .or(AOAM.edges().inside(TDAM.edges()).outside(ECMARKER).extended_out(0.002))     
+      .output("GF743i", "TDAM minimum distance to AOAM >=  6um")
+          
+end 
+#========================================
+#passive only rule
+    
+if GFactives
+    metals = [:CAAM, :CBAM, :M1AM, :V1AM, :M2AM, :VAAM, :MLAM, :V2AM, :M3AM, :V3AM, :M4AM, :V4AM, :M5AM]
+    implants = [:NGAM, :PDAM, :PPAM, :PPPAM, :NDAM, :NNAM, :NNNAM, :NZAM, :PZAM, :MZAM, :NXAM, :PXAM]
+
+    if sensor
+      other = [:ZLAM, :TRAM, :ESAM, :SEAM, :REAM]
+      actlayer = metals + implants + other
+      actlayer.each do |wg|
+         layer = binding.eval("#{wg}")
+         layer_t = polygon_layer
+         layer_t.insert(layer.bbox)
+         layer_t.output(" GFactives_#{wg}","None sensor level #{wg} is used")   
+      end      
+    end
+    if passive
+      other = [:ZLAM, :TRAM, :ESAM]
+      actlayer = metals + implants + other
+      actlayer.each do |wg|
+         layer = binding.eval("#{wg}")
+         layer_t = polygon_layer
+         layer_t.insert(layer.bbox)
+         layer_t.output(" GFactives_#{wg}","None passive level #{wg} is used")   
+      end         
+    end
+       
+end 
+    
+
+#========================================
+# Active Interposer rule only rules
+
+# TNAM
+if GF738
+  WGKOAM.and(TNAM)
+    .output( "GF802n" , "TNAM must not overlap WGKOAM" )
+
+  WGKOAM.and(BTNAMFILL)
+    .output( "GF802o" , "BTNAMFILL must not overlap WGKOAM" )
+end 
+
+# M1AA
+if GF810
+  M1AA.width( 0.480.micron , euclidian , angle_limit( 45.degree ))
+   .output( "GF810a" , "M1AA minimum width >= 0.480um" )
+
+  M1AA.space( 0.480.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF810c" , "M1AA minimum space >= 0.480um" )
+
+  M1AA.with_area( nil , 0.2304.micron2 )
+    .output( "GF810d" , "M1AA minimum area >= 0.2304um2" )
+
+  M1AA.separation( DIAA , 5.00.micron , euclidian ).polygons(0.001)
+    .or(M1AA.and( DIAA))
+    .output( "GF810f" , "M1AA space to DIAA  >= 5.000um" )
+
+  METKOAA.and(M1AA)
+   .output("GF873b", "M1AA must not overlap METKOAA")
+end 
+  
+# V1AA
+if GF815 
+  V1AA.without_bbox_min( 0.600.micron )
+    .or(V1AA.without_bbox_max( 0.600.micron ) )
+    .or(V1AA.non_rectangles() )
+    .output( "GF815ab" , "V1AA exact width & length == 0.600um" )
+
+  V1AA.space( 0.600.micron , euclidian , angle_limit( 85.degree ))
+    .output( "GF815c" , "V1AA minimum space >= 0.600um" )
+
+  M1AA.enclosing( V1AA , 0.150.micron, angle_limit( 45.degree ) ).first_edges()
+    .or( V1AA.not_inside( M1AA ).edges())
+    .output( "GF815d" ," V1AA inside M1AA >= 0.150um" )
+
+  M1AA.edges.with_length( 0,1.2.micron).not_interacting(V1AA.or(M1AA.corners(45 .. 135)))
+    .enclosing( V1AA.interacting( M1AA ).edges() , 0.200.micron, angle_limit( 45.degree ) ).first_edges()
+    .output( "GF815e" , "V1AA within M1AA at line end >= 0.200um" ) 
+
+  M2AA.enclosing( V1AA , 0.200.micron, angle_limit( 45.degree ) ).first_edges()
+    .or( V1AA.not_inside( M2AA ).edges())
+    .output( "GF815f" ," V1AA inside M2AA >= 0.200um" )
+
+  METKOAA.and(V1AA)
+   .output("GF873c", "V1AA must not overlap METKOAA" )
+
+end 
+
+# M2AA
+if GF820
+  M2AA.width( 0.800.micron , euclidian , angle_limit( 45.degree ))
+   .output( "GF820a" , "M2AA minimum width >= 0.800um" )
+
+  M2AA.space( 0.800.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF820c" , "M2AA minimum space >= 0.800um" )
+
+  M2AA.with_area( nil , 0.64.micron2 )
+    .output( "GF820d" , "M2AA minimum area >= 0.64um2" )
+
+  M2AA.separation( DIAA , 5.00.micron , euclidian ).polygons(0.001)
+    .or(M2AA.and( DIAA))
+    .output( "GF820f" , "M2AA space to DIAA  >= 5.000um" )
+
+  METKOAA.and(M2AA)
+   .output("GF873d", "M2AA must not overlap METKOAA" )
+end 
+
+# TSVA
+if GF800
+    TSVA.select{ |polygon| polygon.num_points < 64 }
+        .output( "GF800a" , "TSVA must be at least 64-point polygon or full arc" )
+
+    TSVA.select{ |polygon| (polygon.perimeter/3.1415926).round(1) != 10 } 
+        .or(TSVA.without_bbox_min( 10.00.micron ))
+        .or(TSVA.without_bbox_max( 10.00.micron ) )
+        .output("GF800b", "TSVA exact diameter = 10um") 
+
+    TSVA.space(20.000.micron, euclidian , angle_limit( 45.degree ))
+        .output("GF800c", "TSVA minimum pitch on same M1AA net >=30um")
+
+    # GF600d check can be slow. 
+    connect(TSVA, M1AA)
+    netlist
+        
+    unconnected_errors_unfiltered = TSVA.space(30.micron, euclidian , angle_limit( 45.degree ))
+    # Filter out the errors arising from the same net
+    unconnected_errors = DRC::DRCLayer::new(self, RBA::EdgePairs::new)
+    
+    unconnected_errors_unfiltered.data.each do |ep|
+        net1 = l2n_data.probe_net(TSVA.data, ep.first.p1)
+        net2 = l2n_data.probe_net(TSVA.data, ep.second.p1)
+    
+        if !net1 || !net2
+        puts "Should not happen ..."
+        elsif net1.circuit != net2.circuit || net1.cluster_id != net2.cluster_id
+        # diff net
+        unconnected_errors.data.insert(ep)
+        end 
+    end
+    unconnected_errors
+    .output("GF800d", "TSVA minimum pitch on different M1AA net >= 40um") 
+
+    M1AA.enclosing( TSVA , 2.0.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( TSVA.not_inside( M1AA ).edges())
+        .output( "GF800e" ," TSVA inside M1AA >= 2.0um" )
+
+    tsv_den = polygon_layer
+    dens_check(tsv_den, TSVA, 350.um, 0, 4, nil,  0.02)
+    tsv_den.output("GF800f","TSVA maximum density <= 2% per 350um tile")
+
+    RDLA.enclosing( TSVA , 2.0.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( TSVA.not_inside( RDLA ).edges())
+        .output( "GF800g" ," TSVA inside RDLA >= 2.0um" )
+
+    METKOAA.and(TSVA)
+    .output("GF873i", "TSVA must not overlap METKOAA " )
+end  
+
+#RDLA
+if GF840
+    RDLA.width(50.0.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF840a" , "RDLA minimum width >= 50.0um" )
+
+    RDLA.space( 55.0.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF840c" , "RDLA minimum space >= 55.0um" )
+
+    RDLA.with_area( nil , 2750.0.micron2 )
+        .output( "GF840d" , "RDLA minimum area >= 2750.0um2" )
+
+    RDLA.separation( DIAA , 8.00.micron , euclidian ).polygons(0.001)
+        .or(RDLA.and( DIAA))
+        .output( "GF840e" , "RDLA space to DIAA  >= 8.000um" )
+
+    METKOAA.and(RDLA)
+    .output("GF873h", "RDLA must not overlap METKOAA ")
+end 
+
+#PABA
+if GF870
+    PABA.width(125.0.micron , euclidian , angle_limit( 45.degree ))
+    .output( "GF870a" , "PABA minimum width >= 125.0um" )
+
+    PABA.space( 125.0.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF870c" , "PABA minimum space >= 125.0um" )
+
+    PABA.with_area( nil , 15625.0.micron2 )
+        .output( "GF870d" , "PABA minimum area >= 15625.0um2" )
+
+    RDLA.enclosing( PABA , 1.00.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( PABA.not_inside( RDLA ).edges())
+        .output( "GF870e" ," PABA inside RDLA >= 1.00um" )
+end 
+
+#MOVM
+if GF761
+    MOVM.without_bbox_min( 2.000.micron )
+        .or(MOVM.without_bbox_max( 2.000.micron ) )
+        .or(MOVM.non_rectangles())
+        .output( "GF761ab" , " MOVM exact width and length = 2.000um" )
+
+    MOVM.space( 2.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF761c" , "MOVM minimum space to MOVM >= 2.000um" )
+
+    BMAM.enclosing( MOVM , 1.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( MOVM.not_inside(BMAM ).edges())
+        .output( "GF761d" , " MOVM within BMAM >= 1.500um" )
+
+    M2AM.enclosing( MOVM , 1.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or(MOVM.not_inside(M2AM ).edges())
+        .output( "GF761e" , "  MOVM within M2AM >= 1.500um" )
+
+    phy_761h = SEAM
+        .join(FNAM)
+        .join(SNAM)
+        .join(TNAM)
+        .join(TRAM)
+        .join(ESAM)
+        .join(CAAM)
+        .join(CBAM)
+        .join(M1AM)
+        .join(V1AM)
+        
+    MOVM.separation( phy_761h, 2.0.micron, euclidian).polygons(0.001)
+        .or(MOVM.and(phy_761h))
+        .output("GF761h","MOVM minimum space to SEAM, FNAM, SNAM, TNAM, TRAM, ESAM, CAAM, CBAM, M1AM, V1AM >= 2.000um")
+
+    mov_den = polygon_layer
+    dens_check(mov_den, MOVM, 40.um, 0, 4,  nil, 0.04)
+    mov_den.output("GF761i","MOVM maximum density <= 4% per 40um tile")
+
+    METKOAM.and(MOVM)
+        .output( "GF803p" , "MOVM must not overlap METKOAM" )
+end 
+ 
+#HOVM
+if GF762
+    HOVM.without_bbox_min( 2.500.micron )
+        .or(HOVM.without_bbox_max( 2.500.micron ) )
+        .or(HOVM.non_rectangles())
+        .output( "GF762ab" , " HOVM exact width and length = 2.500um" )
+
+    HOVM.space( 2.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF762c" , "HOVM minimum space to HOVM >= 2.000um" )
+
+    HOVM.separation(MOVM, 4.000.micron , euclidian , angle_limit( 45.degree )).polygons(0.001)
+        .or(HOVM.and(MOVM))
+        .output( "GF762d" , "HOVM minimum space to MOVM >= 4.000um" )
+
+    BMAM.enclosing( HOVM , 2.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( HOVM.not_inside(BMAM ).edges())
+        .output( "GF762e" , " HOVM within BMAM >= 2.500um" )
+
+    M1AA.enclosing( HOVM , 2.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or(HOVM.not_inside(M1AA ).edges())
+        .output( "GF762f" , "  HOVM within M1AA >= 2.500um" )
+
+    phy_762g = SEAM
+        .join(FNAM)
+        .join(SNAM)
+        .join(TNAM)
+        .join(TRAM)
+        .join(ESAM)
+        .join(CAAM)
+        .join(CBAM)
+        .join(M1AM)
+        .join(V1AM)
+        .join(M2AM)   
+        .join(M2AA)
+        
+    HOVM.separation( phy_762g, 5.0.micron, euclidian).polygons(0.001)
+        .or(HOVM.and(phy_762g))
+        .output("GF762g","HOVM minimum space to SEAM, FNAM, SNAM, TNAM, TRAM, ESAM, CAAM, CBAM, M1AM, V1AM, M2AM, M2AA >= 5.000um")
+
+    hov_den = polygon_layer
+    dens_check(hov_den, HOVM, 40.um, 0, 4, nil,  0.0625)
+    hov_den.output("GF762i","HOVM maximum density <= 6.25% per 40um tile")
+
+    METKOAM.and(HOVM)
+        .output( "GF803q" , "HOVM must not overlap METKOAM" )
+end 
+
+#BMAM
+if GF765
+    BMAM.width(1.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF765a,b" , "BMAM minimum width, length >= 1.000um" )
+    
+    BMAM.interacting(MOVM).width(5.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF765c,d" , "BMAM minimum width and length when touching MOVM >= 5.000um" )
+    
+    BMAM.interacting(HOVM).width(7.500.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF765e,f" , "BMAM minimum width and length when touching HOVM >= 7.500um" )
+    
+    BMAM.space( 1.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF765g" , "BMAM minmum space to BMAM >= 1.000um" )
+
+    BMAM.interacting(MOVM.join(HOVM)).space( 1.500.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF765h" , "BMAM minmum space to BMAM when touching MOVM or HOVM >= 1.500um" )
+
+    BMAM.separation( DIAA , 5.00.micron , euclidian ).polygons(0.001)
+        .or(BMAM.and( DIAA))
+        .output( "GF765i" , "BMAM space to DIAA  >= 5.000um" )
+
+    METKOAM.and(BMAM)
+        .output( "GF803r" , "BMAM must not overlap METKOAM" )
+
+    METKOAM.and(BBMAMFILL)
+        .output( "GF803u" , "BBMAMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BBMAMCHE)
+        .output( "GF803v" , "BBMAMCHE must not overlap METKOAM" )
+
+end 
+
+#VAFA
+if GF769    
+    VAFA.without_bbox_min( 3.600.micron )
+        .or(VAFA.without_bbox_max( 3.600.micron ) )
+        .or(VAFA.non_rectangles())
+        .output( "GF769ab" , " VAFA exact width & length == 3.600um" )  
+
+    VAFA.space( 6.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF769c" , "VAFA minimum space to VAFA >=6.000um" )
+
+    MLFA.enclosing( VAFA ,1.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( VAFA.not_inside(MLFA ).edges())
+        .output( "GF769e" , "VAFA within MLFA >= 1.500um" )  
+
+    BMAM.enclosing( VAFA ,1.000.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( VAFA.not_inside(BMAM ).edges())
+        .output( "GF769f" , "VAFA within BMAM >= 1.000um" )  
+
+    vaf_den = polygon_layer
+    dens_check(vaf_den, VAFA, 50.um, 0, 4,  nil, 0.05)
+    vaf_den.output("GF769g","VAFA maximum density <= 5% per 50um tile")
+
+    METKOAM.and(VAFA)
+        .output( "GF803s" , "VAFA must not overlap METKOAM" )
+end 
+
+#MLFA
+if GF770  
+    MLFA.width(2.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF770a" , "MLFA minimum width >= 2.000um" )
+
+    MLFA.space( 2.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF770c" , "MLFA minimum space >= 2.000um" )
+
+    MLFA.with_area( nil , 4.000000.micron2 )
+        .output( "GF770d" , "MLFA minimum area (non-pad) >= 4.000um2" )
+    
+    MLFA.separation( DIAA , 5.00.micron , euclidian ).polygons(0.001)
+        .or(MLFA.and( DIAA))
+        .output( "GF770e" , "MLFA space to DIAA  >= 5.000um" )
+
+    METKOAM.and(MLFA)
+        .output( "GF803t" , "MLFA must not overlap METKOAM" )
+
+    METKOAM.and(BMLFAFILL)
+        .output( "GF803w" , "BMLFAFILL must not overlap METKOAM" )
+
+    METKOAM.and(BMLFACHE)
+        .output( "GF803x" , "BMLFACHE must not overlap METKOAM" )
+end 
+
+#DIAA
+if GF853
+    DIAA.width( 100.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF853a" , "DIAA minimum width >= 100um" )
+
+    DIAA.with_bbox_max( nil , 1000.000.micron )
+        .output( "GF853b" , "DIAA minimum length >= 1000um" )
+
+    DIAA.space( 1000.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF853c" , "DIAA minimum space >= 1000um" )
+
+    DIAA.interacting(  TRAM  
+        .join( CBAM )
+        .join( CAAM )
+        .join( M1AM )
+        .join( M2AM )
+        .join( V1AM )
+        .join( BMAM )
+        .join( VAFA )
+        .join( MLFA )  
+        .join( SLAM)
+        .join( VBAA)
+        .join( TSVA)
+        .join( M1AA)
+        .join( V1AA)
+        .join( M2AA)
+        .join( RDLA)
+        )
+    .output( "GF853d" , "DIAA must not intersect TRAM, CBAM, CAAM, M1AM, V1AM, M2AM, BMAM, VAFA, MLFA, SLAM, VBAA, TSVA, M1AA, V1AA, M2AA, RDLA" )
+
+    [FNAM, SNAM].each do |wg|
+      penetration = (wg & DIAA).merged
+    
+      too_short = penetration.drc(bbox_max < 5.000.micron)
+      too_long  = penetration.drc(bbox_max > 15.000.micron)
+    
+      too_short.or(too_long).output("GF853e","SiN WG overlap of DI must be 5 - 15um")
+    end    
+end
+  
+#PABM
+if GF768
+    PABM.width( 40.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF768a" , " PABM min width>= 40um" )  
+
+    PABM.space( 25.000.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF768c" , "PABM minimum space to PABM >= 25.0um" )
+
+    PABM.with_area( nil , 1600.0.micron2 )
+        .output( "GF768d" , "PABM min area >= 1600um2" )
+    
+    MLFA.enclosing( PABM ,4.5.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( PABM.not_inside(MLFA ).edges())
+        .output( "GF768e" , "PABM within MLFA >= 4.5um" )
+end
+
+# VBAA
+if GF873  
+  METKOAA.and(VBAA)
+   .output("GF873g", " VBAA must not overlap METKOAA ")
+end
+
+#===================================================================================
+
+# Quantum only rules
+  
+# PNAM 
+if GF922  
+    PNAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ))
+      .output( "GF922a" , "PNAM minimum width >= 0.150um")
+  
+    PNAM.space( 0.140.micron , euclidian, angle_limit( 45.degree ))
+      .output( "GF922b" , "PNAM minimum space >= 0.140um" )
+      
+    PNAM.with_area( nil , 0.075 )
+     .output( "GF922c" , "PNAM minimum area >= 0.075um2" )
+               
+    PNAM.separation( metal_low , 1.micron , euclidian ).polygons(0.001)
+            .or(PNAM.and( metal_low))
+            .output("GF922e", "PNAM Min Space to M1AM and contacts >= 1.0um") 
+
+    WGKOAM.and(PNAM)
+      .output( "GF802s" , "PNAM must not overlap WGKOAM" )
+
+    WGKOAM.and(BPNAMFILL)
+      .output( "GF802u" , "BPNAMFILL must not overlap WGKOAM" )
+
+    PhoCrys([:PNAM])
+end
+
+# WNAM 
+if GF924  
+    WNAM.width( 1.4.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF924a" , "WNAM minimum width >= 1.40um" )
+      
+    wnam_n10 = WNAM.sized(-10.micron)
+    wnam_n10.sized(10.micron, diamond_limit)
+      .output( "GF924a1" , "WNAM maximum width <= 20um" )
+      
+    WNAM.space( 0.250.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF924c" , "WNAM minimum space >= 0.250um" )  
+    
+    sefn = SEAM.or(FNAM)        
+    WNAM.separation( sefn , 0.15.micron , euclidian ).polygons(0.001)
+            .or(WNAM.and( sefn))
+            .output("GF924d", "WNAM Min Space to SEAM, FNAM >= 0.15um") 
+                 
+    WNAM.with_area( nil , 5.88 )
+     .output( "GF924e" , "WNAM minimum area >= 5.88um2" )      
+    
+    # don't upsize the polygons to skip the abut case for separation
+    WNAM.separation( DIAM , 6.00.micron , angle_limit(80), without_touching_edges ).polygons()
+      .or(WNAM.and(DIAM)) 
+      .or(WNAM.edges().inside(DIAM.edges()).outside(ECMARKER).extended_out(0.002))  
+      .output( "GF924f" , "WNAM minimum distance from DIAM >= 6.0um" )      
+      
+    WNAM.separation( cx_all , 1.micron , euclidian ).polygons(0.001)
+            .or(WNAM.and( cx_all))
+            .output("GF924g", "WNAM Min Space to contacts >= 1.0um")
+                       
+    PhoCrys([:WNAM])
+
+    WGKOAM.and(WNAM)
+      .output( "GF802t" , "WNAM must not overlap WGKOAM" )
+
+    WGKOAM.and(BWNAMFILL)
+      .output( "GF802v" , "BWNAMFILL must not overlap WGKOAM" )      
+end
+
+# ANAM
+if GF912
+    ANAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF912a" , "ANAM minimum width >= 0.150um" )
+        
+    anam_n10 = ANAM.sized(-10.micron)
+    anam_n10.sized(10.micron, diamond_limit)
+      .output( "GF912a1" , "ANAM maximum width <= 20um" )
+          
+    ANAM.space( 0.140.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF912c" , "ANAM minimum space >= 0.140um" )  
+    
+    ANAM.with_area( nil , 0.075 )
+     .output( "GF912d" , "ANAM minimum area >= 0.075um2" )
+    
+    # don't upsize the polygons to skip the abut case for separation
+    ANAM.separation( DIAM , 6.00.micron , angle_limit(80), without_touching_edges ).polygons()
+      .or(ANAM.and(DIAM)) 
+      .or(ANAM.edges().inside(DIAM.edges()).outside(ECMARKER).extended_out(0.002))  
+      .output( "GF912e" , "ANAM minimum distance from DIAM >= 6.0um" )      
+      
+    ANAM.separation( cx_all , 1.micron , euclidian ).polygons(0.001)
+            .or(ANAM.and( cx_all))
+            .output("GF912f", "ANAM Min Space to contacts >= 1.0um")  
+            
+    PhoCrys([:ANAM])
+
+    WGKOAM.and(ANAM)
+      .output( "GF802.AN" , "ANAM must not overlap WGKOAM" )
+
+    WGKOAM.and(BANAMFILL)
+      .output( "GF802.BAN" , "BANAMFILL must not overlap WGKOAM" )                     
+end 
+ 
+# AOAM
+if GF917
+    AOAM.width( 0.150.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF917a" , "AOAM minimum width >= 0.150um" )
+      
+    aoam_n10 = AOAM.sized(-10.micron)
+    aoam_n10.sized(10.micron, diamond_limit)
+      .output( "GF917a1" , "AOAM maximum width <= 20um" )
+      
+    AOAM.space( 0.140.micron , euclidian , angle_limit( 45.degree ) )
+      .output( "GF917c" , "AOAM minimum space >= 0.140um" )  
+    
+    AOAM.with_area( nil , 0.075 )
+     .output( "GF917d" , "AOAM minimum area >= 0.075um2" )
+    
+    # don't upsize the polygons to skip the abut case for separation
+    AOAM.separation( DIAM , 6.00.micron , angle_limit(80), without_touching_edges ).polygons()
+      .or(AOAM.and(DIAM)) 
+      .or(AOAM.edges().inside(DIAM.edges()).outside(ECMARKER).extended_out(0.002)) 
+      .output( "GF917e" , "AOAM minimum distance from DIAM >= 6.0um" )
+       
+    AOAM.separation( metal_low , 1.micron , euclidian ).polygons(0.001)
+            .or(AOAM.and( metal_low))
+            .output("GF917f", "AOAM Min Space to M1AM and contacts >= 1.0um") 
+            
+    PhoCrys([:AOAM])
+
+    WGKOAM.and(AOAM)
+      .output( "GF802.AO" , "AOAM must not overlap WGKOAM" )
+
+    WGKOAM.and(BAOAMFILL)
+      .output( "GF802.BAO" , "BAOAMFILL must not overlap WGKOAM" )                
+end  
+  
+# TBAM 
+if GF963
+    TBAM.with_bbox_min( nil, 3.00.micron )
+        .or(TBAM.without_bbox_min( nil , 8.001.micron))
+        .or(TBAM.non_rectangles())
+        .output( "GF963a" , "TBAM width >= 3.000um and  <= 8.000um" )
+    
+    TBAM.with_bbox_max( nil , 8.000.micron)
+        .or(TBAM.without_bbox_max( nil , 25.001.micron))
+        .or(TBAM.non_rectangles())
+        .output( "GF963b" , "TBAM lenth >= 8.000um and <= 25.000um" )
+
+        TBAM.space( 0.500.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF963c" , "TBAM minimum space >= 0.500um" )
+
+        SEAM.enclosing( TBAM , 0.250.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( TBAM.not_inside( SEAM ).edges())
+        .output( "GF963e" , "TBAM within SEAM >= 0.250um" )
+
+        tr_den = polygon_layer
+        dens_check(tr_den, TBAM, 100.um, 0, 4, nil,  0.02)
+        tr_den.output("GF963f","TBAM maximum density <= 2% per 100um tile")
+end
+
+#===================================================================================
+
+# III-V only rules
+if GF995
+    trench_side = LTMKRSHAPE.edges.without_length(0,100.micron)
+    trench_tip = LTMKRSHAPE.edges.with_length(0,100.micron)  
+  
+    trench_side.without_angle(0)
+        .output( "GF995a" , "LTMKRSHAPE must have horizontal orientation"  )
+   
+    trench_side.space( 665.micron, projection )
+        .output( "GF995c" , "LTMKRSHAPE space >= 665um"  )
+   
+    trench_side.space( 865.micron, projection )
+        .output( "GF995d" , "LTMKRSHAPE recommended space >= 865um"  )  
+    
+    trench_tip.space( 1000.micron )
+        .output( "GF995e" , "LTMKRSHAPE tip to tip space >= 1000um"  )
+    
+    trench_side.separation( DIAM.edges , 250.00.micron , projection ).polygons(0.001)
+        .or(LTMKRSHAPE.and( DIAM))  
+        .output( "GF995g" , "LTMKRSHAPE side to DIAM distance >= 250.0um" )
+    
+    trench_tip.separation( DIAM.edges , 400.00.micron , projection ).polygons(0.001) 
+        .output( "GF995h" , "LTMKRSHAPE tip to DIAM distance >= 400.0um" )
+end
+
+#===================================================================================
+
+# sensor only rules
+
+# HMAM
+if GF832
+    HMAM.width( 1.0.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF832a" , "HMAM minimum width >= 1.0um" )
+
+    HMAM.space( 5.0.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF832c" , "HMAM minimum space >= 5.0um" )
+
+    HMAM.with_area( nil , 5.0.micron2 )
+        .output( "GF832d" , "HMAM minimum area >= 5.0um2" )
+
+    HMAM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HMAM.and( DIAM))
+        .output( "GF832h" , "HMAM space to DIAM >= 5.000um" )
+
+    HMAM.separation( TZAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HMAM.and( TZAM))
+        .output( "GF832i" , "HMAM space to TZAM >= 5.000um" )
+
+    METKOAM.and(HMAM)
+        .output( "GF803h1" , "HMAM must not overlap METKOAM" )
+        
+    METKOAM.and(BHMAMFILL)
+        .output( "GF803h4" , "BHMAMFILL must not overlap METKOAM" )
+end 
+
+# HVAM
+if GF834 
+    HVAM.without_bbox_min( 3.600.micron )
+        .or(HVAM.without_bbox_max( 3.600.micron ) )
+        .or(HVAM.non_rectangles() )
+        .output( "GF834a,b" , "HVAM exact width & length == 3.600um" )
+
+    HVAM.space( 2.400.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF834c" , "HVAM minimum space to HVAM >= 2.400um" )
+
+    HLAM.enclosing( HVAM , 1.500.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( HVAM.not_inside( HLAM ).edges())
+        .output( "GF834d" ," HVAM inside HLAM >= 1.500um" )
+
+    HMAM.enclosing( HVAM , 1.000.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( HVAM.not_inside( HMAM ).edges())
+        .output( "GF834e" ," HVAM inside HMAM >= 1.000um" )
+
+    HVAM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HVAM.and( DIAM))
+        .output( "GF834h" , "HVAM space to DIAM >= 5.000um" )
+
+    HVAM.separation( TZAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HVAM.and( TZAM))
+        .output( "GF834i" , "HVAM space to TZAM >= 5.000um" )
+
+    METKOAM.and(HVAM)
+        .output( "GF803h2" , "HVAM must not overlap METKOAM" )
+end 
+
+# HVAM GDP4 and Thick SiN v2.0
+if GF834gdp4 
+    HVAM.without_bbox_min( 0.400.micron )
+        .or(HVAM.without_bbox_max( 0.400.micron ) )
+        .or(HVAM.non_rectangles() )
+        .output( "GF834a,b" , "HVAM exact width & length == 0.400um" )
+        
+    HVAM.space( 0.400.micron , euclidian , angle_limit( 85.degree ))
+        .output( "GF834c" , "HVAM minimum space to HVAM >= 0.400um" )
+
+    HLAM.enclosing( HVAM , 0.080.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( HVAM.not_inside( HLAM ).edges())
+        .output( "GF834d" ," HVAM inside HLAM >= 0.080um" )
+
+    HMAM.enclosing( HVAM , 0.080.micron, angle_limit( 45.degree ) ).first_edges()
+        .or( HVAM.not_inside( HMAM ).edges())
+        .output( "GF834e" ," HVAM inside HMAM >= 0.0800um" )
+
+    HVAM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HVAM.and( DIAM))
+        .output( "GF834h" , "HVAM space to DIAM >= 5.000um" )
+
+    METKOAM.and(HVAM)
+        .output( "GF803h2" , "HVAM must not overlap METKOAM" )
+end 
+
+# HLAM
+if GF836
+    HLAM.width( 1.5.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF836a" , "HLAM minimum width >= 1.5um" )
+
+    HLAM.space( 1.5.micron , euclidian , angle_limit( 45.degree ))
+        .output( "GF836c" , "HLAM minimum space >= 1.5um" )
+
+    HLAM.with_area( nil , 4.0.micron2 )
+        .output( "GF836d" , "HLAM minimum area >= 4.0um2" )
+
+    HLAM.separation( DIAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HLAM.and( DIAM))
+        .output( "GF836h" , "HLAM space to DIAM >= 5.000um" )
+
+    HLAM.separation( TZAM , 5.00.micron , euclidian ).polygons(0.001)
+        .or(HLAM.and( TZAM))
+        .output( "GF836i" , "HLAM space to TZAM >= 5.000um" )
+
+    METKOAM.and(HLAM)
+        .output( "GF803h3" , "HLAM must not overlap METKOAM" )
+
+    METKOAM.and(BHLAMFILL)
+        .output( "GF803h5" , "BHLAMFILL must not overlap METKOAM" )
+
+    METKOAM.and(BHLAMCHE)
+        .output( "GF803h6" , "BHLAMCHE must not overlap METKOAM" )
+end
+ 
+#disable tiling
+flat
+

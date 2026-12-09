@@ -1,0 +1,282 @@
+#This deck is provided under the terms of the
+#TECHNICAL DATA USE AGREEMENT
+#For RF SUNY/AIM Photonics Technologies
+#© 2023 RF SUNY/AIM Photonics
+
+#Rule selector, set the corresponding rule switch to false if you want to turn it off
+GRIDSIZE = true;
+GFsteps = true;
+OddPolygon_check = true;
+GFbsc = false;
+GFactives = false;
+
+#REAM
+GF702 = false;
+
+#SEAM
+GF709 = false;
+
+#M1AM
+GF710 = false;
+
+#V1AM
+GF715 = false;
+
+#TRAM
+GF718 = false;
+
+#ESAM
+GF720 = false;
+
+#CAAM
+GF721 = false;
+
+#CBAM
+GF722 = false;
+
+#M2AM
+GF725 = false;
+
+#DIAM
+GF726 = false;
+
+#FNAM
+GF733 = false;
+GF733gdp4 = false;
+
+# ThickSiN 2p0 ZNAM rules (enabled only by its entry deck)
+GF919 = false;
+
+#SNAM
+GF735 = false;
+
+#TZAM
+GF737 = false;
+
+#LTAM
+GF745 = false;
+
+#VAAM
+GF771 = false;
+
+#NGAM
+GF776 = false;
+
+#MLAM
+GF780 = false;
+
+#NDAM
+GF791 = false;
+
+#NNAM
+GF792 = false;
+
+#NNNAM
+GF793 = false;
+
+#PDAM
+GF794 = false;
+
+#PPAM
+GF795 = false;
+
+#PPPAM
+GF796 = false;
+
+#NZAM
+GF798 = false;
+
+#PZAM
+GF797 = false;
+
+#MZAM
+GF799 = false;
+
+#NXAM
+GF712 = false;
+
+#PXAM
+GF714 = false;
+
+#M1AA
+GF810 = false;
+
+#V1AA
+GF815 = false;
+
+#M2AA
+GF820 = false;
+
+#TNAM
+GF738 = false;
+
+#VBAA
+GF873 = false;
+
+#TSVA
+GF800 = false;
+
+#RDLA
+GF840 = false;
+
+#PABA
+GF870 = false;
+
+#MOVM
+GF761 = false;
+
+#HOVM
+GF762 = false;
+
+#BMAM
+GF765 = false;
+
+#VAFA
+GF769 = false;
+
+#MLFA
+GF770 = false;
+
+#DIAA
+GF853 = false;
+
+#PABM
+GF768 = false;
+
+#RYAM
+GF760 = false;
+
+#PNAM
+GF922 = false;
+
+#WNAM
+GF924 = false;
+
+#ANAM
+GF912 = false;
+
+#AOAM
+GF917 = false;
+
+#N0AI
+GF926 = false;
+
+#N1AI
+GF944 = false;
+
+#N2AA
+GF945 = false;
+
+#N3AI
+GF946 = false;
+
+#N4AI
+GF947 = false;
+
+#N5AI
+GF948 = false;
+
+#P0AI
+GF925 = false;
+
+#P1AI
+GF940 = false;
+
+#P2AI
+GF941 = false;
+
+#P3AI
+GF942 = false;
+
+#P4AI
+GF943 = false;
+
+#P5AI
+GF949 = false;
+
+#TBAM
+GF963 = false;
+
+#PAAM
+GF779 = false;
+
+#TCAM
+GF741 = false;
+
+#TPAM
+GF740 = false;
+
+#TEAM
+GF790 = false;
+
+#TUAM
+GF777 = false;
+
+#TDAM
+GF743 = false;
+
+#ITAM
+GF1020 = false;
+
+#CN1
+GF822 = false;
+
+#CN2
+GF824 = false;
+
+#CN3
+GF826 = false;
+
+#NRAM
+GF896 = false;
+
+#N1CD
+GF891 = false;
+
+#N2CD
+GF892 = false;
+
+#P1CD
+GF894 = false;
+
+#P2CD
+GF895 = false;
+
+#NLAM
+GF876 = false;
+
+#PLAM
+GF875 = false;
+
+#V2AM
+GF902 = false;
+
+#M3AM
+GF903 = false;
+
+#V3AM
+GF1022 = false;
+
+#M4AM
+GF1021 = false;
+
+#V4AM
+GF1029 = false;
+
+#M5AM
+GF1028 = false;
+
+#LTMKRSHAPE
+GF995 = false;
+
+#HMAM
+GF832 = false;
+
+#HVAM
+GF834 = false;
+
+#HVAM GDP4 and Thick SiN v2.0
+GF834gdp4 = false;
+
+#HLAM
+GF836 = false;

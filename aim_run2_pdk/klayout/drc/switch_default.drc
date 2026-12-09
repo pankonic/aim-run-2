@@ -1,0 +1,12 @@
+# Set all switches to false
+active = false;
+passive = false;
+laser = false;
+activeInterposer= false;
+sensor = false;
+quantum = false;
+bsc = false;
+electronics = false;
+lowloss = false;
+thickSiN = false;
+

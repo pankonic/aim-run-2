@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>DRC_AIM_ThickSiN_PIC_2p0</description>
+ <version/>
+ <category>drc</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut/>
+ <show-in-menu>true</show-in-menu>
+ <group-name>drc_scripts</group-name>
+ <menu-path>tools_menu.drc.end</menu-path>
+ <interpreter>dsl</interpreter>
+ <dsl-interpreter-name>drc-dsl-xml</dsl-interpreter-name>
+ <text>#This deck is provided under the terms of the
+#TECHNICAL DATA USE AGREEMENT
+#For RF SUNY/AIM Photonics Technologies
+#© 2023 RF SUNY/AIM Photonics
+
+#DRC SCRIPT to check AIM PHOTONICS Nitride Only PIC RULES
+# V1.1  10/10/2023
+#WARNING: This deck is not official sign off deck.
+
+#Switches for DRC run options
+hierarchical_run = false;
+use_tiles =false;
+tile_size = 1.0.mm
+tile_boder_size = 10.um
+threadsNo = 4
+
+# Switches to select group of rules
+# %include switch_default.drc
+sensor = true;
+bsc = true;
+thickSiN = true;
+
+#Do not change anything below
+include_file = File.join(File.dirname(__FILE__), "rule_selector.drc")
+instance_eval(File.read(include_file), include_file)
+
+#GFbsc = true;
+
+#ZNAM (ThickSiN 2p0)
+GF919 = true;
+#SNAM
+GF735 = true;
+
+#DIAM
+GF726 = true;
+#TCAM
+GF741 = true;
+#GFactive
+GFactives = true;
+
+#HMAM
+GF832 = true;
+#HVAM (shared with GDP4)
+GF834gdp4 = true;
+#HLAM
+GF836 = true;
+#PAAM
+GF779 = true;
+
+include_file = File.join(File.dirname(__FILE__), "DRC_AIM_DECK.drc")
+instance_eval(File.read(include_file), include_file)
+</text>
+</klayout-macro>
