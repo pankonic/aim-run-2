@@ -1,0 +1,464 @@
+{
+ "name": "AIM_RUN_2",
+ "rows": [
+  {
+   "family": "torres_dev1",
+   "n": 5,
+   "row": "1",
+   "y_range_um": [
+    126.1,
+    1696.0
+   ],
+   "slots_per_side": 10,
+   "longest_route_um": 4721,
+   "pitch_um": 1524.0
+  },
+  {
+   "family": "torres_dev2",
+   "n": 4,
+   "row": "2",
+   "y_range_um": [
+    1741.3,
+    3093.0
+   ],
+   "slots_per_side": 8,
+   "longest_route_um": 5535,
+   "pitch_um": 889.0
+  },
+  {
+   "family": "zhu_dev2",
+   "n": 4,
+   "row": "3",
+   "y_range_um": [
+    3054.1,
+    4109.0
+   ],
+   "slots_per_side": 8,
+   "longest_route_um": 4821,
+   "pitch_um": 1143.0
+  },
+  {
+   "family": "zhu_dev3",
+   "n": 4,
+   "row": "4",
+   "y_range_um": [
+    4197.1,
+    5252.0
+   ],
+   "slots_per_side": 8,
+   "longest_route_um": 4832,
+   "pitch_um": 1270.0
+  }
+ ],
+ "test_rows": [
+  {
+   "kind": "rings",
+   "count": 5,
+   "row": "1",
+   "y_range_um": [
+    5333.1,
+    6314.4
+   ],
+   "slots_per_side": 5
+  },
+  {
+   "kind": "rings",
+   "count": 5,
+   "row": "2",
+   "y_range_um": [
+    6349.1,
+    7232.9
+   ],
+   "slots_per_side": 5
+  },
+  {
+   "kind": "lines",
+   "count": 6,
+   "row": "3",
+   "y_range_um": [
+    7365.1,
+    8046.0
+   ],
+   "slots_per_side": 6
+  }
+ ],
+ "placed_per_family": {
+  "torres_dev1": 5,
+  "torres_dev2": 4,
+  "zhu_dev2": 4,
+  "zhu_dev3": 4
+ },
+ "skipped_slots": {
+  "left": 10,
+  "right": 13
+ },
+ "bends": {
+  "routes": 88,
+  "max": 4,
+  "mean": 3.25,
+  "two_or_fewer": 33,
+  "more_than_two": [
+   {
+    "label": "1Bii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Bi",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Cii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Ci",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Di",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Dii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Ci",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Cii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "1Bii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Bii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Bi",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Cii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Ci",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Dii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Di",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Ci",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Cii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Bi",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Bii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Ai",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "2Aii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Bi",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Bii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Ci",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Cii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Dii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Cii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Ci",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Bii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Bi",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Aii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "3Ai",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Bi",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Bii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Ci",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Cii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Dii",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Cii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Ci",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Bii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Bi",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Aii",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "4Ai",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T1B",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T1C",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T1D",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T1E",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T1D",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T1C",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T2B",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T2C",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T2D",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T2E",
+    "side": "left",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T2D",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   },
+   {
+    "label": "T2C",
+    "side": "right",
+    "bends": 4,
+    "reason": "the slot lies below the lane (the lane has to clear the device bodies), so the route descends near the facet: four bends"
+   }
+  ]
+ },
+ "slots_per_side": 50,
+ "check": {
+  "parts": 94,
+  "text_parts": 356,
+  "frame": {
+   "frame_present": true,
+   "frame_matches_foundry_file": true,
+   "tips_in_frame": 100,
+   "tip_depth_um": [
+    10.0,
+    10.0
+   ],
+   "content_bbox_um": [
+    -10.0,
+    126.1,
+    6010.0,
+    8046.0
+   ],
+   "violations": []
+  },
+  "parts_expected": 94,
+  "space_violations": 0,
+  "probe_keepout_violations": 0,
+  "bbox_um": [
+   -10.0,
+   126.1,
+   6010.0,
+   8046.0
+  ],
+  "text_parts_expected": 356
+ }
+}

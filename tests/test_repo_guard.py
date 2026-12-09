@@ -1,5 +1,6 @@
 import re
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -26,6 +27,7 @@ FORBIDDEN = {
     ".pptx",
 }
 ABS_PATH_MARKERS = ("D:\\", "D:/", "C:\\Users", "C:/Users")
+LOCAL_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]|[\\/]Users[\\/]|AppData|OneDrive")
 
 
 def _tracked() -> list[str]:
@@ -39,12 +41,47 @@ def _tracked() -> list[str]:
 
 
 def test_no_forbidden_extensions():
-    bad = [p for p in _tracked() if any(p.lower().endswith(e) for e in FORBIDDEN)]
+    """Generated outputs under out/ are tracked; these extensions stay forbidden everywhere else."""
+    bad = [
+        p
+        for p in _tracked()
+        if not p.startswith(("out/", EXAMPLE_IMAGES))
+        and any(p.lower().endswith(e) for e in FORBIDDEN)
+    ]
     assert not bad, bad
 
 
 def test_no_forbidden_names():
-    bad = [p for p in _tracked() if p.startswith((".local/", "out/")) or p == "config.local.toml"]
+    bad = [p for p in _tracked() if p.startswith(".local/") or p == "config.local.toml"]
+    assert not bad, bad
+
+
+EXAMPLE_IMAGES = "docs/example layout/"  # the one folder where images are allowed
+PDK_ORIGINALS = (
+    "DRC_AIM_",
+    "frame_50mm2",
+    "AIM_ThickSiN_PDK",
+    "SiN_PIC_Frame",
+    "rule_selector",
+    "switch_default",
+    "export_for_fabrication",
+)
+
+
+def test_no_pdk_original_is_tracked():
+    """Deck, frame file, layer properties, technology file and macros stay outside Git (generated dies are not originals)."""
+    bad = [
+        p
+        for p in _tracked()
+        if p.startswith(".local/")
+        or (Path(p).suffix.lower() in {".drc", ".lydrc", ".lyp", ".lyt", ".lym"})
+        or (
+            not p.startswith(("out/", "docs/", "tests/"))
+            and any(k in Path(p).name for k in PDK_ORIGINALS)
+        )
+        or Path(p).name
+        in {"frame_50mm2.gds", "DRC_AIM_DECK.drc", "rule_selector.drc", "switch_default.drc"}
+    ]
     assert not bad, bad
 
 
@@ -58,6 +95,28 @@ def test_no_absolute_local_paths():
         except (UnicodeDecodeError, OSError):
             continue
         if any(m in text for m in ABS_PATH_MARKERS):
+            hits.append(p)
+    assert not hits, hits
+
+
+def test_local_path_pattern_catches_samples():
+    assert LOCAL_PATH.search("script='C:\\Users\\x\\run.drc'")
+    assert LOCAL_PATH.search("see D:/work/file")
+    assert LOCAL_PATH.search("/home/Users/x") and LOCAL_PATH.search("AppData")
+    assert not LOCAL_PATH.search("http://example.org and drc: deck='x.lydrc'")
+
+
+def test_no_tracked_text_file_holds_a_local_path():
+    """Every tracked text file, out/ included, is free of drive-letter paths, user folders, AppData and OneDrive."""
+    hits = []
+    for p in _tracked():
+        if p.endswith(("uv.lock", "test_repo_guard.py")):
+            continue
+        try:
+            text = (REPO_ROOT / p).read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        if LOCAL_PATH.search(text):
             hits.append(p)
     assert not hits, hits
 

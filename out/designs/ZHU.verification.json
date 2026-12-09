@@ -1,0 +1,39 @@
+{
+ "die": "ZHU",
+ "frame_check": {
+  "frame_present": true,
+  "frame_matches_foundry_file": true,
+  "tips_in_frame": 100,
+  "tip_depth_um": [
+   10.0,
+   10.0
+  ],
+  "content_bbox_um": [
+   -10.0,
+   133.1,
+   6010.0,
+   7157.0
+  ],
+  "violations": []
+ },
+ "printed_labels": {
+  "couplers": 100,
+  "without_printed_text": [],
+  "unique_per_facet": true,
+  "distinct_labels": 50
+ },
+ "sha256": "fbf067fa22dba82e3d354474afbd38523329ee6476bacbfd937cfff78b19345a",
+ "bytes": 8704024,
+ "deck_categories": 106,
+ "deck_markers": {},
+ "recommended_space_markers": 0,
+ "other_markers": {},
+ "labels_in_gds": 100,
+ "labels_in_manifest": 100,
+ "labels_agree": true,
+ "labels_unique_per_side": true,
+ "couplers_per_side": {
+  "left": 50,
+  "right": 50
+ }
+}

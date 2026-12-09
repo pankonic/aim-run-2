@@ -1,0 +1,39 @@
+{
+ "die": "VICTOR_TORRES",
+ "frame_check": {
+  "frame_present": true,
+  "frame_matches_foundry_file": true,
+  "tips_in_frame": 90,
+  "tip_depth_um": [
+   10.0,
+   10.0
+  ],
+  "content_bbox_um": [
+   -10.0,
+   126.1,
+   6010.0,
+   8173.0
+  ],
+  "violations": []
+ },
+ "printed_labels": {
+  "couplers": 90,
+  "without_printed_text": [],
+  "unique_per_facet": true,
+  "distinct_labels": 45
+ },
+ "sha256": "d07e3177fd821d8f0f322c08fc1f58a42d017cc8ed4af9b32871991290bb7180",
+ "bytes": 8955600,
+ "deck_categories": 106,
+ "deck_markers": {},
+ "recommended_space_markers": 0,
+ "other_markers": {},
+ "labels_in_gds": 90,
+ "labels_in_manifest": 90,
+ "labels_agree": true,
+ "labels_unique_per_side": true,
+ "couplers_per_side": {
+  "left": 45,
+  "right": 45
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "ring_23": {
+  "count": 990,
+  "max_um": 1.1152600593583541,
+  "vertices": 5384
+ },
+ "racetrack_23": {
+  "count": 960,
+  "max_um": 1.3414395252861766,
+  "vertices": 3986
+ },
+ "ring_87": {
+  "count": 3142,
+  "max_um": 1.4052956984207978,
+  "vertices": 14178
+ },
+ "ring_230": {
+  "count": 7751,
+  "max_um": 2.8890214606333315,
+  "vertices": 37610
+ },
+ "heater_23": {
+  "count": 720,
+  "max_um": 0.8422143432642314,
+  "vertices": 3315
+ },
+ "heater_87": {
+  "count": 2579,
+  "max_um": 1.393052762819843,
+  "vertices": 12122
+ },
+ "bend_euler": {
+  "count": 386,
+  "max_um": 0.5883026432033085,
+  "vertices": 5022
+ },
+ "bend_circular": {
+  "count": 306,
+  "max_um": 0.872974226423668,
+  "vertices": 1676
+ },
+ "bend_s": {
+  "count": 360,
+  "max_um": 0.8593980451455538,
+  "vertices": 2872
+ }
+}

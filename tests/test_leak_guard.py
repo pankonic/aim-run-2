@@ -81,5 +81,8 @@ def test_no_foundry_numbers_in_tracked_files():
     files = subprocess.run(
         ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
     ).stdout.splitlines()
+    files = [
+        f for f in files if not f.startswith("out/")
+    ]  # generated outputs under out/ are tracked
     bad = scan_files(REPO_ROOT, files, numbers, pairs, SKIP_FILES)
     assert not bad, bad

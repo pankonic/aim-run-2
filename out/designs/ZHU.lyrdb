@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>AIM PIC DRC RESULTS</description>
+ <original-file/>
+ <generator>drc: deck='DRC_AIM_ThickSiN_PIC.lydrc'</generator>
+ <top-cell>ZHU</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>GRIDSIZE.919/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GRIDSIZE.779/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GRIDSIZE.832/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GRIDSIZE.834/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GRIDSIZE.836/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GRIDSIZE.980/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GRIDSIZE.726/727</name>
+   <description>1nm design grid</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_REAM</name>
+   <description>stair-steps on waveguide level REAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_RYAM</name>
+   <description>stair-steps on waveguide level RYAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_SEAM</name>
+   <description>stair-steps on waveguide level SEAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_FNAM</name>
+   <description>stair-steps on waveguide level FNAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_ZNAM</name>
+   <description>stair-steps on waveguide level ZNAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_SNAM</name>
+   <description>stair-steps on waveguide level SNAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_PNAM</name>
+   <description>stair-steps on waveguide level PNAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_WNAM</name>
+   <description>stair-steps on waveguide level WNAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_CN1</name>
+   <description>stair-steps on waveguide level CN1</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_CN2</name>
+   <description>stair-steps on waveguide level CN2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_CN3</name>
+   <description>stair-steps on waveguide level CN3</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_NRAM</name>
+   <description>stair-steps on waveguide level NRAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_AOAM</name>
+   <description>stair-steps on waveguide level AOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFsteps_ANAM</name>
+   <description>stair-steps on waveguide level ANAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_919/727</name>
+   <description>Self-intersecting polygons on level 919/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_779/727</name>
+   <description>Self-intersecting polygons on level 779/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_832/727</name>
+   <description>Self-intersecting polygons on level 832/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_834/727</name>
+   <description>Self-intersecting polygons on level 834/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_836/727</name>
+   <description>Self-intersecting polygons on level 836/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_980/727</name>
+   <description>Self-intersecting polygons on level 980/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>OddPolygon_726/727</name>
+   <description>Self-intersecting polygons on level 726/727</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF919a</name>
+   <description>ZNAM minimum width &gt;= 0.150um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF919c</name>
+   <description>ZNAM minimum space &gt;= 0.200um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF919cr</name>
+   <description>ZNAM recommended minimum space &gt;= 0.400um; advised to avoid gap fill issues</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF802.ZN</name>
+   <description>ZNAM must not overlap WGKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF802.bZNf</name>
+   <description>BZNAMFILL must not overlap WGKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF991a.ZNAM</name>
+   <description>Photonic crystal structure must be covered by MkrPhoCrys.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF991b.ZNAM</name>
+   <description>MkrPhoCrys must be within the hull of waveguide layers</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF735a</name>
+   <description>SNAM minimum width &gt;= 0.150um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF735c</name>
+   <description>SNAM minimum space &gt;= 0.100um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF802j</name>
+   <description>SNAM must not overlap WGKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF802m</name>
+   <description>BSNAMFILL must not overlap WGKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF991a.SNAM</name>
+   <description>Photonic crystal structure must be covered by MkrPhoCrys.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF991b.SNAM</name>
+   <description>MkrPhoCrys must be within the hull of waveguide layers</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF726a</name>
+   <description>DIAM minimum width &gt;= 100um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF726b</name>
+   <description>DIAM minimum length &gt;= 1000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF726c</name>
+   <description>DIAM minimum space &gt;= 1000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF726e</name>
+   <description>SiN WG overlap of DI must be 5 - 15um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF741a</name>
+   <description>TCAM width =20um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF741b</name>
+   <description>TCAM lenth &gt;= 75.000um and &lt;= 1000.000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF741c</name>
+   <description>TCAM minimum space &gt;= 25um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF741d</name>
+   <description>TCAM to SEAM &gt;= 6um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF741e</name>
+   <description>TCAM must Overlap DIAM = 5.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF779a</name>
+   <description> PAAM min width&gt;= 40um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF779c</name>
+   <description>PAAM minimum space to PAAM &gt;= 25.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF779d</name>
+   <description>PAAM min area &gt;= 1600um2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF779e</name>
+   <description>PAAM within HLAM &gt;= 4.5um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF779.PAD</name>
+   <description>PAD must have PAAM opening</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_CAAM</name>
+   <description>None sensor level CAAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_CBAM</name>
+   <description>None sensor level CBAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_M1AM</name>
+   <description>None sensor level M1AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_V1AM</name>
+   <description>None sensor level V1AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_M2AM</name>
+   <description>None sensor level M2AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_VAAM</name>
+   <description>None sensor level VAAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_MLAM</name>
+   <description>None sensor level MLAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_V2AM</name>
+   <description>None sensor level V2AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_M3AM</name>
+   <description>None sensor level M3AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_V3AM</name>
+   <description>None sensor level V3AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_M4AM</name>
+   <description>None sensor level M4AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_V4AM</name>
+   <description>None sensor level V4AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_M5AM</name>
+   <description>None sensor level M5AM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_NGAM</name>
+   <description>None sensor level NGAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_PDAM</name>
+   <description>None sensor level PDAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_PPAM</name>
+   <description>None sensor level PPAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_PPPAM</name>
+   <description>None sensor level PPPAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_NDAM</name>
+   <description>None sensor level NDAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_NNAM</name>
+   <description>None sensor level NNAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_NNNAM</name>
+   <description>None sensor level NNNAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_NZAM</name>
+   <description>None sensor level NZAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_PZAM</name>
+   <description>None sensor level PZAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_MZAM</name>
+   <description>None sensor level MZAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_NXAM</name>
+   <description>None sensor level NXAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_PXAM</name>
+   <description>None sensor level PXAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_ZLAM</name>
+   <description>None sensor level ZLAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_TRAM</name>
+   <description>None sensor level TRAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_ESAM</name>
+   <description>None sensor level ESAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_SEAM</name>
+   <description>None sensor level SEAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name> GFactives_REAM</name>
+   <description>None sensor level REAM is used</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF832a</name>
+   <description>HMAM minimum width &gt;= 1.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF832c</name>
+   <description>HMAM minimum space &gt;= 5.0um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF832d</name>
+   <description>HMAM minimum area &gt;= 5.0um2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF832h</name>
+   <description>HMAM space to DIAM &gt;= 5.000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF832i</name>
+   <description>HMAM space to TZAM &gt;= 5.000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF803h1</name>
+   <description>HMAM must not overlap METKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF803h4</name>
+   <description>BHMAMFILL must not overlap METKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF834a,b</name>
+   <description>HVAM exact width &amp; length == 0.400um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF834c</name>
+   <description>HVAM minimum space to HVAM &gt;= 0.400um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF834d</name>
+   <description> HVAM inside HLAM &gt;= 0.080um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF834e</name>
+   <description> HVAM inside HMAM &gt;= 0.0800um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF834h</name>
+   <description>HVAM space to DIAM &gt;= 5.000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF803h2</name>
+   <description>HVAM must not overlap METKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF836a</name>
+   <description>HLAM minimum width &gt;= 1.5um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF836c</name>
+   <description>HLAM minimum space &gt;= 1.5um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF836d</name>
+   <description>HLAM minimum area &gt;= 4.0um2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF836h</name>
+   <description>HLAM space to DIAM &gt;= 5.000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF836i</name>
+   <description>HLAM space to TZAM &gt;= 5.000um</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF803h3</name>
+   <description>HLAM must not overlap METKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF803h5</name>
+   <description>BHLAMFILL must not overlap METKOAM</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GF803h6</name>
+   <description>BHLAMCHE must not overlap METKOAM</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>ZHU</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+ </items>
+</report-database>

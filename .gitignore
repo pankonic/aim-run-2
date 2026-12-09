@@ -1,5 +1,4 @@
 # Confidential / local (ADR-0002 rule 4)
-out/
 .local/
 config.local.toml
 .env*
@@ -37,3 +36,7 @@ dist/
 .vscode/
 .claude/settings.local.json
 scripts/
+# Generated outputs are tracked (ADR-0013); the type patterns above still apply everywhere else.
+!out/**
+# Owner example images (style reference), one folder only.
+!docs/example layout/*.png

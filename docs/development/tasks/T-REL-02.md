@@ -2,7 +2,7 @@
 
 - Milestone: after M09 (project close)
 - Assignee: ENGINEERING
-- Status: CANCELLED 2026-12-08 by the owner (verbatim, answering whether the AIM names in the code may be shared): "cancel the zip". No archive written, nothing copied to OneDrive. Reopen only on a new owner request.
+- Status: CANCELLED 2026-12-08 by the owner (verbatim, answering whether the AIM names in the code may be shared): "cancel the zip". No archive written, nothing copied to the cloud folder. Reopen only on a new owner request.
 - Owner directive (verbatim): "after this whole project is done, do the git archive"
 
 ## Scope
@@ -19,7 +19,7 @@ git archive -o ../aim-run-2-code.zip HEAD layout designs aim_run2_pdk main.py py
 1. Leak guard and real-value scan clean on the final commit (ADVISOR review).
 2. List the archive contents (`tar -tf` / zip listing) and confirm that no excluded path appears.
 3. Owner confirms that the AIM agreement permits sharing the AIM layer names and file-name references that remain in the code.
-4. The archive is written outside the repository and never committed. Owner directive 2026-12-08 (verbatim quote kept locally, as it names a personal folder): save the zip to the Documents folder inside the owner's OneDrive and confirm the sync. It is copied to the owner's OneDrive Documents folder (the owner authorizes the OneDrive cloud sync of this code-only archive). After copying, the session checks that the OneDrive client is running and reports the file's sync state. It does not change OneDrive settings. The owner sends it to others.
+4. The archive is written outside the repository and never committed. Owner directive 2026-12-08 (verbatim quote kept locally, as it names a personal folder): save the zip to the Documents folder of the owner's cloud-synced storage and confirm the sync (the owner authorizes the cloud sync of this code-only archive). After copying, the session checks that the sync client is running and reports the file's sync state. It does not change sync settings. The owner sends it to others.
 
 Addition 2026-12-08: once `analysis/` exists (T-M08-E2), it is added to the archive list as part
 of "the python code needed to create all of this".

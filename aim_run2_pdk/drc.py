@@ -5,6 +5,7 @@ No deck text or rule value lives here. The wrapper only (a) sets the input layou
 local PDK folder and are never modified. Results are an initial check only: the foundry runs its own golden deck.
 """
 
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -57,7 +58,19 @@ def run_deck(
         )  # fmt: skip
     if r.returncode != 0 or not report.is_file():
         raise RuntimeError(f"DRC run failed (exit {r.returncode}): {r.stderr[-400:]}")
+    strip_local_paths(report, deck_path(pdk_root).name)
     return read_markers(report)
+
+
+GENERATOR = re.compile(r"<generator>.*?</generator>", re.DOTALL)
+
+
+def strip_local_paths(report: str | Path, deck_name: str) -> None:
+    """Replace the report's generator line (it holds the absolute path of a temporary script) with the deck file name."""
+    p = Path(report)
+    text = p.read_text(encoding="utf-8")
+    new = GENERATOR.sub(f"<generator>drc: deck='{deck_name}'</generator>", text, count=1)
+    p.write_text(new, encoding="utf-8", newline="")
 
 
 def read_markers(report: str | Path) -> dict[str, int]:

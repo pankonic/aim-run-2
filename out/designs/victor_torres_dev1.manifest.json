@@ -1,0 +1,999 @@
+{
+ "device": "victor_torres_dev1",
+ "ports": [
+  {
+   "label": "",
+   "side": "L",
+   "bus": "i",
+   "port": "o_L_i",
+   "port_role": "",
+   "x_um": -598.16,
+   "y_um": -229.475,
+   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "family": "victor_torres",
+   "variant": "dev1",
+   "bus_role": "common bus: couples the main and the auxiliary ring",
+   "coupled_rings": [
+    "main",
+    "aux"
+   ],
+   "geometry_sha256": {
+    "wg": "5011026604ab69c87422bd65dd2c5af4a9649577f21f545dd3d1c268d1c8a5c5",
+    "heater": "c929fae34ae79a0d5a7757b83f53705f13a1ea5f0ee36de79b2f9f7567a28992",
+    "via": "d8135b71558cf9ce1bd7f0167c1ea3e9f03f48cec0651535405122452c40b208",
+    "line": "0ac9b42d9e5dd5b0a1878aa3dc475562d085dd9bed05c477927da022aef8acbd",
+    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "parameters": {
+    "device": {
+     "name": {
+      "value": "Device 1, main FSR about 100 GHz (owner target regime)",
+      "label": "published device name, H Methods PDF p9"
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": "published: H Methods PDF p9"
+     },
+     "main_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "gap_ring_ring": {
+      "value": 0.45,
+      "label": "published: H Methods PDF p9, reference value of the row sweep"
+     },
+     "gap_main_bus": {
+      "value": 0.415,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "gap_aux_bus": {
+      "value": 0.825,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "bus_width": {
+      "value": 1.8,
+      "label": "simulated: bus width of the coupling runs, equal to the ring width"
+     },
+     "second_bus": {
+      "value": true,
+      "label": "owner: a bus for each ring; bus i couples both rings, bus ii the main ring only"
+     },
+     "gap_second_bus": {
+      "value": 0.415,
+      "label": "simulated: same Qe as the main bus (symmetric drop), design choice"
+     },
+     "second_bus_width": {
+      "value": null,
+      "label": "same as bus_width"
+     },
+     "heater_main": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_aux": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_offsets": {
+      "value": null,
+      "label": "computed from the heater-metal minimum space"
+     },
+     "fan_out": {
+      "value": true,
+      "label": ""
+     },
+     "heater_lead_direction_main": {
+      "value": "up",
+      "label": "assumed"
+     },
+     "heater_lead_direction_aux": {
+      "value": "down",
+      "label": "assumed"
+     },
+     "couplers": {
+      "value": true,
+      "label": "owner: facet couplers"
+     },
+     "label_prefix": {
+      "value": "",
+      "label": "assumed: no labels until the device is placed on a die"
+     }
+    },
+    "ring_ring_sweep": {
+     "spacing_um": {
+      "value": [
+       0.425,
+       0.45,
+       0.475,
+       0.5
+      ],
+      "label": "generated: published reference in the middle, points below the smallest allowed gap dropped"
+     },
+     "predicted_j_over_2pi_ghz": {
+      "value": [
+       1.8498453989455446,
+       1.642,
+       1.4576515358617095,
+       1.294
+      ],
+      "label": "simulated: interpolated FEM table"
+     },
+     "published_measured_shift_ghz": {
+      "value": 0.735,
+      "label": "published: H Methods PDF p9"
+     }
+    },
+    "published": {
+     "source": {
+      "value": "H Methods PDF p9, FSRs H p995",
+      "label": ""
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": ""
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": ""
+     },
+     "gaps_ring_ring_main_bus_aux_bus": {
+      "value": [
+       0.45,
+       0.3,
+       0.67
+      ],
+      "label": ""
+     },
+     "fsr_main_aux_ghz": {
+      "value": [
+       99.79,
+       967.0
+      ],
+      "label": ""
+     }
+    },
+    "bus": {
+     "overhang": {
+      "value": 50.0,
+      "label": "assumed"
+     },
+     "headroom": {
+      "value": 8.0,
+      "label": "assumed"
+     }
+    },
+    "heater": {
+     "via_array": {
+      "value": [
+       4,
+       4
+      ],
+      "label": "assumed"
+     },
+     "pad_clearance": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "lead_margin": {
+      "value": 6.0,
+      "label": "assumed"
+     },
+     "pad_standoff": {
+      "value": 12.0,
+      "label": "assumed"
+     },
+     "max_opening_deg": {
+      "value": 90.0,
+      "label": "assumed"
+     },
+     "heater_width": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_size": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_pitch": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     }
+    },
+    "coupler": {
+     "tip_width": {
+      "value": 0.2,
+      "label": "owner"
+     },
+     "length": {
+      "value": 300.0,
+      "label": "owner"
+     },
+     "access_length": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "facet_overlap": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "dicing_margin": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "label_offset": {
+      "value": 15.0,
+      "label": "assumed"
+     }
+    },
+    "crossing": {
+     "bridge_clearance": {
+      "value": 10.0,
+      "label": "assumed, heater height unknown"
+     },
+     "coupling_margin": {
+      "value": 5.0,
+      "label": "assumed"
+     },
+     "straight_extra": {
+      "value": 3.0,
+      "label": "assumed"
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "side": "R",
+   "bus": "i",
+   "port": "o_R_i",
+   "port_role": "",
+   "x_um": 598.16,
+   "y_um": -229.475,
+   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "family": "victor_torres",
+   "variant": "dev1",
+   "bus_role": "common bus: couples the main and the auxiliary ring",
+   "coupled_rings": [
+    "main",
+    "aux"
+   ],
+   "geometry_sha256": {
+    "wg": "5011026604ab69c87422bd65dd2c5af4a9649577f21f545dd3d1c268d1c8a5c5",
+    "heater": "c929fae34ae79a0d5a7757b83f53705f13a1ea5f0ee36de79b2f9f7567a28992",
+    "via": "d8135b71558cf9ce1bd7f0167c1ea3e9f03f48cec0651535405122452c40b208",
+    "line": "0ac9b42d9e5dd5b0a1878aa3dc475562d085dd9bed05c477927da022aef8acbd",
+    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "parameters": {
+    "device": {
+     "name": {
+      "value": "Device 1, main FSR about 100 GHz (owner target regime)",
+      "label": "published device name, H Methods PDF p9"
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": "published: H Methods PDF p9"
+     },
+     "main_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "gap_ring_ring": {
+      "value": 0.45,
+      "label": "published: H Methods PDF p9, reference value of the row sweep"
+     },
+     "gap_main_bus": {
+      "value": 0.415,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "gap_aux_bus": {
+      "value": 0.825,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "bus_width": {
+      "value": 1.8,
+      "label": "simulated: bus width of the coupling runs, equal to the ring width"
+     },
+     "second_bus": {
+      "value": true,
+      "label": "owner: a bus for each ring; bus i couples both rings, bus ii the main ring only"
+     },
+     "gap_second_bus": {
+      "value": 0.415,
+      "label": "simulated: same Qe as the main bus (symmetric drop), design choice"
+     },
+     "second_bus_width": {
+      "value": null,
+      "label": "same as bus_width"
+     },
+     "heater_main": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_aux": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_offsets": {
+      "value": null,
+      "label": "computed from the heater-metal minimum space"
+     },
+     "fan_out": {
+      "value": true,
+      "label": ""
+     },
+     "heater_lead_direction_main": {
+      "value": "up",
+      "label": "assumed"
+     },
+     "heater_lead_direction_aux": {
+      "value": "down",
+      "label": "assumed"
+     },
+     "couplers": {
+      "value": true,
+      "label": "owner: facet couplers"
+     },
+     "label_prefix": {
+      "value": "",
+      "label": "assumed: no labels until the device is placed on a die"
+     }
+    },
+    "ring_ring_sweep": {
+     "spacing_um": {
+      "value": [
+       0.425,
+       0.45,
+       0.475,
+       0.5
+      ],
+      "label": "generated: published reference in the middle, points below the smallest allowed gap dropped"
+     },
+     "predicted_j_over_2pi_ghz": {
+      "value": [
+       1.8498453989455446,
+       1.642,
+       1.4576515358617095,
+       1.294
+      ],
+      "label": "simulated: interpolated FEM table"
+     },
+     "published_measured_shift_ghz": {
+      "value": 0.735,
+      "label": "published: H Methods PDF p9"
+     }
+    },
+    "published": {
+     "source": {
+      "value": "H Methods PDF p9, FSRs H p995",
+      "label": ""
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": ""
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": ""
+     },
+     "gaps_ring_ring_main_bus_aux_bus": {
+      "value": [
+       0.45,
+       0.3,
+       0.67
+      ],
+      "label": ""
+     },
+     "fsr_main_aux_ghz": {
+      "value": [
+       99.79,
+       967.0
+      ],
+      "label": ""
+     }
+    },
+    "bus": {
+     "overhang": {
+      "value": 50.0,
+      "label": "assumed"
+     },
+     "headroom": {
+      "value": 8.0,
+      "label": "assumed"
+     }
+    },
+    "heater": {
+     "via_array": {
+      "value": [
+       4,
+       4
+      ],
+      "label": "assumed"
+     },
+     "pad_clearance": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "lead_margin": {
+      "value": 6.0,
+      "label": "assumed"
+     },
+     "pad_standoff": {
+      "value": 12.0,
+      "label": "assumed"
+     },
+     "max_opening_deg": {
+      "value": 90.0,
+      "label": "assumed"
+     },
+     "heater_width": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_size": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_pitch": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     }
+    },
+    "coupler": {
+     "tip_width": {
+      "value": 0.2,
+      "label": "owner"
+     },
+     "length": {
+      "value": 300.0,
+      "label": "owner"
+     },
+     "access_length": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "facet_overlap": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "dicing_margin": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "label_offset": {
+      "value": 15.0,
+      "label": "assumed"
+     }
+    },
+    "crossing": {
+     "bridge_clearance": {
+      "value": 10.0,
+      "label": "assumed, heater height unknown"
+     },
+     "coupling_margin": {
+      "value": 5.0,
+      "label": "assumed"
+     },
+     "straight_extra": {
+      "value": 3.0,
+      "label": "assumed"
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "side": "L",
+   "bus": "ii",
+   "port": "o_L_ii",
+   "port_role": "",
+   "x_um": -598.16,
+   "y_um": 229.475,
+   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "family": "victor_torres",
+   "variant": "dev1",
+   "bus_role": "second bus: couples the main ring only",
+   "coupled_rings": [
+    "main"
+   ],
+   "geometry_sha256": {
+    "wg": "5011026604ab69c87422bd65dd2c5af4a9649577f21f545dd3d1c268d1c8a5c5",
+    "heater": "c929fae34ae79a0d5a7757b83f53705f13a1ea5f0ee36de79b2f9f7567a28992",
+    "via": "d8135b71558cf9ce1bd7f0167c1ea3e9f03f48cec0651535405122452c40b208",
+    "line": "0ac9b42d9e5dd5b0a1878aa3dc475562d085dd9bed05c477927da022aef8acbd",
+    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "parameters": {
+    "device": {
+     "name": {
+      "value": "Device 1, main FSR about 100 GHz (owner target regime)",
+      "label": "published device name, H Methods PDF p9"
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": "published: H Methods PDF p9"
+     },
+     "main_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "gap_ring_ring": {
+      "value": 0.45,
+      "label": "published: H Methods PDF p9, reference value of the row sweep"
+     },
+     "gap_main_bus": {
+      "value": 0.415,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "gap_aux_bus": {
+      "value": 0.825,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "bus_width": {
+      "value": 1.8,
+      "label": "simulated: bus width of the coupling runs, equal to the ring width"
+     },
+     "second_bus": {
+      "value": true,
+      "label": "owner: a bus for each ring; bus i couples both rings, bus ii the main ring only"
+     },
+     "gap_second_bus": {
+      "value": 0.415,
+      "label": "simulated: same Qe as the main bus (symmetric drop), design choice"
+     },
+     "second_bus_width": {
+      "value": null,
+      "label": "same as bus_width"
+     },
+     "heater_main": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_aux": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_offsets": {
+      "value": null,
+      "label": "computed from the heater-metal minimum space"
+     },
+     "fan_out": {
+      "value": true,
+      "label": ""
+     },
+     "heater_lead_direction_main": {
+      "value": "up",
+      "label": "assumed"
+     },
+     "heater_lead_direction_aux": {
+      "value": "down",
+      "label": "assumed"
+     },
+     "couplers": {
+      "value": true,
+      "label": "owner: facet couplers"
+     },
+     "label_prefix": {
+      "value": "",
+      "label": "assumed: no labels until the device is placed on a die"
+     }
+    },
+    "ring_ring_sweep": {
+     "spacing_um": {
+      "value": [
+       0.425,
+       0.45,
+       0.475,
+       0.5
+      ],
+      "label": "generated: published reference in the middle, points below the smallest allowed gap dropped"
+     },
+     "predicted_j_over_2pi_ghz": {
+      "value": [
+       1.8498453989455446,
+       1.642,
+       1.4576515358617095,
+       1.294
+      ],
+      "label": "simulated: interpolated FEM table"
+     },
+     "published_measured_shift_ghz": {
+      "value": 0.735,
+      "label": "published: H Methods PDF p9"
+     }
+    },
+    "published": {
+     "source": {
+      "value": "H Methods PDF p9, FSRs H p995",
+      "label": ""
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": ""
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": ""
+     },
+     "gaps_ring_ring_main_bus_aux_bus": {
+      "value": [
+       0.45,
+       0.3,
+       0.67
+      ],
+      "label": ""
+     },
+     "fsr_main_aux_ghz": {
+      "value": [
+       99.79,
+       967.0
+      ],
+      "label": ""
+     }
+    },
+    "bus": {
+     "overhang": {
+      "value": 50.0,
+      "label": "assumed"
+     },
+     "headroom": {
+      "value": 8.0,
+      "label": "assumed"
+     }
+    },
+    "heater": {
+     "via_array": {
+      "value": [
+       4,
+       4
+      ],
+      "label": "assumed"
+     },
+     "pad_clearance": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "lead_margin": {
+      "value": 6.0,
+      "label": "assumed"
+     },
+     "pad_standoff": {
+      "value": 12.0,
+      "label": "assumed"
+     },
+     "max_opening_deg": {
+      "value": 90.0,
+      "label": "assumed"
+     },
+     "heater_width": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_size": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_pitch": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     }
+    },
+    "coupler": {
+     "tip_width": {
+      "value": 0.2,
+      "label": "owner"
+     },
+     "length": {
+      "value": 300.0,
+      "label": "owner"
+     },
+     "access_length": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "facet_overlap": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "dicing_margin": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "label_offset": {
+      "value": 15.0,
+      "label": "assumed"
+     }
+    },
+    "crossing": {
+     "bridge_clearance": {
+      "value": 10.0,
+      "label": "assumed, heater height unknown"
+     },
+     "coupling_margin": {
+      "value": 5.0,
+      "label": "assumed"
+     },
+     "straight_extra": {
+      "value": 3.0,
+      "label": "assumed"
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "side": "R",
+   "bus": "ii",
+   "port": "o_R_ii",
+   "port_role": "",
+   "x_um": 598.16,
+   "y_um": 229.475,
+   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "family": "victor_torres",
+   "variant": "dev1",
+   "bus_role": "second bus: couples the main ring only",
+   "coupled_rings": [
+    "main"
+   ],
+   "geometry_sha256": {
+    "wg": "5011026604ab69c87422bd65dd2c5af4a9649577f21f545dd3d1c268d1c8a5c5",
+    "heater": "c929fae34ae79a0d5a7757b83f53705f13a1ea5f0ee36de79b2f9f7567a28992",
+    "via": "d8135b71558cf9ce1bd7f0167c1ea3e9f03f48cec0651535405122452c40b208",
+    "line": "0ac9b42d9e5dd5b0a1878aa3dc475562d085dd9bed05c477927da022aef8acbd",
+    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "parameters": {
+    "device": {
+     "name": {
+      "value": "Device 1, main FSR about 100 GHz (owner target regime)",
+      "label": "published device name, H Methods PDF p9"
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": "published: H Methods PDF p9"
+     },
+     "main_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "aux_width": {
+      "value": 1.8,
+      "label": "published: H Methods PDF p9"
+     },
+     "gap_ring_ring": {
+      "value": 0.45,
+      "label": "published: H Methods PDF p9, reference value of the row sweep"
+     },
+     "gap_main_bus": {
+      "value": 0.415,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "gap_aux_bus": {
+      "value": 0.825,
+      "label": "simulated: gap for published Qe at 750 nm (Helgason Methods p9)"
+     },
+     "bus_width": {
+      "value": 1.8,
+      "label": "simulated: bus width of the coupling runs, equal to the ring width"
+     },
+     "second_bus": {
+      "value": true,
+      "label": "owner: a bus for each ring; bus i couples both rings, bus ii the main ring only"
+     },
+     "gap_second_bus": {
+      "value": 0.415,
+      "label": "simulated: same Qe as the main bus (symmetric drop), design choice"
+     },
+     "second_bus_width": {
+      "value": null,
+      "label": "same as bus_width"
+     },
+     "heater_main": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_aux": {
+      "value": true,
+      "label": "assumed"
+     },
+     "heater_offsets": {
+      "value": null,
+      "label": "computed from the heater-metal minimum space"
+     },
+     "fan_out": {
+      "value": true,
+      "label": ""
+     },
+     "heater_lead_direction_main": {
+      "value": "up",
+      "label": "assumed"
+     },
+     "heater_lead_direction_aux": {
+      "value": "down",
+      "label": "assumed"
+     },
+     "couplers": {
+      "value": true,
+      "label": "owner: facet couplers"
+     },
+     "label_prefix": {
+      "value": "",
+      "label": "assumed: no labels until the device is placed on a die"
+     }
+    },
+    "ring_ring_sweep": {
+     "spacing_um": {
+      "value": [
+       0.425,
+       0.45,
+       0.475,
+       0.5
+      ],
+      "label": "generated: published reference in the middle, points below the smallest allowed gap dropped"
+     },
+     "predicted_j_over_2pi_ghz": {
+      "value": [
+       1.8498453989455446,
+       1.642,
+       1.4576515358617095,
+       1.294
+      ],
+      "label": "simulated: interpolated FEM table"
+     },
+     "published_measured_shift_ghz": {
+      "value": 0.735,
+      "label": "published: H Methods PDF p9"
+     }
+    },
+    "published": {
+     "source": {
+      "value": "H Methods PDF p9, FSRs H p995",
+      "label": ""
+     },
+     "main_radius": {
+      "value": 227.26,
+      "label": ""
+     },
+     "aux_radius": {
+      "value": 23.36,
+      "label": ""
+     },
+     "gaps_ring_ring_main_bus_aux_bus": {
+      "value": [
+       0.45,
+       0.3,
+       0.67
+      ],
+      "label": ""
+     },
+     "fsr_main_aux_ghz": {
+      "value": [
+       99.79,
+       967.0
+      ],
+      "label": ""
+     }
+    },
+    "bus": {
+     "overhang": {
+      "value": 50.0,
+      "label": "assumed"
+     },
+     "headroom": {
+      "value": 8.0,
+      "label": "assumed"
+     }
+    },
+    "heater": {
+     "via_array": {
+      "value": [
+       4,
+       4
+      ],
+      "label": "assumed"
+     },
+     "pad_clearance": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "lead_margin": {
+      "value": 6.0,
+      "label": "assumed"
+     },
+     "pad_standoff": {
+      "value": 12.0,
+      "label": "assumed"
+     },
+     "max_opening_deg": {
+      "value": 90.0,
+      "label": "assumed"
+     },
+     "heater_width": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_size": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "pad_pitch": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     }
+    },
+    "coupler": {
+     "tip_width": {
+      "value": 0.2,
+      "label": "owner"
+     },
+     "length": {
+      "value": 300.0,
+      "label": "owner"
+     },
+     "access_length": {
+      "value": 20.0,
+      "label": "assumed"
+     },
+     "facet_overlap": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "dicing_margin": {
+      "value": null,
+      "label": "assumed, active PDK assumption"
+     },
+     "label_offset": {
+      "value": 15.0,
+      "label": "assumed"
+     }
+    },
+    "crossing": {
+     "bridge_clearance": {
+      "value": 10.0,
+      "label": "assumed, heater height unknown"
+     },
+     "coupling_margin": {
+      "value": 5.0,
+      "label": "assumed"
+     },
+     "straight_extra": {
+      "value": 3.0,
+      "label": "assumed"
+     }
+    }
+   }
+  }
+ ]
+}
