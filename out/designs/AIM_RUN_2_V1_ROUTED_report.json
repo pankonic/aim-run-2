@@ -3,23 +3,23 @@
  "rows": [
   {
    "family": "torres_dev1",
-   "n": 5,
+   "n": 6,
    "row": "1",
    "y_range_um": [
-    103.1,
-    1266.0
+    207.1,
+    1474.0
    ],
-   "slots_per_side": 10,
-   "longest_route_um": 4605,
-   "pitch_um": 1040.0
+   "slots_per_side": 12,
+   "longest_route_um": 5011,
+   "pitch_um": 1092.0
   },
   {
    "family": "torres_dev1_ref",
    "n": 5,
    "row": "2",
    "y_range_um": [
-    1273.1,
-    2202.0
+    1481.1,
+    2410.0
    ],
    "slots_per_side": 5,
    "longest_route_um": 4487,
@@ -30,8 +30,8 @@
    "n": 4,
    "row": "3",
    "y_range_um": [
-    2209.1,
-    3710.0
+    2417.1,
+    3918.0
    ],
    "slots_per_side": 8,
    "longest_route_um": 5102,
@@ -42,8 +42,8 @@
    "n": 4,
    "row": "4",
    "y_range_um": [
-    3717.1,
-    4828.0
+    3925.1,
+    5036.0
    ],
    "slots_per_side": 8,
    "longest_route_um": 4723,
@@ -54,8 +54,8 @@
    "n": 4,
    "row": "5",
    "y_range_um": [
-    4835.1,
-    5972.0
+    5043.1,
+    6180.0
    ],
    "slots_per_side": 8,
    "longest_route_um": 4756,
@@ -68,8 +68,8 @@
    "count": 5,
    "row": "1",
    "y_range_um": [
-    5979.1,
-    6882.0
+    6187.1,
+    7090.0
    ],
    "slots_per_side": 5
   },
@@ -78,8 +78,8 @@
    "count": 5,
    "row": "2",
    "y_range_um": [
-    6889.1,
-    7714.0
+    7097.1,
+    7922.0
    ],
    "slots_per_side": 5
   },
@@ -88,14 +88,14 @@
    "count": 6,
    "row": "3",
    "y_range_um": [
-    7747.1,
-    7896.0
+    7955.1,
+    8104.0
    ],
    "slots_per_side": 6
   }
  ],
  "placed_per_family": {
-  "torres_dev1": 5,
+  "torres_dev1": 6,
   "torres_dev1_ref": 5,
   "torres_dev2": 4,
   "zhu_dev2": 4,
@@ -103,46 +103,46 @@
  },
  "skipped_slots": {
   "left": 237,
-  "right": 245
+  "right": 247
  },
  "pitch_um": 26.0,
  "bends": {
-  "routes": 98,
+  "routes": 102,
   "max": 2,
-  "mean": 1.71,
+  "mean": 1.73,
   "zero": 14,
-  "two_or_fewer": 98,
+  "two_or_fewer": 102,
   "more_than_two": []
  },
- "slots_per_side": 55,
+ "slots_per_side": 57,
  "check": {
-  "parts": 109,
-  "text_parts": 390,
+  "parts": 113,
+  "text_parts": 408,
   "frame": {
    "frame_present": true,
    "frame_matches_foundry_file": true,
-   "tips_in_frame": 110,
+   "tips_in_frame": 114,
    "tip_depth_um": [
     10.0,
     10.0
    ],
    "content_bbox_um": [
     -10.0,
-    103.1,
+    207.1,
     6010.0,
-    7896.0
+    8104.0
    ],
    "violations": []
   },
-  "parts_expected": 109,
+  "parts_expected": 113,
   "space_violations": 0,
   "probe_keepout_violations": 0,
   "bbox_um": [
    -10.0,
-   103.1,
+   207.1,
    6010.0,
-   7896.0
+   8104.0
   ],
-  "text_parts_expected": 390
+  "text_parts_expected": 408
  }
 }

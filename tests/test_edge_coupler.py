@@ -90,4 +90,4 @@ def test_label_written_as_text(tmp_path, text, side):
 
 def test_label_needs_layer():
     with pytest.raises(ValueError):
-        edge_coupler(WG, label="1Ai")
+        edge_coupler(WG, label="1Ai", text_pixel=0)

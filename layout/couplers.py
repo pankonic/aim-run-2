@@ -128,8 +128,8 @@ def edge_coupler(
     overlap = assumed.facet_overlap if facet_overlap is None else facet_overlap
     margin = assumed.dicing_overlap_margin if dicing_margin is None else dicing_margin
     _validate(rules, tip_width, length, bus_width, access_length, overlap, margin, side)
-    if label and label_layer is None:
-        raise ValueError("label_layer is required when a label is given")
+    if label and label_layer is None and text_pixel <= 0:
+        raise ValueError("a label needs a label_layer (text record) or printed text (text_pixel > 0)")
     return _edge_coupler_cell(
         gf.Component(),
         layer,

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from gdsfactory.technology import LayerMap
 
-LYP_RELATIVE = "AIM_ThickSiN_PDK_Klayout/AIM_ThickSiN_PDK_Klayout/AIM_ThickSiN_PDK.lyp"
+LYP_RELATIVE = "AIM_ThickSiN_PDK.lyp"
 
 
 def find_lyp(pdk_root: str | Path) -> Path:

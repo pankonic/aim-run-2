@@ -19,6 +19,7 @@ from layout.measure import MEASURE_STEPS, box, rect
 from layout.settings import CrossingSettings, HeaterSettings
 
 DIGITS = 4  # metadata rounding
+NO_SHIFT = 0.0  # assumed value: no outward move of the lead columns (straight leads)
 
 
 @dataclass(frozen=True)
@@ -37,12 +38,12 @@ class BusCrossing:
     others: tuple[tuple[float, float], ...]
 
 
-def _columns(s, cx, crossing, cs, fan_out):
+def _columns(s, cx, crossing, cs, fan_out, extra):
     """Signed crossing columns (relative to the ring centre) of the left and right lead."""
     need = max(crossing.coupling_radius, cs.bridge_clearance)
     cols = []
     for side in (-1, 1):
-        base = side * s / 2
+        base = side * (s / 2 + extra)
         off = cx + base - crossing.coupling_x
         if abs(off) >= need or not fan_out:
             cols.append(base)
@@ -96,11 +97,12 @@ def heater_with_leads(
     crossing: BusCrossing | None,
     fan_out: bool,
     ring: str,
+    column_extra: float | None = None,
 ) -> tuple[gf.Component, list[dict]]:
     """Heater over a ring (centre at the origin of the result) and the list of its lead crossings (empty without `crossing`).
 
     `layers` maps heater, via, line, opening; `centre` is where the result will be placed (the crossing is given in the device
-    frame). Raises ValueError when the bridge does not fit between the arc and the bus.
+    frame). `column_extra` moves both crossing columns outward from the arc ends by that distance (a short sideways run). Raises ValueError when the bridge does not fit between the arc and the bus.
     """
     rules, assumed = get_constraints(), get_assumptions()
     dbu = gf.kcl.dbu
@@ -164,7 +166,7 @@ def heater_with_leads(
         y_pad = sign * base.ports["e1"].dcenter[1] - ps / 2
         if y_pad < y_need - MEASURE_STEPS * dbu:
             raise ValueError("the pad is too close to the bus for a crossing lead")
-    cols = _columns(s, cx, crossing, cs, fan_out)
+    cols = _columns(s, cx, crossing, cs, fan_out, NO_SHIFT if column_extra is None else column_extra)
     if cols[1] - cols[0] < px + rules.heater_min_space:
         raise ValueError(
             f"the {ring} heater leads would collide at the crossing: widen the ring or the pad pitch"

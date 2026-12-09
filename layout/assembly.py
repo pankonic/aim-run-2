@@ -7,7 +7,7 @@ import gdsfactory as gf
 import klayout.db as kdb
 
 from layout import defaults
-from layout.constraints import Constraints
+from layout.constraints import Constraints, get_constraints
 from layout.couplers import edge_coupler
 from layout.heaters import LEAD_DIRECTIONS, SLACK_STEPS, heater_distance, heater_offsets
 from layout.layers import levels
@@ -17,6 +17,10 @@ from layout.resonator import create_resonator
 from layout.settings import BusSettings, CouplerSettings, CrossingSettings, HeaterSettings
 
 DIGITS = 4  # metadata rounding
+EXTRA_START = 4.0  # assumed value: first outward move of the lead columns tried when the straight leads fail the measured crossing clearance (um)
+EXTRA_LIMIT = 600.0  # assumed value: largest outward move tried (um)
+EXTRA_BISECTIONS = 6  # assumed value: bisection steps that refine the least outward move
+GROWTH = 2  # the outward move doubles between attempts
 OFFSET_NOTE = "efficiency effect of the off-centre heater: assumed, unquantified"
 
 
@@ -203,23 +207,59 @@ def place_heaters(
                 f"the {r.tag} heater leads would cross more than one bus: not supported"
             )
         used[r.tag] = offs.get(r.tag, 0.0)
-        comp, found = heater_with_leads(
-            layers, r.radius, r.width, r.direction, heater, crossing, offset=used[r.tag],
-            centre=(r.cx, r.cy), crossing=beyond[0] if beyond else None, fan_out=fan_out, ring=r.tag,
-        )  # fmt: skip
-        for x in found:
-            sep = min(
-                ring_separation_at(
-                    x["x"], bus.y, bus.width, ring_polygons, x["patch_width"] / 2, reach
+        beyond_bus = beyond[0] if beyond else None
+
+        def attempt(extra: float):
+            """Heater with the crossing columns `extra` outside the arc ends, with the measured ring separation at every crossing."""
+            comp, found = heater_with_leads(
+                layers, r.radius, r.width, r.direction, heater, crossing, offset=used[r.tag],
+                centre=(r.cx, r.cy), crossing=beyond_bus, fan_out=False, ring=r.tag, column_extra=extra,
+            )  # fmt: skip
+            for x in found:
+                sep = min(
+                    ring_separation_at(
+                        x["x"], bus.y, bus.width, ring_polygons, x["patch_width"] / 2, reach
+                    )
+                    for bus in beyond
                 )
-                for bus in beyond
-            )
-            x["min_ring_separation"] = (
-                None if math.isinf(sep) else round(sep, DIGITS)
-            )  # None: no ring at that x
-            x["crossing_clear_of_rings"] = bool(
-                sep >= crossing.bridge_clearance - MEASURE_STEPS * gf.kcl.dbu
-            )
+                x["min_ring_separation"] = (
+                    None if math.isinf(sep) else round(sep, DIGITS)
+                )  # None: no ring at that x
+                x["crossing_clear_of_rings"] = bool(
+                    sep >= crossing.bridge_clearance - MEASURE_STEPS * gf.kcl.dbu
+                )
+            return comp, found
+
+        # ADR-0009 amendment: the criterion is the measured edge-to-edge distance between the crossed bus and every ring at the crossing.
+        # The leads leave the arc ends straight; only where that measurement fails are the columns moved outward, by the least distance
+        # (doubling search, then bisection), so a lead is never swung out to a ring radius from the coupling point.
+        def feasible(extra: float):
+            try:
+                comp, found = attempt(extra)
+            except ValueError:
+                return None
+            if not all(x["crossing_clear_of_rings"] for x in found):
+                return None
+            if extra == 0:  # straight leads have no sideways run, so no notch of the kind that needs this check
+                return comp, found
+            heater_metal = kdb.Region(comp.shapes(gf.get_layer(layers["heater"]))).merged()  # merged: touching pieces are one shape, not a notch
+            space = round(get_constraints().heater_min_space / gf.kcl.dbu)
+            return (comp, found) if heater_metal.space_check(space).is_empty() else None  # no notch narrower than the heater-metal space
+
+        best = feasible(0.0)
+        if best is None and fan_out and beyond_bus is not None:
+            lo, hi = 0.0, EXTRA_START
+            while (best := feasible(hi)) is None and hi < EXTRA_LIMIT:
+                lo, hi = hi, hi * GROWTH
+            if best is not None:
+                for _ in range(EXTRA_BISECTIONS):
+                    mid = (lo + hi) / GROWTH
+                    got = feasible(mid)
+                    if got is None:
+                        lo = mid
+                    else:
+                        hi, best = mid, got
+        comp, found = best if best is not None else attempt(0.0)
         if not all(x["crossing_clear_of_rings"] for x in found):
             raise ValueError(
                 f"a {r.tag} heater lead would cross a bus closer to a ring than the crossing keep-out: allow fan_out"

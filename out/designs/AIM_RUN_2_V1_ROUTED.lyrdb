@@ -38,12 +38,6 @@
    </categories>
   </category>
   <category>
-   <name>GRIDSIZE.980/727</name>
-   <description>1nm design grid</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
    <name>GRIDSIZE.726/727</name>
    <description>1nm design grid</description>
    <categories>
@@ -160,12 +154,6 @@
   <category>
    <name>OddPolygon_836/727</name>
    <description>Self-intersecting polygons on level 836/727</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>OddPolygon_980/727</name>
-   <description>Self-intersecting polygons on level 980/727</description>
    <categories>
    </categories>
   </category>

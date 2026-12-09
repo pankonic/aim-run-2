@@ -29,8 +29,8 @@ text = text.gsub(/^#\s*%include\s+(\S+)\s*$/) { File.read(File.join(File.dirname
 instance_eval(text, lydrc)
 """
 
-DECK_RELATIVE = "AIM_ThickSiN_PDK_Klayout/AIM_ThickSiN_PDK_Klayout/drc/DRC_AIM_ThickSiN_PIC.lydrc"
-FRAME_RELATIVE = "AIM_ThickSiN_PDK_Klayout/AIM_ThickSiN_PDK_Klayout/pymacros/AIM_SiN_chipframe/gds/frame_50mm2.gds"
+DECK_RELATIVE = "drc/DRC_AIM_ThickSiN_PIC.lydrc"
+FRAME_RELATIVE = "pymacros/AIM_SiN_chipframe/gds/frame_50mm2.gds"
 
 
 def deck_path(pdk_root: str | Path) -> Path:

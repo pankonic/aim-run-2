@@ -109,7 +109,10 @@ def verify(name: str, cfg: dict, out: Path = OUT) -> dict:
         "other_markers": {k: v for k, v in markers.items() if k != RECOMMENDED_MARKER},
         "labels_in_gds": len(gds_labels),
         "labels_in_manifest": len(manifest_labels),
-        "labels_agree": gds_labels == manifest_labels,
+        "label_records_in_gds": bool(gds_labels),  # False: a die built without text records (only the printed polygon text carries the labels)
+        "labels_agree": (gds_labels == manifest_labels)
+        if gds_labels
+        else not (printed["without_printed_text"] or printed["wrong_piece_count"]),
         "labels_unique_per_side": all(len(v) == len(set(v)) for v in per_side.values()),
         "couplers_per_side": {s: len(v) for s, v in per_side.items()},
     }

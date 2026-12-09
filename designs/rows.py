@@ -130,11 +130,12 @@ def build_row(
     on_grid: bool = False,
     bundle: bool = False,
     pitch: float = SLOT_PITCH,
+    label_layer: str | None = "LABEL",
 ):
     """Place `devices` (bodies without facet couplers, left to right) centred on the die, route them, return (component, records, row devices).
 
     Facet couplers are matched to the width of each bus. `label_of(device index, port name, side)` gives the label text of a coupler
-    (None: no label). With `bundle` the routes leave as a bundle (see `layout.routing.bundle_slots`): the nearest device goes straight into its
+    (None: no label); `label_layer` None draws the printed text only, without a text record. With `bundle` the routes leave as a bundle (see `layout.routing.bundle_slots`): the nearest device goes straight into its
     coupler, every other route is an L of two bends; the row is moved so that the nearest device's top bus lies on the slot grid. With `on_grid` every slot is a multiple of the slot pitch in the row frame. Each record carries its label, side, slot height and port.
     """
     rs = rs or routes(pitch)
@@ -213,7 +214,7 @@ def build_row(
                 bus_width=float(src.dwidth),
                 side=side,
                 label=label,
-                label_layer="LABEL" if label else None,
+                label_layer=label_layer if label else None,
                 **style,
             )
             ref = c << ec

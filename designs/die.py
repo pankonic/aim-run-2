@@ -36,7 +36,7 @@ from layout.couplers import edge_coupler
 from layout.layers import layer_pair, levels
 
 END_MARGIN = (
-    100.0  # owner value: end margin of the facet slots at the top and the bottom of the die (um)
+    200.0  # owner value: end margin of the facet slots at the top and the bottom of the die (um); raised from 100 because the bottom row sat too close to the die edge
 )
 BLOCK_SEPARATION = 10.0  # assumed value: free vertical distance between two blocks (um)
 ONE_PITCH = 1  # one slot pitch, as a count of pitches
@@ -123,7 +123,12 @@ def _bus(port: str) -> str:
 
 
 def dual_block(
-    family: str, n: int, row: str, bundle: bool = False, pitch: float = SLOT_PITCH
+    family: str,
+    n: int,
+    row: str,
+    bundle: bool = False,
+    pitch: float = SLOT_PITCH,
+    label_layer: str | None = "LABEL",
 ) -> Block:
     """A row of `n` devices of one family; labels are row, column and bus (for example 3Bii)."""
     fam, maker, device, gaps_for = FAMILIES[family]
@@ -139,6 +144,7 @@ def dual_block(
         on_grid=True,
         bundle=bundle,
         pitch=pitch,
+        label_layer=label_layer,
     )
     lo, hi = c.dbbox().bottom, c.dbbox().top
     return Block(
@@ -161,7 +167,11 @@ def dual_block(
 
 
 def rings_block(
-    specs: list[tuple[str, dict]], row: str, bundle: bool = False, pitch: float = SLOT_PITCH
+    specs: list[tuple[str, dict]],
+    row: str,
+    bundle: bool = False,
+    pitch: float = SLOT_PITCH,
+    label_layer: str | None = "LABEL",
 ) -> Block:
     """A row of single-bus test rings (labels T<row><column>)."""
     devices = [test_band.ring_structure(**kw) for _, kw in specs]
@@ -175,6 +185,7 @@ def rings_block(
         on_grid=True,
         bundle=bundle,
         pitch=pitch,
+        label_layer=label_layer,
     )
     lo, hi = c.dbbox().bottom, c.dbbox().top
     return Block(
@@ -191,7 +202,9 @@ def rings_block(
     )
 
 
-def lines_block(lines: list[dict], row: str, pitch: float = SLOT_PITCH) -> Block:
+def lines_block(
+    lines: list[dict], row: str, pitch: float = SLOT_PITCH, label_layer: str | None = "LABEL"
+) -> Block:
     """Test lines from the left to the right facet: one slot per side for each line."""
     body, recs = test_band.lines_component(lines, pitch)
     c = gf.Component(f"block_lines_{row}_{next(_IDS)}")
@@ -206,7 +219,7 @@ def lines_block(lines: list[dict], row: str, pitch: float = SLOT_PITCH) -> Block
                 bus_width=test_band.BUS_WIDTH,
                 side=side,
                 label=label,
-                label_layer="LABEL",
+                label_layer=label_layer,
                 **label_kwargs(pitch),
             )
             ec.dmove((0 if side == "left" else DIE_WIDTH, y))
@@ -461,17 +474,23 @@ def readback(
     }
 
 
+def _label_layer(variant: dict) -> str | None:
+    """Layer of the text records at the couplers; None (`variant["label_records"]` False) leaves only the printed polygon text."""
+    return "LABEL" if variant.get("label_records", True) else None
+
+
 def test_blocks(variant: dict) -> list[Block]:
     """Test rows, bottom to top: the ring row and the lines; or two straight-throughs for the development dies."""
     blocks = []
     pitch = variant.get("pitch", SLOT_PITCH)
+    layer = _label_layer(variant)
     if variant["test"] == "band":
         rows = test_band.ring_rows()
         blocks += [
-            rings_block(specs, str(i + 1), variant.get("routed", False), pitch)
+            rings_block(specs, str(i + 1), variant.get("routed", False), pitch, layer)
             for i, specs in enumerate(rows)
         ]
-        blocks.append(lines_block(test_band.line_blocks_spec(), str(len(rows) + 1), pitch))
+        blocks.append(lines_block(test_band.line_blocks_spec(), str(len(rows) + 1), pitch, layer))
     elif variant["test"] == "lines":
         blocks.append(
             lines_block(
@@ -481,6 +500,7 @@ def test_blocks(variant: dict) -> list[Block]:
                 ],
                 "1",
                 pitch,
+                layer,
             )
         )
     return blocks
@@ -496,7 +516,7 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
     pitch = variant.get("pitch", SLOT_PITCH)
     tests = test_blocks(variant)
     duals = [
-        dual_block(family, n, str(i + 1), variant.get("routed", False), pitch)
+        dual_block(family, n, str(i + 1), variant.get("routed", False), pitch, _label_layer(variant))
         for i, (family, n) in enumerate(variant["rows"])
     ]
     die, records = stack(duals + tests, name, pitch)
@@ -513,6 +533,8 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
         pdk_root=pdk_root,
         tips=2 * slots,
     )
+    if not variant.get("label_records", True):  # no text records in the GDS: the labels are those of the facet records (printed pieces are counted below)
+        check["labels"] = sorted(r["label"] for r in records)
     check["text_parts_expected"] = sum(printed_parts(r["label"], pitch) for r in records)
     placed: dict[str, int] = {}
     for b in duals:
