@@ -1,5 +1,6 @@
 """Row routing on dummy devices (two straight buses each) on the fake PDK: no crossings, planned legs, mirror symmetry, failures with reasons."""
 
+import dataclasses
 import functools
 import itertools
 from itertools import pairwise
@@ -7,7 +8,7 @@ from itertools import pairwise
 import gdsfactory as gf
 import pytest
 
-from designs.rows import ROUTES, RowFamily, build_row, check_row
+from designs.rows import RowFamily, build_row, check_row, lane_pitch, routes
 from layout.routing import (
     RouteSettings,
     RowDevice,
@@ -147,4 +148,54 @@ def test_devices_too_close_are_reported_by_the_row_check(tmp_path):
 
 
 def test_default_settings_exist_for_the_study():
-    assert ROUTES.slot_pitch == 127.0  # owner value
+    assert routes().slot_pitch == 127.0  # owner value
+
+
+def dummy_devices(n=3):
+    return [
+        RowDevice(
+            k * 500.0,
+            k * 500.0 + 2 * HALF,
+            OFFSET + 30,
+            -OFFSET - 30,
+            {"o_L_ii": (k * 500.0, OFFSET), "o_L_i": (k * 500.0, -OFFSET)},
+        )
+        for k in range(n)
+    ]
+
+
+def test_anchored_window_starts_at_the_highest_grid_line_two_radii_below_the_port():
+    slots = window_slots(6, 0.0, 127.0, -250.0, 120.0, on_grid=True)  # test value
+    lowest = slots[-1]
+    assert lowest <= -250.0 - 120.0 + 1e-6 and lowest + 127.0 > -250.0 - 120.0
+    assert all(abs(s / 127.0 - round(s / 127.0)) < 1e-9 for s in slots)
+    assert all(b - a == pytest.approx(127.0) for a, b in pairwise(reversed(slots)))
+
+
+def test_a_slot_above_the_lanes_gives_a_two_bend_route():
+    devs = dummy_devices(5)
+    count = 10  # test value: routes of five devices
+    slots = window_slots(count, 0.0, 127.0, -OFFSET, 2 * RS.radius, on_grid=True)
+    rs = dataclasses.replace(
+        RS, lane_pitch=4.0, column_pitch=4.0
+    )  # test value: the tight pitch of the design
+    plan = plan_left(devs, "o_L_ii", "o_L_i", slots, 0.0, rs)
+    lanes_top = max(d.y_top for d in devs) + rs.clearance + 8 * rs.lane_pitch + 2 * RS.radius
+    for r in plan:
+        if r["kind"] == "S":
+            continue
+        if r["slot_y"] >= lanes_top:
+            assert r["kind"] == "L" and len(r["waypoints"]) == 2
+        else:
+            assert len(r["waypoints"]) in (2, 4)
+    assert any(r["kind"] == "L" for r in plan)
+
+
+def test_lane_pitch_follows_the_active_constraints():
+    from layout.constraints import get_constraints
+
+    pitch = lane_pitch()
+    needed = (1.8 + get_constraints().wg_rec_space) * 2**0.5  # test value: the widest bus
+    slack = 1e-9  # test value
+    grid = 0.5  # test value: the route grid
+    assert pitch >= needed - slack and pitch - needed < grid + slack

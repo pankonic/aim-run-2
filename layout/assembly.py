@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import gdsfactory as gf
 import klayout.db as kdb
 
+from layout import defaults
 from layout.constraints import Constraints
 from layout.couplers import edge_coupler
 from layout.heaters import LEAD_DIRECTIONS, SLACK_STEPS, heater_distance, heater_offsets
@@ -94,7 +95,14 @@ def straight_bus(
 
 def waveguide_parts(c: gf.Component) -> tuple[list[kdb.Polygon], list[kdb.Polygon]]:
     """(rings, buses) of the waveguide level: polygons with a hole are rings, buses are sorted by height."""
-    polys = list(layer_region(c, levels()["wg"]).each())
+    dbu = c.kcl.dbu
+    limit = defaults.EDGE_COUPLER["text_piece_max"] / dbu
+    polys = [
+        p
+        for p in layer_region(c, levels()["wg"]).each()
+        if max(p.bbox().width(), p.bbox().height())
+        > limit  # printed label characters are small pieces
+    ]
     rings = [p for p in polys if p.holes() > 0]
     buses = sorted((p for p in polys if p.holes() == 0), key=lambda p: p.bbox().center().y)
     return rings, buses

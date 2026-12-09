@@ -120,7 +120,7 @@ SWEEP_STEPS = {
     "dev2": 0.05,  # assumed value: first-pass sweep step, Zhu rows rise from the smallest allowed gap in steps of this size
     "dev3": 0.025,  # assumed value: first-pass sweep step, Dev 3 splitting range from the SAX analysis
 }
-SWEEP_COUNT = 5  # assumed value: points per row before the capacity study
+SWEEP_COUNT = 5  # assumed value: points of the ring-ring sweep of one device
 
 
 def ring_ring_sweep(device: str) -> dict:
@@ -154,6 +154,18 @@ def build(device: str):
     return create_zhu_device(**parameters(device))
 
 
+def make_device(device: str, ring_gap: float):
+    """A device body for a die row: no facet couplers, the ring-ring gap given."""
+    kw = parameters(device)
+    kw.update({"couplers": False, "gap_rc_nr": ring_gap})
+    return create_zhu_device(**kw)
+
+
+def gaps_for(n: int, device: str = "dev2") -> list[float]:
+    """The ring-ring gaps of a row of `n` devices: from the smallest allowed gap in steps of the row."""
+    return sweeps.from_floor(SWEEP_STEPS[device], n)
+
+
 def build_dev2():
     return build("dev2")
 
@@ -162,8 +174,20 @@ def build_dev3():
     return build("dev3")
 
 
+# ZHU.gds: development die with the Zhu rows (never exported); rows bottom to top as (family, devices)
+DIE = {
+    "rows": [("zhu_dev2", 4)] * 3
+    + [("zhu_dev3", 4)]
+    * 3,  # assumed value: devices per row, three baseline repeats of each device
+    "test": "lines",
+    "lines": 2,
+}
+
+
 def main(out: Path = OUT) -> list[Path]:
+    """The single devices (zhu_dev2.gds, zhu_dev3.gds) and the development die ZHU.gds."""
     from aim_run2_pdk import activate_pdk
+    from designs import die
 
     activate_pdk()
     out.mkdir(parents=True, exist_ok=True)
@@ -179,6 +203,14 @@ def main(out: Path = OUT) -> list[Path]:
         )  # fmt: skip
         print(path)
         paths.append(path)
+    report = die.build_die("ZHU", DIE, out)
+    print(
+        report["name"],
+        report["placed_per_family"],
+        "slots",
+        report["slots_per_side"],
+        report["check"],
+    )
     return paths
 
 

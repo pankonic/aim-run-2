@@ -1,4 +1,4 @@
-"""Verification of the four dies: official deck, polygon checks, manifest against GDS, checksums, tool versions.
+"""Verification of the three dies: official deck, supplemental frame check, printed labels, manifest against GDS, checksums, tool versions.
 
 Run: `uv run python designs/verify_dies.py`. Writes `out/designs/verification.json` (ignored). The foundry export macro is not run.
 """
@@ -13,11 +13,14 @@ import klayout.db as kdb
 from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import category_count, deck_path, run_deck
+from aim_run2_pdk.frame import check_frame
 from designs.die import _iter
 from layout.layers import levels
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "designs"
-DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2_V1", "AIM_RUN_2_V2")
+DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2")
+TEXT_PIECE_MAX = 40.0  # assumed value: largest size of one printed character piece (um)
+TEXT_ZONE = 200.0  # assumed value: how far from the die edge printed label text is looked for (um)
 RECOMMENDED_MARKER = (
     "GF919cr"  # reported by the official deck for gaps below the recommended spacing
 )
@@ -34,6 +37,47 @@ def labels_of(gds: Path) -> list[str]:
     )
 
 
+def printed_labels(gds: Path, manifest: list[dict], max_distance: float = 60.0) -> dict:
+    """Every coupler has printed polygon text beside it: pieces on the waveguide level near the facet at the coupler's height,
+    inside the die; the texts are unique per facet (the manifest labels)."""
+    ly = kdb.Layout()
+    ly.read(str(gds))
+    top = ly.top_cell()
+    dbu = ly.dbu
+    wg = kdb.Region(top.begin_shapes_rec(ly.layer(*levels()["wg"]))).merged()
+    pieces = [
+        p for p in wg.each() if max(p.bbox().width(), p.bbox().height()) * dbu <= TEXT_PIECE_MAX
+    ]
+    missing = []
+    for m in manifest:
+        x_edge = m["x_um"]
+        near = [
+            p
+            for p in pieces
+            if 0 < (p.bbox().bottom * dbu - m["y_um"]) <= max_distance
+            and 0
+            < (
+                p.bbox().left * dbu - x_edge
+                if m["side"] == "left"
+                else x_edge - p.bbox().right * dbu
+            )
+            <= TEXT_ZONE
+        ]
+        if not near:
+            missing.append(m["label"])
+    labels = [m["label"] for m in manifest]
+    return {
+        "couplers": len(manifest),
+        "without_printed_text": missing,
+        "unique_per_facet": all(
+            len({m["label"] for m in manifest if m["side"] == s})
+            == len([m for m in manifest if m["side"] == s])
+            for s in ("left", "right")
+        ),
+        "distinct_labels": len(set(labels)),
+    }
+
+
 def verify(name: str, cfg: dict, out: Path = OUT) -> dict:
     gds = out / f"{name}.gds"
     report = out / f"{name}.lyrdb"
@@ -42,8 +86,12 @@ def verify(name: str, cfg: dict, out: Path = OUT) -> dict:
     gds_labels = labels_of(gds)
     manifest_labels = sorted(m["label"] for m in manifest)
     per_side = {s: [m["label"] for m in manifest if m["side"] == s] for s in ("left", "right")}
+    printed = printed_labels(gds, manifest)
+    frame = check_frame(gds, cfg["AIM_PDK_ROOT"], expected_tips=len(manifest))
     return {
         "die": name,
+        "frame_check": frame,
+        "printed_labels": printed,
         "sha256": hashlib.sha256(gds.read_bytes()).hexdigest(),
         "bytes": gds.stat().st_size,
         "deck_categories": category_count(report),
@@ -58,7 +106,7 @@ def verify(name: str, cfg: dict, out: Path = OUT) -> dict:
     }
 
 
-def main(out: Path = OUT) -> list[dict]:
+def main(out: Path = OUT, dies=DIES) -> list[dict]:
     activate_pdk()
     cfg = load_config()
     versions = {
@@ -67,9 +115,16 @@ def main(out: Path = OUT) -> list[dict]:
         ).stdout.strip(),
         "deck": str(deck_path(cfg["AIM_PDK_ROOT"]).name),
     }
-    results = [verify(name, cfg, out) for name in DIES]
+    results = [verify(name, cfg, out) for name in dies]
+    for r in results:  # one file per die, so the dies can be verified in parallel processes
+        (out / f"{r['die']}.verification.json").write_text(json.dumps(r, indent=1), encoding="utf8")
+    found = [
+        json.loads((out / f"{n}.verification.json").read_text(encoding="utf8"))
+        for n in DIES
+        if (out / f"{n}.verification.json").exists()
+    ]
     (out / "verification.json").write_text(
-        json.dumps({"versions": versions, "dies": results}, indent=1), encoding="utf8"
+        json.dumps({"versions": versions, "dies": found}, indent=1), encoding="utf8"
     )
     for r in results:
         print(
@@ -86,4 +141,6 @@ def main(out: Path = OUT) -> list[dict]:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main(dies=tuple(sys.argv[1:]) or DIES)

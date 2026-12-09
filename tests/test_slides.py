@@ -30,16 +30,18 @@ def test_every_test_structure_has_a_description():
         rows = slides.test_rows()
     except (RuntimeError, FileNotFoundError, ValueError) as err:
         pytest.skip(f"local PDK setup missing: {err}")
-    assert len(rows) == 14  # header plus 13 structures
+    assert len(rows) == 17  # header plus 16 structures: 10 rings and 6 lines
 
 
 def test_deck_checks_when_dies_exist(tmp_path):
-    if not all((slides.DESIGNS / f"{d}.gds").exists() for d in slides.DIES) or not list(
-        slides.ANALYSIS.glob("*_summary.csv")
-    ):
+    needed = [
+        slides.DESIGNS / f"{slides.DIE}.gds",
+        slides.DESIGNS / f"{slides.DIE}.verification.json",
+    ]
+    if not all(p.exists() for p in needed) or not list(slides.ANALYSIS.glob("*_summary.csv")):
         pytest.skip("generated dies or analysis results missing")
     out = slides.build(tmp_path / "deck.pptx")
     result = slides.check(out)
     assert result["slides"] == 4
-    assert result["pictures"] == 6
+    assert result["pictures"] == 5
     assert result["problems"] == []

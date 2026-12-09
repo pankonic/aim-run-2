@@ -177,3 +177,19 @@ The runnable scripts that call these and write `.gds` files live in `designs/` (
   in the mirror image with the same function. Every number is an argument (`RouteSettings`); the values live in `designs/rows.py`.
 - Why custom: `route_bundle` handles ports that face the same way at one position along the row; with ports spread along the row it produced overlapping
   routes (checked on four devices). `route_single` with waypoints is the native call that takes an exact path.
+
+## Die revision 3: frame, printed labels, anchored windows, geometry stacking
+- **Frame (`aim_run2_pdk/frame.py`).** The chip frame (the dicing-channel level) is part of every die GDS: it is read from the foundry frame file in the local PDK
+  folder at run time and added to the die component, never stored in Git. The official deck had been run on a temporary file that received the frame, so the
+  deck always saw a frame even though the die file held none; the deck rules check existing frame shapes and do not require their presence. `check_frame` is the
+  supplemental local check: frame present and equal to the foundry file, every waveguide tip reaches into the frame by the allowed amount, nothing else comes
+  closer than the heater-level distance, content stays inside the usable area plus the tip reach.
+- **Printed labels.** `edge_coupler` draws the label as polygon text (pixel font, five pixels high) on the waveguide level beside the taper, inside the die and clear of
+  the frame, in addition to the GDS text label the manifest check reads. The design guide names no text level; the waveguide level is the only one that needs no
+  extra process step and carries no heater or pad rule.
+- **Anchored slot windows.** On the slot grid the lowest slot of a facet is the highest grid line at least two bend radii below the nearest device's port, so the
+  slots above it lie above the lane stack. A route whose slot is above its lane makes the lane the slot (an L route with two bends); the others stay nested U routes
+  with four bends. The 127 um slot pitch makes the lane stack and the slot window incompatible for the far devices: lanes at the slot pitch would need a channel as tall
+  as the window on both sides of every row.
+- **Stacking by geometry (`designs/die.py`).** Blocks move up in whole slot pitches to the lowest position where their waveguides and pads keep the block clearance
+  and the probe distance to everything already placed, so one block can sit beside the slot window of the one below. Unused slot positions are counted per facet.

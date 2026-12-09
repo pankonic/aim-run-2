@@ -1,16 +1,18 @@
-"""Rows of devices on the die: how many devices fit in one row with every bus routed to its own facet coupler.
+"""Rows of devices on the die: one row is N devices side by side with every bus routed to its own facet coupler.
 
 A row is N devices side by side; the routes of every device end at facet couplers on the left and right die edges (127 um slot pitch),
 planned by `layout.routing` (left facet through the channel above the devices, right facet through the channel below, no crossings).
-The functions here build a row from device components, check it on the polygons, and report the capacity.
+The functions here build a row from device components and check it on the polygons.
 """
 
+import math
 from dataclasses import dataclass
 
 import gdsfactory as gf
 import klayout.db as kdb
 
 from designs.common import write_gds
+from layout import defaults
 from layout.constraints import get_constraints
 from layout.couplers import edge_coupler
 from layout.layers import levels
@@ -27,16 +29,33 @@ from layout.routing import (
 DIE_WIDTH = 6000.0  # owner value: proposed die width (um)
 DIE_HEIGHT = 8500.0  # owner value: proposed die height (um)
 SLOT_PITCH = 127.0  # owner value: facet pitch (um)
-ROUTES = RouteSettings(
-    radius=60.0,  # assumed value: bend radius of the routes
-    stub=60.0,  # assumed value
-    clearance=40.0,  # assumed value: larger than the probe keep-out around the pads
-    lane_pitch=12.0,  # assumed value
-    column_pitch=12.0,  # assumed value
-    fan_margin=130.0,  # assumed value
-    slot_pitch=SLOT_PITCH,
-    cross_section="waveguide",
-)
+ROUTE_GRID = 0.5  # assumed value: grid to which the lane pitch is rounded up (um)
+LANE_BUS_WIDTH = defaults.EDGE_COUPLER["bus_width"]  # assumed value: widest bus a lane carries (um)
+DIAGONAL = math.sqrt(2)  # neighbouring routes at a corner are offset along the diagonal
+
+
+def lane_pitch() -> float:
+    """Pitch of the lanes and columns: the widest bus plus the recommended waveguide spacing of the active PDK, along the diagonal, rounded
+    up to `ROUTE_GRID`. Computed at run time, so no rule value is written here."""
+    needed = (LANE_BUS_WIDTH + get_constraints().wg_rec_space) * DIAGONAL
+    return math.ceil(needed / ROUTE_GRID) * ROUTE_GRID
+
+
+def routes() -> RouteSettings:
+    """The route settings of the dies (the active PDK must be set: the lane pitch follows from its constraints)."""
+    pitch = lane_pitch()
+    return RouteSettings(
+        radius=60.0,  # assumed value: bend radius of the routes
+        stub=60.0,  # assumed value
+        clearance=40.0,  # assumed value: larger than the probe keep-out around the pads
+        lane_pitch=pitch,
+        column_pitch=pitch,
+        fan_margin=130.0,  # assumed value
+        slot_pitch=SLOT_PITCH,
+        cross_section="waveguide",
+    )
+
+
 GAP_MARGIN = 20.0  # assumed value: extra distance between neighbouring devices
 
 
@@ -82,7 +101,7 @@ def device_gap(rs: RouteSettings, family: RowFamily, margin: float = GAP_MARGIN)
 def build_row(
     devices: list[gf.Component],
     family: RowFamily,
-    rs: RouteSettings = ROUTES,
+    rs: RouteSettings | None = None,
     gap: float | None = None,
     name: str = "row",
     label_of=None,
@@ -93,6 +112,7 @@ def build_row(
     Facet couplers are matched to the width of each bus. `label_of(device index, port name, side)` gives the label text of a coupler
     (None: no label). With `on_grid` every slot is a multiple of the slot pitch in the row frame. Each record carries its label, side, slot height and port.
     """
+    rs = rs or routes()
     n = len(devices)
     if gap is None:
         gap = device_gap(rs, family)
@@ -102,10 +122,14 @@ def build_row(
     c = gf.Component(name)
     refs, row_devices = [], []
     x = DIE_WIDTH / 2 - total / 2
+    shift_y = 0.0
+    if on_grid:  # move the row up so that the lowest slot of the left facet lies exactly two bend radii below the nearest device's port
+        port_y = float(devices[0].ports[f"o_L_{family.lowest}"].dcenter[1])
+        shift_y = (-(port_y - 2 * rs.radius)) % rs.slot_pitch
     for dev in devices:
         bb = dev.dbbox()
         ref = c << dev
-        ref.dmove((x - bb.left, 0))
+        ref.dmove((x - bb.left, shift_y))
         refs.append(ref)
         ports = {
             p.name: (float(p.dcenter[0]), float(p.dcenter[1]))
@@ -195,75 +219,3 @@ def check_row(c: gf.Component, n: int, family: RowFamily, path: str) -> dict:
         "expected_parts": family.parts * n,
         "space_violations": pairs.count(),
     }
-
-
-def summarize(
-    c: gf.Component,
-    records: list[dict],
-    check: dict,
-    row_devices: list[RowDevice],
-    slot_pitch: float,
-) -> dict:
-    ys = [y for r in records for _, y in r["waypoints"]]
-    top = max([d.y_top for d in row_devices] + ys)
-    bottom = min([d.y_bottom for d in row_devices] + ys)
-    return {
-        "band_um": round(top - bottom, 1),
-        "slot_window_um": round((len(records) // 2) * slot_pitch, 1),
-        "row_pitch_um": round(max(top - bottom, (len(records) // 2) * slot_pitch), 1),
-        "ok": check["parts"] == check["expected_parts"] and check["space_violations"] == 0,
-        "height_um": round(c.dbbox().height(), 1),
-        "routes": len(records),
-        "total_route_um": round(sum(r["length_um"] for r in records)),
-        "longest_route_um": round(max(r["length_um"] for r in records)),
-        "bends": sum(r["bends"] for r in records),
-        **check,
-    }
-
-
-def study(
-    label: str,
-    family: RowFamily,
-    make_device,
-    gaps_for,
-    out_dir,
-    n_limit: int = 10,
-    rs: RouteSettings = ROUTES,
-    margin: float = GAP_MARGIN,
-):
-    """Row capacity of one family: N = 1, 2, ... until a row fails; one record per N (reasons for failures, never silent).
-
-    `make_device(ring_gap)` returns the body of one device; `gaps_for(n)` the ring-ring spacings of an N-device row.
-    """
-    out_dir.mkdir(parents=True, exist_ok=True)
-    records = []
-    for n in range(1, n_limit + 1):
-        gaps = gaps_for(n)
-        rec = {
-            "family": label,
-            "n": n,
-            "ring_ring_um": gaps,
-            "device_gap_um": device_gap(rs, family, margin),
-        }
-        try:
-            devices = [make_device(g) for g in gaps]
-            c, routes, row_devices = build_row(
-                devices,
-                family,
-                rs,
-                device_gap(rs, family, margin),
-                name=f"row_{label}_{n}",
-                on_grid=True,
-            )
-            check = check_row(c, n, family, str(out_dir / f"row_{label}_{n}.gds"))
-            rec.update(summarize(c, routes, check, row_devices, rs.slot_pitch))
-        except Exception as err:  # noqa: BLE001  a failed row is a result, with its reason (router errors have several types)
-            rec.update({"ok": False, "reason": f"{type(err).__name__}: {str(err)[:160]}"})
-        if not rec.get("ok") and "reason" not in rec:
-            rec["reason"] = (
-                f"parts {rec['parts']} of {rec['expected_parts']}, spacing violations {rec['space_violations']}"
-            )
-        records.append(rec)
-        if not rec["ok"]:
-            break
-    return records

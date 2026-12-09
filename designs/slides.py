@@ -1,4 +1,4 @@
-"""Summary deck of the two product dies (PowerPoint), generated from the manifests, the analysis results and the GDS files.
+"""Summary deck of the submission die AIM_RUN_2 (PowerPoint), generated from the manifest, the verification record, the analysis results and the GDS file.
 
 Output goes to out/report (ignored by git). The deck holds layout images and run-time values: it is never committed or uploaded.
 Run `uv run python -m analysis.run` and the die scripts first; then `uv run python designs/slides.py`.
@@ -32,23 +32,34 @@ ROOT = Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "out" / "designs"
 ANALYSIS = ROOT / "out" / "analysis"
 REPORT = ROOT / "out" / "report"
-DECK = REPORT / "AIM_RUN_2_V1_V2_summary.pptx"
+DECK = REPORT / "AIM_RUN_2_summary.pptx"
+DIE = "AIM_RUN_2"
 
 SLIDE_W, SLIDE_H = 13.333, 7.5  # inches (16:9)
 MARGIN = 0.35
 MAX_BLANK = (
     0.995  # an image whose pixels are almost all background is treated as an empty rendering
 )
-BODY_PT = 9
+BODY_PT = 9  # assumed value: slide text size (points)
+TEXT_PT = 10  # assumed value
+SMALL_PT = 8  # assumed value
+MIN_PER_LINE = 1  # assumed value: fewest characters counted per text line
+MIN_CELL_WIDTH = 0.25  # assumed value: narrowest usable cell (inches)
+COLUMN_GAP = 0.1  # assumed value: gap between text columns (inches)
+SUMMARY_TOP = 0.5  # assumed value (inches)
+SUMMARY_BOX = 1.5  # assumed value: height of the summary text (inches)
+ROWS_TABLE_TOP = 2.1  # assumed value (inches)
+ROW_COLUMNS = (1.1, 1.5, 0.8, 0.9)  # assumed value: widths of the row table columns (inches)
+PARAM_TOP = 0.8  # assumed value: top of the parameter text columns (inches)
+PARAM_HEIGHT = 2.6  # assumed value (inches)
+COMPLIANCE_TOP = 3.9  # assumed value (inches)
+COMPLIANCE_COLUMNS = (4.2, 8.4)  # assumed value (inches)
+QE_COLUMNS = (0.8, 1.0, 1.8)  # assumed value (inches)
 CHAR_EM = 0.55  # average character width as a fraction of the font size (conservative estimate)
 LINE_EM = 1.25  # line height as a fraction of the font size
-CELL_PAD = 0.1  # inches, left plus right padding of a table cell
-CELL_PAD_V = 0.07  # inches, top plus bottom padding of a table cell
+CELL_MARGIN = 0.1  # assumed value: left plus right margin of a table cell (inches)
+CELL_MARGIN_V = 0.07  # inches, top plus bottom padding of a table cell
 LABEL_WORDS = ("published", "simulated", "predicted", "assumed", "owner", "design")
-DIES = {
-    "AIM_RUN_2_V1": "V1 Balanced",
-    "AIM_RUN_2_V2": "V2 100 GHz focus",
-}
 Q0_STYLES = {1e6: ":", 3e6: "--", 10e6: "-"}
 DEVICE_COLORS = {"dev2": "#1f6f8b", "dev3": "#c4571a"}
 
@@ -142,11 +153,13 @@ def die_rows(die: str) -> list[list[str]]:
 def die_summary(die: str) -> list[str]:
     rep = load_manifest(die)["report"]
     box = rep["check"]["bbox_um"]
+    bends = rep["bends"]
+    skipped = rep["skipped_slots"]
     return [
-        f"{sum(rep['placed_per_family'].values())} devices in {len(rep['rows'])} rows plus a test band",
-        f"{rep['slots_per_side']} facet slots per side (127 um grid, owner value); {rep['slots_per_side'] * 2} couplers",
-        f"height used {box[3]:.0f} um of the 8500 um die (owner value); width {box[2] - box[0] - 20:.0f} um",
-        "official deck: zero markers (checked); crossings, spacing and probe keep-out: zero violations (checked)",
+        f"{sum(rep['placed_per_family'].values())} devices in {len(rep['rows'])} rows plus a test band of {sum(t['count'] for t in rep['test_rows'])} structures",
+        f"{rep['slots_per_side']} facet slots per side on the 127 um grid (owner value); {rep['slots_per_side'] * 2} couplers; unused grid positions: left {skipped['left']}, right {skipped['right']}",
+        f"content height {box[3] - box[1]:.0f} um of the die height (owner value); the waveguide tips reach into the frame as the guide requires",
+        f"bends per routed bus: maximum {bends['max']}, mean {bends['mean']}; {bends['two_or_fewer']} of {bends['routes']} routes have two bends or fewer",
     ]
 
 
@@ -184,7 +197,7 @@ def read_rows() -> list[dict]:
     return list(seen.values())
 
 
-def read_paths(dies=tuple(DIES)) -> list[float]:
+def read_paths(dies=(DIE,)) -> list[float]:
     totals = []
     for die in dies:
         path = ANALYSIS / f"{die}_paths.csv"
@@ -252,20 +265,20 @@ def loss_figure(out: Path) -> Path:
 
 
 def cell_lines(text: str, width_in: float, pt: float = BODY_PT) -> int:
-    usable = max(width_in - CELL_PAD, 0.2)
+    usable = max(width_in - CELL_MARGIN, MIN_CELL_WIDTH)
     per_line = max(int(usable / (CHAR_EM * pt / 72)), 1)
     return sum(max(math.ceil(len(part) / per_line), 1) for part in text.split("\n"))
 
 
 def row_height(cells: list[str], widths: list[float], pt: float = BODY_PT) -> float:
     lines = max(cell_lines(c, w, pt) for c, w in zip(cells, widths, strict=True))
-    return lines * LINE_EM * pt / 72 + CELL_PAD_V
+    return lines * LINE_EM * pt / 72 + CELL_MARGIN_V
 
 
 # ----- slide building -----------------------------------------------------------------------------------------------
 
 
-def add_text(slide, left, top, width, height, lines, pt=BODY_PT + 1, bold_first=False):
+def add_text(slide, left, top, width, height, lines, pt=TEXT_PT, bold_first=False):
     box = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     frame = box.text_frame
     frame.word_wrap = True
@@ -305,17 +318,91 @@ def die_slide(prs, die: str, image: Path):
     slide.shapes.add_picture(str(image), Inches(MARGIN), Inches(MARGIN), height=Inches(height))
     left = MARGIN + height / 1.38 + 0.3
     width = SLIDE_W - left - MARGIN
-    add_text(slide, left, MARGIN, width, 0.5, [f"{DIES[die]} ({die})"], pt=14, bold_first=True)
-    add_text(slide, left, MARGIN + 0.5, width, 1.2, die_summary(die))
-    widths = [0.9, 1.4, 0.7, width - 0.9 - 1.4 - 0.7 - 0.9, 0.9]
-    _, bottom = add_table(slide, left, MARGIN + 1.55, widths, die_rows(die))
-    families = list(dict.fromkeys(r["family"] for r in load_manifest(die)["report"]["rows"]))
-    lines = ["Device parameters (um unless stated; label in brackets)"]
-    for family in families:
-        lines.append(family)
-        lines += ["   " + p for p in family_parameters(family)]
     add_text(
-        slide, left, bottom + 0.1, width, SLIDE_H - bottom - MARGIN - 0.1, lines, pt=BODY_PT - 1
+        slide, left, MARGIN, width, 0.5, [f"{die}: layout (submission die)"], pt=14, bold_first=True
+    )
+    add_text(slide, left, MARGIN + SUMMARY_TOP, width, SUMMARY_BOX, die_summary(die))
+    first, second, third, last = ROW_COLUMNS
+    widths = [first, second, third, width - sum(ROW_COLUMNS), last]
+    add_table(slide, left, MARGIN + ROWS_TABLE_TOP, widths, die_rows(die))
+    return slide
+
+
+def compliance_rows(die: str) -> list[list[str]]:
+    """Frame, label and deck results of the die from its verification record (checked results, not claims)."""
+    rec = json.loads((DESIGNS / f"{die}.verification.json").read_text(encoding="utf8"))
+    frame, printed = rec["frame_check"], rec["printed_labels"]
+    markers = sum(rec["deck_markers"].values())
+    return [
+        ["Check", "Result"],
+        [
+            "Chip frame in the die (foundry file, read at run time)",
+            "present and equal to the foundry frame"
+            if frame["frame_present"] and frame["frame_matches_foundry_file"]
+            else "FAILED",
+        ],
+        [
+            "Waveguide tips reaching into the frame",
+            f"{frame['tips_in_frame']} tips, depth {frame['tip_depth_um'][0]:g} to {frame['tip_depth_um'][1]:g} um (within the range the guide allows)",
+        ],
+        [
+            "Content inside the usable area (plus the tip reach)",
+            "yes" if not frame["violations"] else "; ".join(frame["violations"]),
+        ],
+        [
+            "Printed polygon labels beside every coupler",
+            f"{printed['couplers'] - len(printed['without_printed_text'])} of {printed['couplers']} couplers",
+        ],
+        [
+            "Label texts unique per facet; GDS labels agree with the manifest",
+            f"{'yes' if printed['unique_per_facet'] else 'NO'}; {'yes' if rec['labels_agree'] else 'NO'}",
+        ],
+        [
+            "Official deck, as run locally (initial check, not the foundry's)",
+            f"{rec['deck_categories']} categories created, {markers} markers",
+        ],
+        ["Foundry export macro", "not run"],
+    ]
+
+
+def rows_slide(prs, die: str):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    add_text(
+        slide,
+        MARGIN,
+        0.2,
+        12,
+        0.4,
+        ["Device rows, their parameters, and frame / label / deck compliance"],
+        pt=14,
+        bold_first=True,
+    )
+    families = list(dict.fromkeys(r["family"] for r in load_manifest(die)["report"]["rows"]))
+    column_width = 3.15
+    for k, family in enumerate(families):
+        lines = [family] + ["   " + p for p in family_parameters(family)]
+        add_text(
+            slide,
+            MARGIN + k * (column_width + COLUMN_GAP),
+            PARAM_TOP,
+            column_width,
+            PARAM_HEIGHT,
+            lines,
+            pt=SMALL_PT,
+        )
+    add_table(
+        slide, MARGIN, COMPLIANCE_TOP, list(COMPLIANCE_COLUMNS), compliance_rows(die), pt=SMALL_PT
+    )
+    add_text(
+        slide,
+        MARGIN,
+        3.55,
+        12.5,
+        0.3,
+        [
+            "Parameter labels in brackets; gaps and radii in um. Compliance rows are results of the local checks."
+        ],
+        pt=SMALL_PT,
     )
     return slide
 
@@ -341,7 +428,7 @@ def simulation_slide(prs, tmp: Path):
     slide.shapes.add_picture(
         str(simulation_figure(tmp / "sweeps.png")), Inches(MARGIN), Inches(0.75), width=Inches(9.0)
     )
-    qe_widths = [0.8, 1.0, 1.8]
+    qe_widths = list(QE_COLUMNS)
     _shape, bottom = add_table(slide, 9.55, 0.8, qe_widths, qe_rows())
     add_text(
         slide,
@@ -350,7 +437,7 @@ def simulation_slide(prs, tmp: Path):
         3.5,
         0.9,
         ["Point-coupler Qe against gap, Torres main ring (MATLAB FEM, simulated)."],
-        pt=BODY_PT - 1,
+        pt=SMALL_PT,
     )
     for k, name in enumerate(("zhu_spectra.png", "torres_spectra.png")):
         slide.shapes.add_picture(
@@ -363,7 +450,7 @@ def simulation_slide(prs, tmp: Path):
         "Inputs: ring radii and ng simulated (750 nm); Qe targets published (Z p8, H p9); intrinsic Q 1/3/10 M assumed; losses assumed (0.5 dB/cm, 3 dB per facet, 0.005 dB per bend, 0.01 dB per crossing).",
         "Torres shift is about 2.5 times the published measured shift (model overestimates; open item). Spectra: Q0 3 M, first-pass sweep point.",
     ]
-    add_text(slide, MARGIN, 6.35, 12.5, 0.9, notes, pt=BODY_PT - 1)
+    add_text(slide, MARGIN, 6.35, 12.5, 0.9, notes, pt=SMALL_PT)
     return slide
 
 
@@ -372,9 +459,8 @@ TEST_NOTES = {
     "point": "coupling against gap (Qe) of a point coupler",
     "pulley": "pulley coupling against wrap angle",
     "heater": "heater efficiency (tuning against power)",
-    "straight": "straight-through reference (facet-to-facet loss)",
+    "straight": "straight-through reference (facet-to-facet loss; propagation loss comes from the intrinsic-Q rings)",
     "crossings": "loss of metal crossings over a bus",
-    "loss": "propagation loss by meander length",
 }
 
 
@@ -392,8 +478,9 @@ def test_rows() -> list[list[str]]:
     return rows
 
 
+intrinsic_q = " / ".join(f"{q / 1e6:g}" for q in inputs.Q0_SWEEP) + " M"
 ASSUMPTIONS = [
-    "Assumed values (not measured): facet loss 3 dB, propagation 0.5 dB/cm, bend and crossing losses, probe keep-out, snapping margin, end margins, bend radius, intrinsic Q 1/3/10 M, test-structure spacings, first-pass sweep steps.",
+    f"Assumed values (not measured): facet loss {inputs.FACET_DB:g} dB, propagation {inputs.PROPAGATION_DB_PER_CM:g} dB/cm, bend and crossing losses, probe keep-out, snapping margin, end margins, bend radius, intrinsic Q {intrinsic_q}, test-structure spacings, first-pass sweep steps.",
     "Open: pulley wrap values assume a circular model (Euler transitions not modelled); Zhu Dev 3 mode picked by highest effective index only; Torres shift model is about 2.5 times the published shift.",
     "Not done: no fabrication export, no measured data; the official deck result is zero markers on the generated dies (checked), which is not a release.",
     "Owner values: 1550 nm pump, 127 um facet pitch, 6000 x 8500 um die, 750 nm SiN, two buses per device, a heater above each ring.",
@@ -408,14 +495,14 @@ def test_slide(prs):
         0.2,
         12,
         0.4,
-        ["Test band (13 structures on both dies) and key assumptions"],
+        ["Test band (structures listed below) and key assumptions"],
         pt=14,
         bold_first=True,
     )
     widths = [2.2, 4.4]
     rows = test_rows()
-    _, _bottom = add_table(slide, MARGIN, 0.8, widths, rows, pt=BODY_PT - 1)
-    add_text(slide, 7.3, 0.8, SLIDE_W - 7.3 - MARGIN, 5.5, ASSUMPTIONS, pt=BODY_PT + 1)
+    _, _bottom = add_table(slide, MARGIN, 0.8, widths, rows, pt=SMALL_PT)
+    add_text(slide, 7.3, 0.8, SLIDE_W - 7.3 - MARGIN, 5.5, ASSUMPTIONS, pt=TEXT_PT)
     return slide
 
 
@@ -427,8 +514,8 @@ def build(out: Path = DECK) -> Path:
     REPORT.mkdir(parents=True, exist_ok=True)
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(SLIDE_W), Inches(SLIDE_H)
-    for die in DIES:
-        die_slide(prs, die, render_layout(die, REPORT / f"{die}.png"))
+    die_slide(prs, DIE, render_layout(DIE, REPORT / f"{DIE}.png"))
+    rows_slide(prs, DIE)
     simulation_slide(prs, REPORT)
     test_slide(prs)
     prs.save(str(out))
@@ -441,7 +528,7 @@ def text_height(shape) -> float:
     total = 0.0
     for p in shape.text_frame.paragraphs:
         pt = p.font.size.pt if p.font.size else BODY_PT
-        per_line = max(int(width / (CHAR_EM * pt / 72)), 1)
+        per_line = max(int(width / (CHAR_EM * pt / 72)), MIN_PER_LINE)
         total += max(math.ceil(len(p.text) / per_line), 1) * LINE_EM * pt / 72
     return total
 

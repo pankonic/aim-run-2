@@ -5,6 +5,8 @@ import json
 
 import pytest
 
+from aim_run2_pdk.config import load_config
+from aim_run2_pdk.frame import add_frame
 from designs import die, test_band
 from designs.rows import DIE_HEIGHT, SLOT_PITCH
 
@@ -40,11 +42,17 @@ def mini(tmp_path_factory):
     ]
     c, records = die.stack(blocks, "mini_die")
     parts = 2 * 4 + 2 * 2 + 2
+    root = load_config().get("AIM_PDK_ROOT")
+    if not root:
+        pytest.skip("AIM_PDK_ROOT is not set")
+    add_frame(c, root)
     check = die.readback(
         c,
         str(out / "mini_die.gds"),
         parts,
         [bx for b in blocks for bx in b.detail.get("boxes_die", [])],
+        pdk_root=root,
+        tips=2 * sum(b.slots_per_side for b in blocks),
     )
     die.write_manifest(out, "mini_die", blocks, records, {"name": "mini_die"})
     return out, blocks, records, check
@@ -101,3 +109,24 @@ def test_die_stays_inside_the_frame(mini):
 def test_lines_block_labels_are_in_the_gds(mini):
     _, _, _, check = mini
     assert "T2A" in check["labels"] and "T2B" in check["labels"]
+
+
+def test_the_die_holds_the_frame_and_every_tip_reaches_into_it(mini):
+    _, _, _, check = mini
+    assert check["frame"]["frame_present"] and check["frame"]["frame_matches_foundry_file"]
+    assert check["frame"]["violations"] == []
+
+
+def test_printed_text_pieces_match_the_labels(mini):
+    _, _, records, check = mini
+    assert check["text_parts"] == sum(die.printed_parts(r["label"]) for r in records)
+
+
+def test_every_coupler_has_printed_text_within_the_set_distance(mini):
+    from designs.verify_dies import printed_labels
+
+    out, _, _, _ = mini
+    manifest = json.loads((out / "mini_die.manifest.json").read_text(encoding="utf8"))["couplers"]
+    result = printed_labels(out / "mini_die.gds", manifest)
+    assert result["couplers"] == len(manifest) and result["without_printed_text"] == []
+    assert result["unique_per_facet"]

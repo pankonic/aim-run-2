@@ -154,7 +154,7 @@ DEVICES = {
 
 SWEEP_REFERENCE = 0.45  # published: H Methods PDF p9 (ring-ring gap of both devices)
 SWEEP_STEP = 0.025  # assumed value: step of the row sweep
-SWEEP_COUNT = 5  # assumed value: points per row before the capacity study
+SWEEP_COUNT = 5  # assumed value: points of the ring-ring sweep of one device
 PUBLISHED_SHIFT_GHZ = {
     "dev1": 0.735,
     "dev2": 0.44,
@@ -189,12 +189,36 @@ def build(device: str):
     return create_victor_torres_device(**parameters(device))
 
 
+def make_device(device: str, ring_gap: float):
+    """A device body for a die row: no facet couplers, the ring-ring gap given."""
+    kw = parameters(device)
+    kw.update({"couplers": False, "gap_ring_ring": ring_gap})
+    return create_victor_torres_device(**kw)
+
+
+def gaps_for(n: int) -> list[float]:
+    """The ring-ring gaps of a row of `n` devices: centred on the published reference gap."""
+    return sweeps.window(SWEEP_REFERENCE, SWEEP_STEP, n)
+
+
 def build_all() -> dict:
     return {f"victor_torres_{k}": build(k) for k in DEVICES}
 
 
+# VICTOR_TORRES.gds: development die with the Torres rows (never exported); rows bottom to top as (family, devices)
+DIE = {
+    "rows": [("torres_dev1", 5)] * 2
+    + [("torres_dev1_ref", 5)] * 3
+    + [("torres_dev2", 4)],  # assumed value: devices per row
+    "test": "lines",
+    "lines": 2,
+}
+
+
 def main(out_dir: Path = OUT) -> list[Path]:
+    """The single devices (victor_torres_*.gds) and the development die VICTOR_TORRES.gds."""
     from aim_run2_pdk import activate_pdk
+    from designs import die
 
     activate_pdk()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -210,6 +234,14 @@ def main(out_dir: Path = OUT) -> list[Path]:
         )  # fmt: skip
         paths.append(path)
         print(path)
+    report = die.build_die("VICTOR_TORRES", DIE, out_dir)
+    print(
+        report["name"],
+        report["placed_per_family"],
+        "slots",
+        report["slots_per_side"],
+        report["check"],
+    )
     return paths
 
 

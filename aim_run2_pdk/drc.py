@@ -12,6 +12,8 @@ from pathlib import Path
 import klayout.db as kdb
 from klayout import rdb
 
+DECK_TIMEOUT = 3600  # seconds: the deck of a full die takes several minutes
+
 WRAPPER = r"""
 source($input)
 $rep_file = $report
@@ -51,7 +53,7 @@ def run_deck(
                 str(klayout_exe), "-b", "-r", str(script),
                 "-rd", f"input={gds}", "-rd", f"report={report}", "-rd", f"deck={deck_path(pdk_root)}",
             ],
-            capture_output=True, text=True, timeout=600, check=False,
+            capture_output=True, text=True, timeout=DECK_TIMEOUT, check=False,
         )  # fmt: skip
     if r.returncode != 0 or not report.is_file():
         raise RuntimeError(f"DRC run failed (exit {r.returncode}): {r.stderr[-400:]}")
@@ -134,7 +136,7 @@ def curve_edge_metric(
                 str(klayout_exe), "-b", "-r", str(script),
                 "-rd", f"input={gds}", "-rd", f"report={report}", "-rd", f"limit={limit_um}", "-rd", f"layers={spec}",
             ],
-            capture_output=True, text=True, timeout=600, check=False,
+            capture_output=True, text=True, timeout=DECK_TIMEOUT, check=False,
         )  # fmt: skip
     if r.returncode != 0 or not report.is_file():
         raise RuntimeError(f"curve deck failed (exit {r.returncode}): {r.stderr[-400:]}")

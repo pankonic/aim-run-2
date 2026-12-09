@@ -57,18 +57,17 @@ def window_slots(
     min_leg: float,
     on_grid: bool = False,
 ) -> list[float]:
-    """Slot heights of one facet from the top down for `n_routes` routes, centred on `y_centre` when possible.
+    """Slot heights of one facet from the top down for `n_routes` routes.
 
-    The lowest slot belongs to the bottom port of the device nearest the facet: it is straight (no bend) when the centred window starts
-    within two bend radii of that port, and otherwise the window starts at the centred position (an S-bend of at least two radii).
-    With `on_grid` the slots are multiples of `pitch` (a common grid for every block of a die) and the lowest slot lies at least two bend radii
-    below the port.
+    Without `on_grid` the window is centred on `y_centre`; the lowest slot belongs to the bottom port of the device nearest the facet: it
+    is straight (no bend) when the centred window starts within two bend radii of that port, and otherwise the window starts at the
+    centred position (an S-bend of at least two radii).
+    With `on_grid` the slots are multiples of `pitch` (a common grid for every block of a die) and the window is anchored: its lowest slot is
+    the highest grid line at least two bend radii below that port, so the slots above it can lie above the lanes (routes of two bends).
     """
     first = y_centre - (n_routes - 1) * pitch / 2
     if on_grid:
-        first = math.floor(first / pitch + LEG_EPS) * pitch
-        while first > y_bottom_port - min_leg + LEG_EPS:
-            first -= pitch
+        first = math.floor((y_bottom_port - min_leg) / pitch + LEG_EPS) * pitch
     elif first > y_bottom_port - min_leg:
         first = y_bottom_port
     return [first + (n_routes - 1 - i) * pitch for i in range(n_routes)]
@@ -110,9 +109,7 @@ def plan_left(devs, top_name, bottom_name, slots, tip_x, rs: RouteSettings):
         lane = max(lane, port_y + min_leg)
         if lane_last is not None:
             lane = max(lane, lane_last + rs.lane_pitch)
-        if (
-            0 <= slot - lane < min_leg
-        ):  # the slot is just above the lane: the lane is the slot, an L route
+        if slot >= lane:  # the slot is above the lane: the lane is the slot, an L route (two bends)
             lane = slot
             kinds[(k, name)] = "L"
         elif 0 < lane - slot < min_leg:  # the slot is just below the lane: move the lane up
@@ -230,7 +227,7 @@ def draw_routes(
                 "kind": r["kind"],
                 "slot_y": r["slot_y"],
                 "length_um": round(length, DIGITS),
-                "bends": len(waypoints) + (2 if r["kind"] == "S" else 0),
+                "bends": len(waypoints),  # one bend per waypoint of the manhattan route
                 "waypoints": waypoints,
                 "route": route,
             }

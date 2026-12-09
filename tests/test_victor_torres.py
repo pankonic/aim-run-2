@@ -84,7 +84,12 @@ def shp(poly):
 
 def parts(ly):
     """Waveguide polygons: (main ring, aux ring, buses sorted by height) as shapely polygons in dbu."""
-    polys = list(region(ly, "waveguide").each())
+    polys = [
+        p
+        for p in region(ly, "waveguide").each()
+        if max(p.bbox().width(), p.bbox().height())
+        > 40000  # test value: larger than any printed character (dbu)
+    ]
     rings = sorted((p for p in polys if p.holes() > 0), key=lambda p: -p.bbox().width())
     buses = sorted((p for p in polys if p.holes() == 0), key=lambda p: p.bbox().center().y)
     return [shp(p) for p in rings], [shp(p) for p in buses]

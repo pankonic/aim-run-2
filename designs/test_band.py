@@ -1,17 +1,15 @@
-"""Test structures of the test band: lines (straight-throughs, metal-crossing lines, loss meanders) and single rings.
+"""Test structures of the test band: lines (straight-throughs and metal-crossing lines) and single rings.
 
 Every line runs from a facet coupler on the left die edge to one on the right edge; rings are single-bus devices placed in rows by
 `designs.rows`. All values are labeled: assumed unless a published or simulated source is named.
 """
-
-import math
 
 import gdsfactory as gf
 
 from designs import sweeps
 from designs.rows import DIE_WIDTH, SLOT_PITCH, _coupler_tip
 from layout.assembly import straight_bus
-from layout.constraints import effective_curve_edge, get_constraints
+from layout.constraints import get_constraints
 from layout.couplers import pulley_coupler
 from layout.heaters import ring_heater
 from layout.layers import levels
@@ -29,6 +27,9 @@ HEATER_RING_GAP = 0.8  # assumed value: point coupling of the heater-efficiency 
 CALIBRATION_STEPS = (
     0.0,
     0.1,
+    0.2,
+    0.4,
+    0.6,
 )  # assumed value: calibration spacings above the smallest allowed gap (um)
 RING_RADIUS = 225.726  # simulated value: NR radius of Zhu Device 2 for the 100 GHz target
 RING_WIDTH = 1.8  # published value: Z p3 (NR width)
@@ -40,16 +41,11 @@ OVERHANG = 50.0  # assumed value: bus length beyond the ring
 BEND_RADIUS = 60.0  # assumed value: Euler transition radius of the pulley buses
 CROSSING_PITCH_EXTRA = 3.0  # assumed value: metal strip pitch above width plus space (um)
 CROSSING_OVERSHOOT = 15.0  # assumed value: strip length beyond each bus edge (um)
-MEANDER_AMPLITUDES = (
-    130.0,
-    380.0,
-)  # assumed value: height of the teeth of the two loss meanders (um)
-MEANDER_TEETH = 6  # assumed value: teeth per meander (the same bend count for both lengths)
-MEANDER_FLAT = 40.0  # assumed value: flat top of a tooth (um)
-MEANDER_CLEAR = 20.0  # assumed value: free height above a meander before the next line (um)
+STRAIGHT_LINES = 3  # assumed value: straight-through lines
 STRIP_COUNTS = (
     10,
     20,
+    40,
 )  # assumed value: metal crossings of the two crossing lines (plus the straight-through as zero)
 
 
@@ -169,12 +165,9 @@ def calibration_set() -> list[tuple[str, dict]]:
 
 
 def line_blocks_spec() -> list[dict]:
-    """Straight-throughs, metal-crossing lines and loss meanders as lines from the left to the right facet."""
-    lines = [{"name": f"straight_{i + 1}", "kind": "straight"} for i in range(2)]
+    """Straight-throughs and metal-crossing lines (all straight) from the left to the right facet."""
+    lines = [{"name": f"straight_{i + 1}", "kind": "straight"} for i in range(STRAIGHT_LINES)]
     lines += [{"name": f"crossings_{n}", "kind": "crossings", "count": n} for n in STRIP_COUNTS]
-    lines += [
-        {"name": f"loss_{int(a)}", "kind": "meander", "amplitude": a} for a in MEANDER_AMPLITUDES
-    ]
     return lines
 
 
@@ -201,56 +194,32 @@ def metal_strips(c: gf.Component, x_centre: float, y: float, count: int) -> None
         x += pitch
 
 
-def meander(amplitude: float, x0: float, x1: float, y0: float) -> gf.Component:
-    """Square-wave loss line from x0 to x1 at baseline y0: flat run, `MEANDER_TEETH` teeth of the given height, flat run (same bend count for every height)."""
-    wg = levels()["wg"]
-    radius = BEND_RADIUS
-    step = effective_curve_edge()
-    npts = math.ceil(math.pi * radius / 2 / step) + 1
-    left = gf.path.euler(radius=radius, angle=90, use_eff=True, npoints=npts)
-    right = gf.path.euler(radius=radius, angle=-90, use_eff=True, npoints=npts)
-    leg = amplitude - 2 * radius
-    if leg < 0:
-        raise ValueError("the meander amplitude is below two bend radii")
-    tooth = (
-        left
-        + gf.path.straight(length=leg)
-        + right
-        + gf.path.straight(length=MEANDER_FLAT)
-        + right
-        + gf.path.straight(length=leg)
-        + left
-    )
-    tooth_span = 4 * radius + MEANDER_FLAT
-    flat = ((x1 - x0) - MEANDER_TEETH * tooth_span) / 2
-    if flat <= 0:
-        raise ValueError("the meander teeth do not fit between the facets")
-    path = gf.path.straight(length=flat)
-    for _ in range(MEANDER_TEETH):
-        path = path + tooth
-    path = path + gf.path.straight(length=flat)
-    xs = gf.cross_section.cross_section(width=BUS_WIDTH, layer=wg)
-    c = gf.Component()
-    (c << path.extrude(xs)).dmove((x0, y0))
-    return c
-
-
 def lines_component(lines: list[dict]) -> tuple[gf.Component, list[dict]]:
-    """Stack the lines at the slot pitch (a meander takes the whole slot rows its teeth reach); returns the component and line records."""
+    """Stack the lines at the slot pitch; returns the component and line records."""
     tip = _coupler_tip()
     x0, x1 = tip, DIE_WIDTH - tip
     wg = levels()["wg"]
     c = gf.Component()
     records, y = [], 0.0
     for spec in lines:
-        if spec["kind"] == "meander":
-            c << meander(spec["amplitude"], x0, x1, y)
-            records.append({**spec, "y_left": y, "y_right": y})
-            y += math.ceil((spec["amplitude"] + MEANDER_CLEAR) / SLOT_PITCH) * SLOT_PITCH
-            continue
         straight_bus(c, x0, x1, y, BUS_WIDTH, wg)
         if spec["kind"] == "crossings":
             metal_strips(c, DIE_WIDTH / 2, y, spec["count"])
         records.append({**spec, "y_left": y, "y_right": y})
         y += SLOT_PITCH
     return c, records
+
+
+RINGS_PER_ROW = 5  # assumed value: single rings per row of the test band
+
+
+def ring_rows() -> list[list[tuple[str, dict]]]:
+    """The single rings of the test band in rows: the intrinsic-Q, pulley and heater rings first, then the point-coupler spacings."""
+    rings = calibration_set()
+    first = [r for r in rings if not r[0].startswith("point_")]
+    second = [r for r in rings if r[0].startswith("point_")]
+    return [chunk for group in (first, second) for chunk in _chunks(group, RINGS_PER_ROW)]
+
+
+def _chunks(items: list, size: int) -> list[list]:
+    return [items[i : i + size] for i in range(0, len(items), size)]

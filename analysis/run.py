@@ -18,7 +18,7 @@ from analysis import inputs, models, simulate
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out" / "analysis"
 DESIGNS = ROOT / "out" / "designs"
-DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2_V1", "AIM_RUN_2_V2")
+DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2")
 
 
 def devices_of(manifest: dict) -> list[dict]:

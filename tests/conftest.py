@@ -87,3 +87,16 @@ def _activate_fake_pdk(_generic_pdk):
     if gf.get_active_pdk().name != _generic_pdk.name:
         gf.clear_cache()  # Pdk.activate() keeps cells built under the previous PDK
     _generic_pdk.activate()
+
+
+@pytest.fixture(autouse=True)
+def _restore_pdk():
+    """Whatever PDK a test activates (for example the real one), the PDK that was active before the test is active again afterwards."""
+    try:
+        previous = gf.get_active_pdk()
+    except ValueError:
+        previous = None
+    yield
+    if previous is not None and gf.get_active_pdk().name != previous.name:
+        gf.clear_cache()  # Pdk.activate() keeps cells built under the other PDK
+        previous.activate()

@@ -56,6 +56,9 @@ def _edge_coupler_cell(
     label: str,
     label_layer: gf.typings.LayerSpec | None,
     label_offset: float,
+    text_pixel: float,
+    text_offset: float,
+    text_start: float,
 ) -> gf.Component:
     xs_tip = gf.cross_section.cross_section(width=tip_width, layer=layer)
     xs_bus = gf.cross_section.cross_section(width=bus_width, layer=layer)
@@ -74,6 +77,13 @@ def _edge_coupler_cell(
         c.add_label(label, position=(facet_overlap * 0, label_offset), layer=label_layer)
     if side == "right":
         c.dmirror_x()
+    if label and text_pixel > 0:
+        text = gf.components.text_rectangular(text=label, size=text_pixel, layer=layer)
+        box = text.dbbox()
+        x0 = text_start if side == "left" else -text_start - box.width()
+        ref = c << text
+        ref.dmove((x0 - box.left, text_offset - box.bottom))
+        c.info["text_box"] = (x0, text_offset, x0 + box.width(), text_offset + box.height())
     c.info["tip_width"] = tip_width
     c.info["length"] = length
     c.info["bus_width"] = bus_width
@@ -93,6 +103,9 @@ def edge_coupler(
     bus_width: float = defaults.EDGE_COUPLER["bus_width"],
     access_length: float = defaults.EDGE_COUPLER["access_length"],
     label_offset: float = defaults.EDGE_COUPLER["label_offset"],
+    text_pixel: float = defaults.EDGE_COUPLER["text_pixel"],
+    text_offset: float = defaults.EDGE_COUPLER["text_offset"],
+    text_start: float = defaults.EDGE_COUPLER["text_start"],
     facet_overlap: float | None = None,
     dicing_margin: float | None = None,
     side: str = "left",
@@ -103,7 +116,8 @@ def edge_coupler(
 ) -> gf.Component:
     """Inverse taper. Local origin is the die edge (inner edge of the dicing band); the tip sits
     `facet_overlap` outside it. `label` (any string, such as a row, device and bus tag) is drawn as a text label on `label_layer`
-    at the die edge, `label_offset` above the axis. side='left' runs toward +x, 'right' is mirrored. Port 'o1' is the bus end.
+    at the die edge, `label_offset` above the axis, and also as printed polygon text (`text_pixel` per pixel, five pixels high) `text_offset` above the axis
+    and `text_start` from the die edge, on the coupler's layer; `text_pixel` 0 turns the printed text off. side='left' runs toward +x, 'right' is mirrored. Port 'o1' is the bus end.
 
     `facet_overlap` and `dicing_margin` default to the active PDK's assumptions. Constraints come from the active PDK unless
     overridden. Linear taper (assumed). No loss or coupling-efficiency claim. Constraint values are checked here and
@@ -128,6 +142,9 @@ def edge_coupler(
         label,
         label_layer,
         label_offset,
+        text_pixel,
+        text_offset,
+        text_start,
     )
 
 
