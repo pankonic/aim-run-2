@@ -27,6 +27,7 @@ from aim_run2_pdk.layer_map import find_lyp
 from analysis import inputs
 from designs import test_band, victor_torres, zhu
 from designs.common import split
+from designs.rows import DIE_HEIGHT
 
 ROOT = Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "out" / "designs"
@@ -68,12 +69,14 @@ DEVICE_COLORS = {"dev2": "#1f6f8b", "dev3": "#c4571a"}
 
 
 def tag(label: str) -> str:
-    """The label word of a provenance string (first label word found), 'design' when none is named."""
-    low = label.lower()
-    for word in LABEL_WORDS:
-        if word in low:
-            return word
-    return "design"
+    """The label word of a provenance string: its leading word (before the first colon or space); otherwise the word that appears earliest.
+    'design' when none is named. A word later in the text (for example 'published Qe' inside a simulated value) never decides."""
+    low = label.lower().strip()
+    lead = low.split(":")[0].split(" ")[0] if low else ""
+    if lead in LABEL_WORDS:
+        return lead
+    found = [(low.find(word), word) for word in LABEL_WORDS if word in low]
+    return min(found)[1] if found else "design"
 
 
 def entry(table: dict, key: str) -> tuple:
@@ -158,7 +161,7 @@ def die_summary(die: str) -> list[str]:
     return [
         f"{sum(rep['placed_per_family'].values())} devices in {len(rep['rows'])} rows plus a test band of {sum(t['count'] for t in rep['test_rows'])} structures",
         f"{rep['slots_per_side']} facet slots per side on the 127 um grid (owner value); {rep['slots_per_side'] * 2} couplers; unused grid positions: left {skipped['left']}, right {skipped['right']}",
-        f"content height {box[3] - box[1]:.0f} um of the die height (owner value); the waveguide tips reach into the frame as the guide requires",
+        f"content height {box[3] - box[1]:.0f} um of the {DIE_HEIGHT:g} um die height (owner value); the waveguide tips reach into the frame as the guide requires",
         f"bends per routed bus: maximum {bends['max']}, mean {bends['mean']}; {bends['two_or_fewer']} of {bends['routes']} routes have two bends or fewer",
     ]
 

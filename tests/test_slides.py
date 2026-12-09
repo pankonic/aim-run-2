@@ -13,6 +13,29 @@ def test_tag_finds_label_words():
     assert slides.tag("") == "design"
 
 
+def test_tag_uses_the_leading_word_not_a_later_mention():
+    assert slides.tag("simulated: gap for published Qe at the film thickness") == "simulated"
+    assert slides.tag("published: H Methods PDF p9") == "published"
+    assert slides.tag("simulated: FEM pulley scan: wrap reaches the published Qe") == "simulated"
+    assert slides.tag("generated from the simulated table") == "simulated"
+
+
+def test_coupling_dimensions_on_the_device_slide_read_simulated():
+    import pytest
+
+    try:
+        slides.activate_pdk()
+    except (RuntimeError, FileNotFoundError):
+        pytest.skip("local PDK missing")
+    for family in ("torres_dev1", "torres_dev2", "zhu_dev2", "zhu_dev3"):
+        lines = slides.family_parameters(family)
+        gaps = [line for line in lines if "bus gap" in line or "bus gaps" in line]
+        assert gaps and all("(simulated)" in line and "(published)" not in line for line in gaps), (
+            family,
+            gaps,
+        )
+
+
 def test_row_height_grows_with_text():
     widths = [1.0, 2.0]
     short = slides.row_height(["a", "b"], widths)
