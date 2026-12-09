@@ -2,7 +2,7 @@
 
 - Milestone: after M09 (project close)
 - Assignee: ENGINEERING
-- Status: PLANNED. Timing changed by owner 2026-12-08: run at the end of the FIRST pass through M04 to M09 (before the second pass), verbatim: "once you are done with this inital set of milestones M04 to M09, can yo do the git archive to a zip so i can send the pytho code needed to crate all of this nothing else to other people?"
+- Status: CANCELLED 2026-12-08 by the owner (verbatim, answering whether the AIM names in the code may be shared): "cancel the zip". No archive written, nothing copied to OneDrive. Reopen only on a new owner request.
 - Owner directive (verbatim): "after this whole project is done, do the git archive"
 
 ## Scope

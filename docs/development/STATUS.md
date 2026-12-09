@@ -36,7 +36,7 @@ No milestone advances automatically.
 | T-M07-E1 | ENGINEERING | APPROVED (ADR-0012), after M03-M05 push | Dies ZHU, VICTOR_TORRES, AIM_RUN_2 V1 Balanced + V2 100 GHz focus; T-M08-E1 verification; no export |
 | T-M07-E0 | ENGINEERING | APPROVED, after the M04/M05 batch | Torres row capacity study: row 1 Dev 1, row 2 Dev 2, paper parameters, ring-ring gap swept incl. 450 nm |
 | T-M06-E1 | ENGINEERING | APPROVED to plan after ADVISOR reviews the coupling table | Sweep and calibration plan; owner approves ranges, priorities, allocation |
-| T-REL-02 | ENGINEERING | PLANNED (after M09 close; owner directive) | Code-only `git archive` for external review; ADVISOR scan + owner AIM-agreement check first |
+| T-REL-02 | ENGINEERING | CANCELLED 2026-12-08 (owner: "cancel the zip") | Code-only `git archive` for external review; ADVISOR scan + owner AIM-agreement check first |
 | T-DES-01 | ENGINEERING | IN_PROGRESS (uncommitted `designs/zhu.py`, `designs/victor_torres.py`; owner created `designs/`); devices also registered in `aim_run2_pdk/cells.py` for GF+ viewing | `designs/` scripts per design writing GDS (ADR-0010); after T-M03-E7 and with M04/M05 |
 | T-M03-E8 | ENGINEERING | DONE, GO PUSH `d21469e`+`f5cf500` | Shared `pulley_coupler` (path-based fallback, ADR-0009 addendum); 158 tests; real deck 0 markers |
 | T-M04-E1 | ENGINEERING | IN_PROGRESS (uncommitted, helper running); VARIANTS move to `designs/` (ADR-0010 amendment); same heater-space and crossing rules as M05 | `create_zhu_device`; RC point default, NR pulley |
