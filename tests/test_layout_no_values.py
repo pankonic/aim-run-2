@@ -21,6 +21,7 @@ ALLOWED_CONSTANTS = {  # name -> why it is not a design choice
     "EXTRA_START": "first outward move of the lead columns in the clearance search (search parameter)",
     "EXTRA_LIMIT": "largest outward move tried in the clearance search (search parameter)",
     "EXTRA_BISECTIONS": "bisection steps refining the clearance search (search parameter)",
+    "DECK_ANGLE_LIMIT": "angle limit the official deck applies to its heater-metal space check (degrees)",
     "GROWTH": "doubling factor of the clearance search (search parameter)",
     "NO_SHIFT": "zero outward move of the lead columns (straight leads)",
     "LEG_EPS": "floating-point slack when comparing leg lengths",

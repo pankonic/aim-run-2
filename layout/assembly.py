@@ -20,6 +20,7 @@ DIGITS = 4  # metadata rounding
 EXTRA_START = 4.0  # assumed value: first outward move of the lead columns tried when the straight leads fail the measured crossing clearance (um)
 EXTRA_LIMIT = 600.0  # assumed value: largest outward move tried (um)
 EXTRA_BISECTIONS = 6  # assumed value: bisection steps that refine the least outward move
+DECK_ANGLE_LIMIT = 45  # the official deck checks heater-metal space only between edges meeting at less than this angle (degrees)
 GROWTH = 2  # the outward move doubles between attempts
 OFFSET_NOTE = "efficiency effect of the off-centre heater: assumed, unquantified"
 
@@ -244,7 +245,7 @@ def place_heaters(
                 return comp, found
             heater_metal = kdb.Region(comp.shapes(gf.get_layer(layers["heater"]))).merged()  # merged: touching pieces are one shape, not a notch
             space = round(get_constraints().heater_min_space / gf.kcl.dbu)
-            return (comp, found) if heater_metal.space_check(space).is_empty() else None  # no notch narrower than the heater-metal space
+            return (comp, found) if heater_metal.space_check(space, False, kdb.Region.Euclidian, DECK_ANGLE_LIMIT).is_empty() else None  # no notch narrower than the heater-metal space, measured as the official deck does (euclidian, angle limit)
 
         best = feasible(0.0)
         if best is None and fan_out and beyond_bus is not None:
