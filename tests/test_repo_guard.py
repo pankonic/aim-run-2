@@ -45,7 +45,7 @@ def test_no_forbidden_extensions():
     bad = [
         p
         for p in _tracked()
-        if not p.startswith(("out/", EXAMPLE_IMAGES))
+        if not p.startswith(("out/", EXAMPLE_IMAGES, FOUNDRY_DIR))
         and any(p.lower().endswith(e) for e in FORBIDDEN)
     ]
     assert not bad, bad
@@ -57,6 +57,7 @@ def test_no_forbidden_names():
 
 
 EXAMPLE_IMAGES = "docs/example layout/"  # the one folder where images are allowed
+FOUNDRY_DIR = "aim_run2_pdk/klayout/"  # the one folder where the owner-authorized foundry KLayout files are tracked
 PDK_ORIGINALS = (
     "DRC_AIM_",
     "frame_50mm2",
@@ -68,12 +69,10 @@ PDK_ORIGINALS = (
 )
 
 
-def test_no_pdk_original_is_tracked():
-    """Deck, frame file, layer properties, technology file and macros stay outside Git (generated dies are not originals)."""
-    bad = [
-        p
-        for p in _tracked()
-        if p.startswith(".local/")
+def is_pdk_original(p: str) -> bool:
+    """True for a path that looks like a foundry original, wherever it sits (the foundry folder is exempted by the callers)."""
+    return (
+        p.startswith(".local/")
         or (Path(p).suffix.lower() in {".drc", ".lydrc", ".lyp", ".lyt", ".lym"})
         or (
             not p.startswith(("out/", "docs/", "tests/"))
@@ -81,14 +80,26 @@ def test_no_pdk_original_is_tracked():
         )
         or Path(p).name
         in {"frame_50mm2.gds", "DRC_AIM_DECK.drc", "rule_selector.drc", "switch_default.drc"}
-    ]
+    )
+
+
+def test_no_pdk_original_is_tracked():
+    """Deck, frame file, layer properties, technology file and macros stay outside Git, except in the owner-authorized foundry folder."""
+    bad = [p for p in _tracked() if not p.startswith(FOUNDRY_DIR) and is_pdk_original(p)]
     assert not bad, bad
+
+
+def test_pdk_original_outside_the_foundry_folder_still_fails():
+    assert is_pdk_original("layout/DRC_AIM_DECK.drc")
+    assert is_pdk_original("aim_run2_pdk/frame_50mm2.gds")
+    assert is_pdk_original("aim_run2_pdk/klayout_copy/AIM_ThickSiN_PDK.lyp")
+    assert is_pdk_original("elsewhere/AIM_ThickSiN_PDK.lyt")
 
 
 def test_no_absolute_local_paths():
     hits = []
     for p in _tracked():
-        if p.endswith(("uv.lock", "test_repo_guard.py")):
+        if p.endswith(("uv.lock", "test_repo_guard.py")) or p.startswith(FOUNDRY_DIR):
             continue
         try:
             text = (REPO_ROOT / p).read_text(encoding="utf-8")
@@ -110,7 +121,7 @@ def test_no_tracked_text_file_holds_a_local_path():
     """Every tracked text file, out/ included, is free of drive-letter paths, user folders, AppData and OneDrive."""
     hits = []
     for p in _tracked():
-        if p.endswith(("uv.lock", "test_repo_guard.py")):
+        if p.endswith(("uv.lock", "test_repo_guard.py")) or p.startswith(FOUNDRY_DIR):
             continue
         try:
             text = (REPO_ROOT / p).read_text(encoding="utf-8")

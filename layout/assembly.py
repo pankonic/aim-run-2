@@ -230,7 +230,7 @@ def place_heaters(
                 )
             return comp, found
 
-        # ADR-0009 amendment: the criterion is the measured edge-to-edge distance between the crossed bus and every ring at the crossing.
+        # Criterion: it is the measured edge-to-edge distance between the crossed bus and every ring at the crossing.
         # The leads leave the arc ends straight; only where that measurement fails are the columns moved outward, by the least distance
         # (doubling search, then bisection), so a lead is never swung out to a ring radius from the coupling point.
         def feasible(extra: float):
