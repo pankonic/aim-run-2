@@ -1,4 +1,4 @@
-"""Run the SAX analysis on the manifests of the dies: CSV summaries and plots in out/analysis (ignored). Every result is a prediction.
+"""Run the SAX analysis on the manifests of the dies: CSV summaries and plots in out/analysis (tracked). Every result is a prediction.
 
 Run: `uv run python -m analysis.run`. Needs the manifests written by the die scripts.
 """
