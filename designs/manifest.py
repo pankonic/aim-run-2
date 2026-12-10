@@ -12,7 +12,6 @@ from pathlib import Path
 
 import gdsfactory as gf
 
-from designs.common import split
 from layout.layers import levels
 from layout.measure import layer_region
 
@@ -44,16 +43,10 @@ def write_manifest(
     tables: dict[str, dict],
     coupled: dict[str, list[str]],
 ) -> tuple[Path, Path]:
-    """Write `<stem>.manifest.json` and `.manifest.csv`; `tables` are the (value, label) tables of the design, `coupled` bus -> rings."""
+    """Write `<stem>.manifest.json` and `.manifest.csv`; `tables` are the plain-value tables of the design, `coupled` bus -> rings."""
     info = comp.info
-    prefix = split(tables["device"]["label_prefix"])[0]
-    params = {
-        group: {
-            k: {"value": _plain(v), "label": lab}
-            for k, (v, lab) in ((k, split(e)) for k, e in table.items())
-        }
-        for group, table in tables.items()
-    }
+    prefix = tables["device"]["label_prefix"]
+    params = {group: {k: _plain(v) for k, v in table.items()} for group, table in tables.items()}
     digest = geometry_hash(comp)
     rows = []
     for port in comp.ports:

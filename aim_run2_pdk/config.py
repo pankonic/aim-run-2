@@ -4,9 +4,9 @@ import os
 import tomllib
 from pathlib import Path
 
-KEYS = ("AIM_PDK_ROOT", "AIM_PAPERS_ROOT", "AIM_REFERENCE_ROOT", "AIM_VAULT_ROOT", "KLAYOUT_EXE")
+KEYS = ("AIM_PDK_ROOT", "KLAYOUT_EXE")
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PDK_ROOT = Path(__file__).resolve().parent / "klayout"  # local foundry files (git-ignored by file type)
+DEFAULT_PDK_ROOT = Path(__file__).resolve().parent / "klayout"  # foundry KLayout files, tracked unmodified
 
 
 def load_config(path: Path | None = None) -> dict[str, str]:

@@ -1,4 +1,4 @@
-"""Dies: blocks (device rows, test lines, test rings) stacked from the bottom, every facet slot on one grid (the die's facet pitch), labels and manifests.
+"""Dies: blocks (device rows) stacked from the bottom, every facet slot on one grid (the die's facet pitch), labels and manifests.
 
 A block is built in its own frame, with its slots on the grid, and moved up by a multiple of the slot pitch. Rows are numbered from the
 bottom, columns A, B, ... from the left; test rows carry the prefix T. Each die is a list of rows (family, devices) from its design file.
@@ -17,55 +17,45 @@ import klayout.db as kdb
 
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.frame import add_frame, check_frame
-from designs import sweeps, test_band, victor_torres, zhu
+from designs import sweeps, victor_torres, zhu
 from designs.common import write_gds
 from designs.rows import (
     DIE_HEIGHT,
     DIE_WIDTH,
-    RING_SINGLE,
     SLOT_PITCH,
     TORRES_DUAL,
-    TORRES_SINGLE,
+    VALUES,
     ZHU_DUAL,
     build_row,
     label_kwargs,
 )
 from layout import defaults
 from layout.constraints import get_constraints
-from layout.couplers import edge_coupler
 from layout.layers import layer_pair, levels
 
-END_MARGIN = (
-    200.0  # owner value: end margin of the facet slots at the top and the bottom of the die (um); raised from 100 because the bottom row sat too close to the die edge
-)
-BLOCK_SEPARATION = 10.0  # assumed value: free vertical distance between two blocks (um)
+END_MARGIN = VALUES["end_margin"]  # end margin of the facet slots at the top and the bottom of the die (um)
+BLOCK_SEPARATION = VALUES["block_separation"]  # free vertical distance between two blocks (um)
 ONE_PITCH = 1  # one slot pitch, as a count of pitches
 ROUND_SLACK = 1e-9  # floating-point slack when rounding up to a slot line
-TEXT_PART_MAX = 40.0  # assumed value: largest size of one printed character (um); larger pieces are waveguide parts
-PROBE_KEEPOUT = 30.0  # assumed value: free distance around every probe pad (um)
+TEXT_PART_MAX = defaults.EDGE_COUPLER["text_piece_max"]  # largest size of one printed character (um); larger pieces are waveguide parts
+PROBE_KEEPOUT = VALUES["probe_keepout"]  # free distance around every probe pad (um)
 
 _IDS = itertools.count()  # makes every block cell name unique within one process
 FAMILIES = {
-    "torres_dev1": (
+    "torres_design1": (
         TORRES_DUAL,
         victor_torres.make_device,
-        "dev1",
+        "design1",
         victor_torres.gaps_for,
     ),
-    "torres_dev2": (
+    "torres_design2": (
         TORRES_DUAL,
         victor_torres.make_device,
-        "dev2",
+        "design2",
         victor_torres.gaps_for,
     ),
-    "torres_dev1_ref": (
-        TORRES_SINGLE,
-        victor_torres.make_device,
-        "dev1_ref",
-        victor_torres.gaps_for,
-    ),
-    "zhu_dev2": (ZHU_DUAL, zhu.make_device, "dev2", zhu.gaps_for),
-    "zhu_dev3": (ZHU_DUAL, zhu.make_device, "dev3", lambda n: zhu.gaps_for(n, "dev3")),
+    "zhu_design1": (ZHU_DUAL, zhu.make_device, "design1", zhu.gaps_for),
+    "zhu_design2": (ZHU_DUAL, zhu.make_device, "design2", lambda n: zhu.gaps_for(n, "design2")),
 }
 
 
@@ -166,96 +156,7 @@ def dual_block(
     )
 
 
-def rings_block(
-    specs: list[tuple[str, dict]],
-    row: str,
-    bundle: bool = False,
-    pitch: float = SLOT_PITCH,
-    label_layer: str | None = "LABEL",
-) -> Block:
-    """A row of single-bus test rings (labels T<row><column>)."""
-    devices = [test_band.ring_structure(**kw) for _, kw in specs]
-    c, records, boxes = build_row(
-        devices,
-        RING_SINGLE,
-        None,
-        None,
-        name=f"block_rings_{row}_{next(_IDS)}",
-        label_of=lambda k, port, side: f"T{row}{column(k)}",
-        on_grid=True,
-        bundle=bundle,
-        pitch=pitch,
-        label_layer=label_layer,
-    )
-    lo, hi = c.dbbox().bottom, c.dbbox().top
-    return Block(
-        "rings",
-        "test_rings",
-        len(specs),
-        c,
-        records,
-        lo,
-        hi,
-        len(specs),
-        max(r["length_um"] for r in records),
-        {"structures": [n for n, _ in specs], "row": row, "boxes": _boxes(boxes)},
-    )
-
-
-def lines_block(
-    lines: list[dict], row: str, pitch: float = SLOT_PITCH, label_layer: str | None = "LABEL"
-) -> Block:
-    """Test lines from the left to the right facet: one slot per side for each line."""
-    body, recs = test_band.lines_component(lines, pitch)
-    c = gf.Component(f"block_lines_{row}_{next(_IDS)}")
-    c << body
-    tip_edge = edge_coupler("WG", side="left")
-    records = []
-    for k, rec in enumerate(recs):
-        label = f"T{row}{column(k)}"
-        for side, y in (("left", rec["y_left"]), ("right", rec["y_right"])):
-            ec = c << edge_coupler(
-                "WG",
-                bus_width=test_band.BUS_WIDTH,
-                side=side,
-                label=label,
-                label_layer=label_layer,
-                **label_kwargs(pitch),
-            )
-            ec.dmove((0 if side == "left" else DIE_WIDTH, y))
-            records.append(
-                {
-                    "side": side,
-                    "label": label,
-                    "slot_y": y,
-                    "device": k,
-                    "port": rec["name"],
-                    "length_um": 0.0,
-                    "bends": 0,
-                    "kind": rec["kind"],
-                }
-            )
-    del tip_edge
-    bb = c.dbbox()
-    return Block(
-        "lines",
-        "test_lines",
-        len(lines),
-        c,
-        records,
-        bb.bottom,
-        bb.top,
-        len(lines),
-        0.0,
-        {
-            "lines": [r["name"] for r in recs],
-            "row": row,
-            "boxes": [(0.0, bb.bottom, DIE_WIDTH, bb.top)],
-        },  # metal strips of the crossing lines are not pads,
-    )
-
-
-SIMPLIFY = 1.0  # assumed value: tolerance (um) of the simplified outlines used for the clearance tests between blocks; the clearances include it
+SIMPLIFY = VALUES["simplify"]  # tolerance (um) of the simplified outlines used for the clearance tests between blocks; the clearances include it
 
 
 def _regions(component: gf.Component) -> tuple[kdb.Region, kdb.Region]:
@@ -358,9 +259,7 @@ def stack(
             records.append(
                 {
                     **{k: v for k, v in r.items() if k not in ("route", "waypoints")},
-                    "slot_y_die": r["slot_y"] + b.detail["shift"]
-                    if b.kind == "lines"
-                    else (r["slot_y"] if r["side"] == "left" else -r["slot_y"]) + b.detail["shift"],
+                    "slot_y_die": (r["slot_y"] if r["side"] == "left" else -r["slot_y"]) + b.detail["shift"],
                     "block": b.detail["row"],
                     "family": b.family,
                 }
@@ -479,57 +378,27 @@ def _label_layer(variant: dict) -> str | None:
     return "LABEL" if variant.get("label_records", True) else None
 
 
-def test_blocks(variant: dict) -> list[Block]:
-    """Test rows, bottom to top: the ring row and the lines; or two straight-throughs for the development dies."""
-    blocks = []
-    pitch = variant.get("pitch", SLOT_PITCH)
-    layer = _label_layer(variant)
-    if variant["test"] == "band":
-        rows = test_band.ring_rows()
-        blocks += [
-            rings_block(specs, str(i + 1), variant.get("routed", False), pitch, layer)
-            for i, specs in enumerate(rows)
-        ]
-        blocks.append(lines_block(test_band.line_blocks_spec(), str(len(rows) + 1), pitch, layer))
-    elif variant["test"] == "lines":
-        blocks.append(
-            lines_block(
-                [
-                    {"name": f"straight_{i + 1}", "kind": "straight"}
-                    for i in range(variant["lines"])
-                ],
-                "1",
-                pitch,
-                layer,
-            )
-        )
-    return blocks
-
-
 def build_die(name: str, variant: dict, out_dir: Path) -> dict:
     """Build, stack, read back and write one die; returns the report (placed devices per family, slots, heights, checks).
 
-    `variant["rows"]` lists the device rows bottom to top as (family, devices); `variant["test"]` is "band" (test rings and lines),
-    "lines" (a few straight-throughs) or None; `variant["pitch"]` is the facet pitch (default `SLOT_PITCH`) and `variant["routed"]`
+    `variant["rows"]` lists the device rows bottom to top as (family, devices); `variant["pitch"]` is the facet pitch (default `SLOT_PITCH`) and `variant["routed"]`
     selects the bundle routing (nearest device straight, every other route two bends). A die whose rows do not fit raises ValueError.
     """
     pitch = variant.get("pitch", SLOT_PITCH)
-    tests = test_blocks(variant)
     duals = [
         dual_block(family, n, str(i + 1), variant.get("routed", False), pitch, _label_layer(variant))
         for i, (family, n) in enumerate(variant["rows"])
     ]
-    die, records = stack(duals + tests, name, pitch)
+    die, records = stack(duals, name, pitch)
     parts = sum(b.count * FAMILIES[b.family][0].parts for b in duals)
-    parts += sum(b.count * (2 if b.kind == "rings" else 1) for b in tests)
     pdk_root = load_config()["AIM_PDK_ROOT"]
     add_frame(die, pdk_root)
-    slots = sum(b.slots_per_side for b in duals + tests)
+    slots = sum(b.slots_per_side for b in duals)
     check = readback(
         die,
         str(out_dir / f"{name}.gds"),
         parts,
-        [bx for b in duals + tests for bx in b.detail.get("boxes_die", [])],
+        [bx for b in duals for bx in b.detail.get("boxes_die", [])],
         pdk_root=pdk_root,
         tips=2 * slots,
     )
@@ -549,29 +418,19 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
                 "y_range_um": [round(v, 1) for v in b.detail["y_range"]],
                 "slots_per_side": b.slots_per_side,
                 "longest_route_um": round(b.longest_route_um),
-                "pitch_um": round(pitch_of(b, duals + tests), 1),
+                "pitch_um": round(pitch_of(b, duals), 1),
             }
             for b in duals
-        ],
-        "test_rows": [
-            {
-                "kind": b.kind,
-                "count": b.count,
-                "row": b.detail["row"],
-                "y_range_um": [round(v, 1) for v in b.detail["y_range"]],
-                "slots_per_side": b.slots_per_side,
-            }
-            for b in tests
         ],
         "placed_per_family": placed,
         "skipped_slots": skipped_slots(records, pitch),
         "pitch_um": pitch,
         "bends": bend_summary(records),
-        "slots_per_side": sum(b.slots_per_side for b in duals + tests),
+        "slots_per_side": sum(b.slots_per_side for b in duals),
         "check": {k: v for k, v in check.items() if k != "labels"},
         "labels": check["labels"],
     }
-    write_manifest(out_dir, name, duals + tests, records, report)
+    write_manifest(out_dir, name, duals, records, report)
     return report
 
 
@@ -595,15 +454,14 @@ def write_manifest(
         }
         if block.kind == "dual":
             gap = block.detail["ring_ring_um"][r["device"]]
-            fam_key = r["family"]
-            table = "torres_" + fam_key.split("_")[1] if fam_key.startswith("torres") else fam_key
+            table = r["family"]
             entry["route_length_um"] = r.get("length_um", 0.0)
             entry["bends"] = r.get("bends", 0)
             entry["crossings_on_bus"] = block.detail["crossings"][r["device"]].get(
                 _bus(r["port"]), 0
             )
             entry["ring_ring_um"] = gap
-            entry["predicted_j_over_2pi_ghz"] = sweeps.predicted_j(table.replace("_ref", ""), gap)
+            entry["predicted_j_over_2pi_ghz"] = sweeps.predicted_j(table, gap)
         rows.append(entry)
     rows.sort(key=lambda e: (e["side"], e["y_um"]))
     (out_dir / f"{name}.manifest.json").write_text(

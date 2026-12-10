@@ -1,14 +1,14 @@
-"""The routed alternate die: facet pitch is one parameter, bundle routes have at most two bends, labels fit the pitch."""
+"""Bundle routing: facet pitch is one parameter, bundle routes have at most two bends, labels fit the pitch."""
 
 import pytest
 
 from aim_run2_pdk import activate_pdk
-from designs import aim_run_2, die
+from designs import die
 from designs.rows import SLOT_PITCH, TEXT_ROWS, label_kwargs, label_style
 from layout import defaults
 from layout.routing import RowDevice, bundle_slots
 
-TEST_PITCH = 20.0  # test value: a pitch below the normal one
+TIGHT_PITCH = 26.0  # test value: a pitch below the normal one that needs bundle routing
 
 
 @pytest.fixture(autouse=True)
@@ -42,17 +42,15 @@ def test_bundle_slots_nearest_straight_and_the_rest_above_the_lanes():
 def test_label_style_follows_the_pitch():
     normal = (defaults.EDGE_COUPLER["text_pixel"], defaults.EDGE_COUPLER["text_offset"])
     assert label_style(SLOT_PITCH) == normal and label_kwargs(SLOT_PITCH) == {}
-    pixel, offset = label_style(TEST_PITCH)
+    pixel, offset = label_style(TIGHT_PITCH)
     assert pixel == defaults.EDGE_COUPLER["text_pixel_tight"]
-    assert 0 < offset and offset + TEXT_ROWS * pixel < TEST_PITCH  # inside the space between two couplers
+    assert 0 < offset and offset + TEXT_ROWS * pixel < TIGHT_PITCH  # inside the space between two couplers
 
 
-@pytest.mark.parametrize("pitch", [aim_run_2.ROUTED_SLOT_PITCH, SLOT_PITCH])
+@pytest.mark.parametrize("pitch", [TIGHT_PITCH, SLOT_PITCH])
 def test_the_slot_grid_follows_the_pitch_of_the_die_variant(pitch, tmp_path):
     variant = {
-        "rows": [("zhu_dev2", 2)],
-        "test": "lines",
-        "lines": 2,
+        "rows": [("zhu_design1", 2)],
         "routed": True,
         "pitch": pitch,
     }

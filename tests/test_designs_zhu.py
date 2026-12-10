@@ -9,7 +9,6 @@ import pytest
 
 from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
-from designs.common import split
 from layout import defaults
 from layout.settings import BusSettings, CouplerSettings, CrossingSettings, HeaterSettings
 from layout.zhu import create_zhu_device
@@ -35,10 +34,11 @@ def zhu_script():
     return load()
 
 
-@pytest.mark.parametrize("device", ["dev2", "dev3"])
+@pytest.mark.parametrize("device", ["design1", "design2"])
 def test_every_factory_argument_is_written_out(device):
     mod = load()
-    assert set(mod.parameters(device)) == set(inspect.signature(create_zhu_device).parameters)
+    given = set(mod.parameters(device)) | {"placeholders"}  # placeholders: test values, none in a design
+    assert given == set(inspect.signature(create_zhu_device).parameters)
     for table, cls in ((mod.BUS, BusSettings),):
         assert set(table) == {f.name for f in dataclasses.fields(cls)}
 
@@ -55,43 +55,40 @@ def test_shared_settings_tables_cover_every_field():
 
 
 def test_published_widths_and_simulated_radii():
-    dev2, dev3 = load().DEVICES["dev2"], load().DEVICES["dev3"]
-    assert (split(dev2["nr_width"])[0], split(dev2["rc_width"])[0]) == (1.8, 1.5)  # published: Z p3
-    assert (split(dev3["nr_width"])[0], split(dev3["rc_width"])[0]) == (
+    dev2, dev3 = (defaults.arguments(load().DEVICES[d], defaults.ZHU_NAMES) for d in ("design1", "design2"))
+    assert (dev2["nr_width"], dev2["rc_width"]) == (1.8, 1.5)  # published: Z p3
+    assert (dev3["nr_width"], dev3["rc_width"]) == (
         3.4,
         1.8,
     )  # published: Z p4, Methods p8
-    assert split(dev2["nr_width"])[1].startswith("published") and split(dev3["nr_radius"])[
-        1
-    ].startswith("simulated")
-    assert (split(dev2["nr_radius"])[0], split(dev2["rc_radius"])[0]) == (
+    assert (dev2["nr_radius"], dev2["rc_radius"]) == (
         225.726,
         247.664,
     )  # simulated: FEM ring solver, 750 nm film
-    assert (split(dev3["nr_radius"])[0], split(dev3["rc_radius"])[0]) == (
+    assert (dev3["nr_radius"], dev3["rc_radius"]) == (
         227.936,
         250.812,
     )  # simulated: FEM ring solver, 750 nm film
 
 
-def test_dev2_equals_the_factory_defaults_except_where_noted():
+def test_design1_equals_the_factory_defaults_except_where_noted():
     mod = load()
     for key, value in defaults.ZHU_DEV2.items():
-        assert mod.DEVICES["dev2"][key][0] == value
+        assert defaults.arguments(mod.DEVICES["design1"], defaults.ZHU_NAMES)[key] == value
 
 
-@pytest.mark.parametrize("device", ["dev2", "dev3"])
+@pytest.mark.parametrize("device", ["design1", "design2"])
 def test_builders_make_the_device(zhu_script, device):
     comp = zhu_script.build(device)
-    table = zhu_script.DEVICES[device]
-    assert comp.info["name"] == split(table["name"])[0]
+    table = defaults.arguments(zhu_script.DEVICES[device], defaults.ZHU_NAMES)
+    assert comp.info["name"] == table["name"]
     assert (comp.info["nr_width"], comp.info["rc_width"]) == (
-        split(table["nr_width"])[0],
-        split(table["rc_width"])[0],
+        table["nr_width"],
+        table["rc_width"],
     )
     assert (comp.info["nr_radius"], comp.info["rc_radius"]) == (
-        split(table["nr_radius"])[0],
-        split(table["rc_radius"])[0],
+        table["nr_radius"],
+        table["rc_radius"],
     )
     assert comp.info["rc_bus_coupling"] == "pulley"
     assert comp.info["lead_crossings"] == 4
@@ -103,5 +100,5 @@ def test_builders_make_the_device(zhu_script, device):
 
 def test_main_writes_both_gds(zhu_script, tmp_path):
     paths = zhu_script.main(tmp_path / "designs")
-    assert [p.name for p in paths] == ["zhu_dev2.gds", "zhu_dev3.gds"]
+    assert [p.name for p in paths] == ["zhu_design1.gds", "zhu_design2.gds"]
     assert all(p.stat().st_size > 0 for p in paths)

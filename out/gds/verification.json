@@ -1,0 +1,90 @@
+{
+ "versions": {
+  "klayout": "KLayout 0.30.13",
+  "deck": "DRC_AIM_ThickSiN_PIC.lydrc"
+ },
+ "dies": [
+  {
+   "die": "ZHU",
+   "frame_check": {
+    "frame_present": true,
+    "frame_matches_foundry_file": true,
+    "tips_in_frame": 96,
+    "tip_depth_um": [
+     10.0,
+     10.0
+    ],
+    "content_bbox_um": [
+     -10.0,
+     260.1,
+     6010.0,
+     7030.0
+    ],
+    "violations": []
+   },
+   "printed_labels": {
+    "couplers": 96,
+    "without_printed_text": [],
+    "wrong_piece_count": [],
+    "unique_per_facet": true,
+    "distinct_labels": 48
+   },
+   "sha256": "7d59b08a2ceba4105a53b7c2bd26b7d957e11003484028dbca507e1750e2c6d5",
+   "bytes": 8695264,
+   "deck_categories": 106,
+   "deck_markers": {},
+   "recommended_space_markers": 0,
+   "other_markers": {},
+   "labels_in_gds": 96,
+   "labels_in_manifest": 96,
+   "label_records_in_gds": true,
+   "labels_agree": true,
+   "labels_unique_per_side": true,
+   "couplers_per_side": {
+    "left": 48,
+    "right": 48
+   }
+  },
+  {
+   "die": "VICTOR_TORRES",
+   "frame_check": {
+    "frame_present": true,
+    "frame_matches_foundry_file": true,
+    "tips_in_frame": 56,
+    "tip_depth_um": [
+     10.0,
+     10.0
+    ],
+    "content_bbox_um": [
+     -10.0,
+     253.1,
+     6010.0,
+     4871.0
+    ],
+    "violations": []
+   },
+   "printed_labels": {
+    "couplers": 56,
+    "without_printed_text": [],
+    "wrong_piece_count": [],
+    "unique_per_facet": true,
+    "distinct_labels": 28
+   },
+   "sha256": "48574b8eff7afc1f32a52fd5056145656e14e08d708c33ac643204e58e9d0dc3",
+   "bytes": 6877720,
+   "deck_categories": 106,
+   "deck_markers": {},
+   "recommended_space_markers": 0,
+   "other_markers": {},
+   "labels_in_gds": 56,
+   "labels_in_manifest": 56,
+   "label_records_in_gds": true,
+   "labels_agree": true,
+   "labels_unique_per_side": true,
+   "couplers_per_side": {
+    "left": 28,
+    "right": 28
+   }
+  }
+ ]
+}

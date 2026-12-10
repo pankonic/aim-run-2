@@ -17,8 +17,8 @@ from analysis import inputs, models, simulate
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out" / "analysis"
-DESIGNS = ROOT / "out" / "designs"
-DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2")
+DESIGNS = ROOT / "out" / "gds"
+DIES = ("ZHU", "VICTOR_TORRES")
 
 
 def devices_of(manifest: dict) -> list[dict]:
@@ -64,7 +64,7 @@ def run_die(name: str, out: Path = OUT, q0_values=inputs.Q0_SWEEP) -> dict:
                         "heater_half_range_rad": h["half_range_rad"],
                     }
                 )
-            elif not fam.endswith("ref"):
+            else:
                 key = fam.split("_")[1]
                 m = simulate.torres_shift(key, dev["j_ghz"], q0, torres_model)
                 rows.append(
@@ -97,7 +97,7 @@ def run_die(name: str, out: Path = OUT, q0_values=inputs.Q0_SWEEP) -> dict:
 
 
 def plot_examples(out: Path = OUT) -> list[Path]:
-    """Spectra of one device per family at the middle intrinsic Q, and the test-ring spectra (predicted)."""
+    """Spectra of one device per family at the middle intrinsic Q, (predicted)."""
     out.mkdir(parents=True, exist_ok=True)
     written = []
     q0 = inputs.Q0_SWEEP[1]
@@ -105,7 +105,7 @@ def plot_examples(out: Path = OUT) -> list[Path]:
     torres_model = models.build(models.torres_netlist())
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     for ax, dev, j in zip(
-        axes, ("dev2", "dev3"), (1.357, 0.526), strict=True
+        axes, ("design1", "design2"), (1.357, 0.526), strict=True
     ):  # simulated J/2pi of the first sweep points (FEM, 750 nm)
         wls = simulate.wavelengths(0.4, 1601)
         sp = simulate.spectrum(
@@ -128,7 +128,7 @@ def plot_examples(out: Path = OUT) -> list[Path]:
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     for ax, dev, j in zip(
-        axes, ("dev1", "dev2"), (1.642, 0.964), strict=True
+        axes, ("design1", "design2"), (1.642, 0.964), strict=True
     ):  # simulated J/2pi at the published reference spacing (FEM, 750 nm)
         wls = simulate.wavelengths(0.2, 1201)
         sp = simulate.spectrum(
@@ -146,27 +146,6 @@ def plot_examples(out: Path = OUT) -> list[Path]:
         ax.legend()
     fig.tight_layout()
     written.append(out / "torres_spectra.png")
-    fig.savefig(written[-1], dpi=120)
-    plt.close(fig)
-    fig, ax = plt.subplots(figsize=(6, 4))
-    for q in inputs.Q0_SWEEP:
-        r = simulate.ring_spectrum(
-            inputs.ZHU["dev2"]["nr"]["radius"],
-            inputs.ZHU["dev2"]["nr"]["ng"],
-            q,
-            simulate.point_qe(0.8),
-        )
-        ax.plot(
-            simulate.to_ghz(r["wls"]), 10 * np.log10(r["thru"] + 1e-12), label=f"Q0 {q / 1e6:g} M"
-        )
-    ax.set(
-        title="Test ring (point coupler, weak coupling) predicted",
-        xlabel="offset from the pump (GHz)",
-        ylabel="transmission (dB)",
-    )
-    ax.legend()
-    fig.tight_layout()
-    written.append(out / "test_ring_spectra.png")
     fig.savefig(written[-1], dpi=120)
     plt.close(fig)
     return written

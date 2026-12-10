@@ -35,15 +35,15 @@ Recommended sibling directories (confirm actual paths at initialization):
 ```text
 AIM Run 2/
   aim-run-2/        # Git repository
-  PDK/              # confidential official foundry files, external to Git
+  PDK/              # confidential official foundry files; the KLayout files are also tracked in aim-run-2/aim_run2_pdk/klayout/ (owner decision)
   Papers/           # two research papers
   Previous Run/     # reference code, read-only initially
-  Obsidian/         # project vault, external to Git
+  development/      # project records (STATUS, decisions, tasks, plans, handoffs), outside Git, no version history
 ```
 
 - Treat all foundry material, email amendments, generated rule extracts, and potentially derived layouts as confidential until the owner confirms permitted handling. Private GitHub does not itself authorize disclosure. Do not upload PDK files, rule decks, macros, confidential excerpts, logs, GDS or screenshots to remote services, including AI services, without applicable authorization. Confirm whether Claude Code may process these files before reading them; local filesystem access does not imply local model processing.
-- Keep original PDK files immutable. Do not modify or redistribute official decks. Use local environment variables `AIM_PDK_ROOT`, `AIM_PAPERS_ROOT`, `AIM_REFERENCE_ROOT`, `AIM_VAULT_ROOT`, and `KLAYOUT_EXE` as appropriate. Store actual paths in ignored local configuration; provide only sanitized examples.
-- Git-ignore local configuration, confidential inputs and derived data, `out/`, GDS/OAS, DRC reports, logs, caches, credentials and private vault content. Inspect staged changes and history before any push; do not rely on .gitignore alone. If confidential content is accidentally tracked, stop and notify the owner before remediation.
+- Keep original PDK files immutable. Do not modify or redistribute official decks. Use the local settings `KLAYOUT_EXE` and, only to override the in-repo `aim_run2_pdk/klayout/` folder, `AIM_PDK_ROOT`. Store actual paths in ignored local configuration; provide only sanitized examples.
+- Git-ignore local configuration, logs, caches, credentials and private vault content. By owner decision `out/` (generated GDS, DRC reports, manifests) and the foundry KLayout files in `aim_run2_pdk/klayout/` are tracked in the private repository; the KLayout files are never edited and never read by AI sessions. Inspect staged changes and history before any push; do not rely on .gitignore alone. If confidential content is accidentally tracked, stop and notify the owner before remediation.
 - Keep public research citations separate from confidential process evidence. Use local-only identifiers and references for restricted documents. Never copy confidential values into tracked code or documentation unless explicitly authorized; use local configuration for those values.
 
 ## 4. Foundry PDK audit (mandatory before design freeze)
@@ -56,7 +56,7 @@ Owner-provided email requirements are a local amendment input. Obtain the email 
 
 ## 5. Research and design baseline
 
-Owner-selected targets: 1550 nm pump, approximately 100 GHz main-resonator FSR, 6000 x 8500 µm proposed die, 750 nm SiN, independent heaters above each ring, two optical buses per device, 127 µm facet pitch, 0.2 µm inverse-taper tip, 300 µm taper length, gap-first sweeps. Treat all geometry as provisional until foundry and optical checks are complete. Unknown pad size, margins, cladding, fiber mode, routing radius and layer mapping must be resolved or explicitly marked preview-only.
+Owner-selected targets: 1550 nm pump, approximately 100 GHz main-resonator FSR, 6000 x 8500 µm proposed die, 750 nm SiN, independent heaters above each ring, two optical buses per device, facet pitch set per die in its config file (127 µm default), 0.2 µm inverse-taper tip, 300 µm taper length, gap-first sweeps. Treat all geometry as provisional until foundry and optical checks are complete. Unknown pad size, margins, cladding, fiber mode, routing radius and layer mapping must be resolved or explicitly marked preview-only.
 
 Research sources:
 - Zhu et al., *Power-efficient ultra-broadband soliton microcombs in resonantly-coupled microresonators*, DOI 10.1038/s41377-026-02186-9. Inspect figures, methods and supplementary information. Preserve RC-to-NR pumping topology, separate buses and published pulley coupling where applicable. Distinguish high-power and octave-spanning variants; do not conflate their widths, FSRs or coupling targets.
@@ -67,24 +67,21 @@ Create a parameter provenance matrix: parameter, value, units, source/figure/pag
 ## 6. Engineering architecture
 
 ```text
-pdk/                  # non-confidential integration code only
-layout/               # device cells, heaters, sweeps, placement, routing, viewer
-  zhu.py
-  victor_torres.py
-  heaters.py
-  sweeps.py
-  routing.py
-  die.py
-  viewer.py
-  config.py
+aim_run2_pdk/         # AIM PDK package: layers, cross-sections, frame, DRC runner, local configuration
+  klayout/            # foundry KLayout files (tracked, never edited)
+layout/               # reusable device toolbox, works with any PDK: devices, heaters, couplers, routing
+designs/              # die scripts: what goes on each die, verification
+configs/              # design values (TOML), one file per die plus shared defaults
+analysis/             # local SAX simulation
+archive/              # retired designs, frozen
 tests/
-docs/development/     # sanitized plans, decisions, handoffs and task queue
-out/                  # ignored local generated outputs
+out/                  # generated outputs, tracked
 main.py
 pyproject.toml
 CLAUDE.md
 README.md
 ```
+Project records (plans, decisions, handoffs, tasks, STATUS) live in `../development/`, outside the repository.
 
 Audit previous-run Python code without modifying it. Identify its GDSFactory version, deprecated APIs, reusable geometry, licensing and confidential content. Reuse only validated, permitted pieces. Select latest compatible stable GDSFactory (not prerelease) after checking Python, kfactory and KLayout compatibility; pin the resolved environment using uv and a lockfile. Verify APIs against installed version and official documentation, not guessed signatures. Prefer native cells, cross-sections, ports, Euler bends, tapers and routing. Avoid introducing MRDK/PICFlow or custom frameworks unless justified and approved.
 
@@ -129,7 +126,7 @@ Advisor may propose parallel work only with explicit dependencies and no overlap
 
 ## 10. Coordination protocol
 
-Use durable sanitized files in `docs/development/` (or an ignored local coordination directory for confidential content): `plans/Mxx.md`, `handoffs/Mxx.md`, `decisions/ADR-xxxx.md`, `tasks/`, and `STATUS.md`. Advisor owns assignments, decisions and STATUS; Engineering owns plans and engineering handoffs; Documentation owns vault and documentation acknowledgments. Do not concurrently edit the same file. Use unique task IDs and atomic writes. If sessions have separate worktrees, explicitly transfer or synchronize approved files; do not assume shared state. Human relay is the fallback when no shared filesystem or messaging exists.
+Use durable sanitized files in `../development/` (outside the repository) (or an ignored local coordination directory for confidential content): `plans/Mxx.md`, `handoffs/Mxx.md`, `decisions/ADR-xxxx.md`, `tasks/`, and `STATUS.md`. Advisor owns assignments, decisions and STATUS; Engineering owns plans and engineering handoffs; Documentation owns vault and documentation acknowledgments. Do not concurrently edit the same file. Use unique task IDs and atomic writes. If sessions have separate worktrees, explicitly transfer or synchronize approved files; do not assume shared state. Human relay is the fallback when no shared filesystem or messaging exists.
 
 Workflow: advisor assignment → worker plan → advisor review → owner approval if required → written authorization → implementation → tests → handoff → advisor verification → documentation update → advisor close → STOP. A new milestone requires a new assignment. On startup read STATUS and relevant records, check Git status, identify role and current authorized task; do not resume stale work blindly.
 

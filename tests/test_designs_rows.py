@@ -21,7 +21,7 @@ def pdk():
 
 
 @pytest.mark.parametrize(
-    "module, device, family", [(vt, "dev1", TORRES_DUAL), (zr, "dev2", ZHU_DUAL)]
+    "module, device, family", [(vt, "design1", TORRES_DUAL), (zr, "design1", ZHU_DUAL)]
 )
 def test_two_device_row_on_the_real_pdk(module, device, family, tmp_path):
     gaps = module.gaps_for(2)

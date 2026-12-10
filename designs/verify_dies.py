@@ -1,6 +1,6 @@
 """Verification of the three dies: official deck, supplemental frame check, printed labels, manifest against GDS, checksums, tool versions.
 
-Run: `uv run python designs/verify_dies.py`. Writes `out/designs/verification.json` (ignored). The foundry export macro is not run.
+Run: `uv run python designs/verify_dies.py`. Writes `out/gds/verification.json` (ignored). The foundry export macro is not run.
 """
 
 import hashlib
@@ -15,13 +15,14 @@ from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import category_count, deck_path, run_deck
 from aim_run2_pdk.frame import check_frame
 from designs.die import _iter, printed_parts
-from designs.rows import SLOT_PITCH
+from designs.rows import SLOT_PITCH, VALUES
+from layout import defaults
 from layout.layers import levels
 
-OUT = Path(__file__).resolve().parents[1] / "out" / "designs"
-DIES = ("ZHU", "VICTOR_TORRES", "AIM_RUN_2", "AIM_RUN_2_V1_ROUTED")
-TEXT_PIECE_MAX = 40.0  # assumed value: largest size of one printed character piece (um)
-TEXT_ZONE = 200.0  # assumed value: how far from the die edge printed label text is looked for (um)
+OUT = Path(__file__).resolve().parents[1] / "out" / "gds"
+DIES = ("ZHU", "VICTOR_TORRES")
+TEXT_PIECE_MAX = defaults.EDGE_COUPLER["text_piece_max"]  # largest size of one printed character piece (um)
+TEXT_ZONE = VALUES["text_zone"]  # how far from the die edge printed label text is looked for (um)
 RECOMMENDED_MARKER = (
     "GF919cr"  # reported by the official deck for gaps below the recommended spacing
 )

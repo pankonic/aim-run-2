@@ -30,8 +30,8 @@ def test_from_floor_starts_at_the_smallest_allowed_gap(fake_rules):
 
 
 def test_predicted_j_interpolates_and_stops_at_the_table_edges():
-    xs, js = sweeps.J_TABLES["torres_dev1"]
-    assert sweeps.predicted_j("torres_dev1", xs[2]) == pytest.approx(js[2])
-    mid = sweeps.predicted_j("torres_dev1", (xs[2] + xs[3]) / 2)
+    xs, js = sweeps.J_TABLES["torres_design1"]
+    assert sweeps.predicted_j("torres_design1", xs[2]) == pytest.approx(js[2])
+    mid = sweeps.predicted_j("torres_design1", (xs[2] + xs[3]) / 2)
     assert js[3] < mid < js[2]
-    assert sweeps.predicted_j("torres_dev1", xs[-1] + 0.1) is None  # test value
+    assert sweeps.predicted_j("torres_design1", xs[-1] + 0.1) is None  # test value

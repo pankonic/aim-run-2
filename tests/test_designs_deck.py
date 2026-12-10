@@ -16,12 +16,10 @@ PDK = CFG.get("AIM_PDK_ROOT")
 KL = CFG.get("KLAYOUT_EXE")
 pytestmark = pytest.mark.skipif(not (PDK and KL), reason="needs AIM_PDK_ROOT and KLAYOUT_EXE")
 ENTRIES = (
-    "zhu_dev2",
-    "zhu_dev3",
-    "victor_torres_dev1",
-    "victor_torres_dev1_ref",
-    "victor_torres_dev2",
-    "victor_torres_dev2_ref",
+    "zhu_design1",
+    "zhu_design2",
+    "victor_torres_design1",
+    "victor_torres_design2",
 )
 MUST_BE_ZERO = (
     "GF832c",

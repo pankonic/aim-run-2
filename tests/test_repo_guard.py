@@ -45,7 +45,7 @@ def test_no_forbidden_extensions():
     bad = [
         p
         for p in _tracked()
-        if not p.startswith(("out/", EXAMPLE_IMAGES, FOUNDRY_DIR))
+        if not p.startswith(("out/", ARCHIVE_OUT, FOUNDRY_DIR))
         and any(p.lower().endswith(e) for e in FORBIDDEN)
     ]
     assert not bad, bad
@@ -56,7 +56,7 @@ def test_no_forbidden_names():
     assert not bad, bad
 
 
-EXAMPLE_IMAGES = "docs/example layout/"  # the one folder where images are allowed
+ARCHIVE_OUT = "archive/aim_run_2/out/"  # archived generated outputs of the retired die (same rule as out/)
 FOUNDRY_DIR = "aim_run2_pdk/klayout/"  # the one folder where the owner-authorized foundry KLayout files are tracked
 PDK_ORIGINALS = (
     "DRC_AIM_",
@@ -75,7 +75,7 @@ def is_pdk_original(p: str) -> bool:
         p.startswith(".local/")
         or (Path(p).suffix.lower() in {".drc", ".lydrc", ".lyp", ".lyt", ".lym"})
         or (
-            not p.startswith(("out/", "docs/", "tests/"))
+            not p.startswith(("out/", ARCHIVE_OUT, "docs/", "tests/"))
             and any(k in Path(p).name for k in PDK_ORIGINALS)
         )
         or Path(p).name

@@ -29,6 +29,7 @@ ALLOWED_CONSTANTS = {  # name -> why it is not a design choice
     "ROUNDING_EPS": "floating-point slack when comparing distances",
     "MEASURE_STEPS": "grid steps of slack when re-measuring a distance on snapped polygons",
     "SLACK_STEPS": "grid steps of slack on a computed heater offset after snapping",
+    "CONFIGS": "location of the config folder (index of the parent folder), not a design value",
     "PLACED_STEPS": "grid steps of tolerance on a computed, snapped ring centre",
 }
 BODY_ALLOWED = {

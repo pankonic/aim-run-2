@@ -25,15 +25,15 @@ ALLOW = [
     (51, r"mm", ""),  # owner: die area quoted in CLAUDE.md section 4
 ]
 # Lines that cite a published source (paper figure/page) are exempt: paper values may coincide with rule values.
-# A code line may carry the comment "# owner value", "# assumed value" or "# test value" to be exempt; reviewers check each use.
+# A line may carry the comment "# owner", "# assumed" or "# test" (a source comment in configs/ or a code comment) to be exempt; reviewers check each use.
 PUBLISHED = re.compile(
-    r"\b(?:Z|H) (?:p\d|Methods|Fig|PDF)|\bSI Sec|\bSI p\d|# (?:owner|assumed|test) value"
+    r'\b(?:Z|H) (?:p\d|Methods|Fig|PDF)|\bSI Sec|\bSI p\d|# (?:owner|assumed|test)\b'
 )
 
 
 # A code line marked "# simulated value" is exempt only when it holds no rule wording: a value taken from a simulation table may coincide
 # with a rule value, but a line that talks about rules never gets the exemption. Reviewers check each use.
-SIMULATED = re.compile(r"# simulated value")
+SIMULATED = re.compile(r'# simulated\b')
 RULE_WORDING = re.compile(r"recommend|minimum|\brules?\b|\bDRC\b|\bGF\d{3}", re.IGNORECASE)
 
 

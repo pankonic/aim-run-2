@@ -9,7 +9,6 @@ import pytest
 
 from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
-from designs.common import split
 from layout import defaults
 from layout.settings import BusSettings
 from layout.victor_torres import create_victor_torres_device
@@ -24,39 +23,27 @@ def load():
     return mod
 
 
-@pytest.mark.parametrize("device", ["dev1", "dev1_ref", "dev2", "dev2_ref"])
+@pytest.mark.parametrize("device", ["design1", "design2"])
 def test_every_factory_argument_is_written_out(device):
     mod = load()
-    assert set(mod.parameters(device)) == set(
-        inspect.signature(create_victor_torres_device).parameters
-    )
+    given = set(mod.parameters(device)) | {"placeholders"}  # placeholders: test values, none in a design
+    assert given == set(inspect.signature(create_victor_torres_device).parameters)
     assert set(mod.BUS) == {f.name for f in dataclasses.fields(BusSettings)}
 
 
-def test_tables_carry_published_provenance_and_labels():
+def test_tables_carry_the_published_values():
     mod = load()
-    assert set(mod.DEVICES) == {"dev1", "dev1_ref", "dev2", "dev2_ref"}
-    for device, table in mod.DEVICES.items():
-        assert (
-            split(table["main_width"])[0] == split(table["aux_width"])[0] == 1.8
-        )  # published width
-        assert mod.PUBLISHED[device.split("_")[0]]["source"].startswith("H ")
-    # simulated radii reproduce the published FSR regimes (50 GHz vs 100 GHz target), not the published radii
-    assert (
-        split(mod.DEVICES["dev2"]["main_radius"])[0]
-        > 2 * split(mod.DEVICES["dev1"]["main_radius"])[0] * 0.99
-    )
-    assert (
-        split(mod.DEVICES["dev1"]["second_bus"])[0] is True
-        and split(mod.DEVICES["dev1_ref"]["second_bus"])[0] is False
-    )
-    assert "different regime" in split(mod.DEVICES["dev2"]["name"])[0]
-    assert split(mod.DEVICES["dev1"]["main_radius"])[1].startswith("published")
-    assert mod.PUBLISHED["dev1"]["fsr_main_aux_ghz"][0] == pytest.approx(99.79)
-    assert mod.PUBLISHED["dev2"]["fsr_main_aux_ghz"] == (49.86, 486.5)
-    assert (
-        defaults.TORRES_DEV1["main_radius"] == mod.PUBLISHED["dev1"]["main_radius"]
-    )  # the default is the paper's value
+    assert set(mod.DEVICES) == {"design1", "design2"}
+    for table in mod.DEVICES.values():
+        assert table["main_ring_width"] == table["aux_ring_width"] == 1.8  # published width
+    d1, d2 = mod.DEVICES["design1"], mod.DEVICES["design2"]
+    # radii of the 740 nm paper: the two designs are the 100 GHz and the 50 GHz regimes
+    assert d2["main_ring_radius"] > 2 * d1["main_ring_radius"] * 0.99
+    assert d1["second_bus"] is True and d2["second_bus"] is True
+    assert "different regime" in d2["name"]
+    assert d1["main_ring_fsr_ghz"] == pytest.approx(99.79)
+    assert (d2["main_ring_fsr_ghz"], d2["aux_ring_fsr_ghz"]) == (49.86, 486.5)
+    assert defaults.TORRES_DEV1["main_radius"] == d1["main_ring_radius"]  # the default is the paper's value
 
 
 def test_builds_and_writes_all_four(tmp_path):
@@ -69,13 +56,11 @@ def test_builds_and_writes_all_four(tmp_path):
     mod = load()
     paths = mod.main(tmp_path)
     assert sorted(p.name for p in paths) == [
-        "victor_torres_dev1.gds",
-        "victor_torres_dev1_ref.gds",
-        "victor_torres_dev2.gds",
-        "victor_torres_dev2_ref.gds",
+        "victor_torres_design1.gds",
+        "victor_torres_design2.gds",
     ]
     assert all(p.stat().st_size > 0 for p in paths)
-    dual = mod.build("dev2")
+    dual = mod.build("design2")
     assert len([q for q in dual.ports if q.name.startswith("o_")]) == 4
     assert "different regime" in dual.info["name"]
     assert dual.info["lead_crossings"] == 4

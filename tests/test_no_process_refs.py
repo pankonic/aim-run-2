@@ -1,4 +1,4 @@
-"""Python files carry no references to project process: those belong in docs/development only.
+"""Python files carry no references to project process: those belong in ../development only.
 
 Comments explaining why code does something, paper citations for values and the value-type labels
 (published, simulated, assumed value, owner value, test value, placeholder) stay.
@@ -41,6 +41,6 @@ def test_python_files_have_no_process_references():
             for label, pattern in PATTERNS.items():
                 if re.search(pattern, line, re.IGNORECASE):
                     hits.append(f"{name}:{number}: {label}")
-    assert not hits, "process references in code (move them to docs/development):\n" + "\n".join(
+    assert not hits, "process references in code (move them to ../development):\n" + "\n".join(
         hits
     )

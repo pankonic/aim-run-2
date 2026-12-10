@@ -8,7 +8,7 @@ import pytest
 
 from designs import common
 
-OUT = Path(__file__).resolve().parents[1] / "out" / "designs"
+OUT = Path(__file__).resolve().parents[1] / "out" / "gds"
 
 
 def longest_record(path: Path) -> int:
@@ -42,7 +42,7 @@ def test_writer_splits_large_polygons(tmp_path):
     "path",
     [
         OUT / f"{n}.gds"
-        for n in ("ZHU", "VICTOR_TORRES", "AIM_RUN_2_V1", "AIM_RUN_2_V2")
+        for n in ("ZHU", "VICTOR_TORRES")
         if (OUT / f"{n}.gds").exists()
     ]
     or [None],

@@ -7,29 +7,17 @@ The coupling tables are simulated (FEM, 750 nm film, fundamental TE mode; J/2pi 
 
 import math
 
+from layout.configfile import load
 from layout.constraints import get_constraints
 
 DIGITS = 3  # sweep points are written to the nanometre
-SNAP_MARGIN = 0.003  # assumed value: keeps a measured gap at or above the allowed gap after grid snapping and polygon chords (um)
+SNAP_MARGIN = load("defaults")["die"]["snap_margin"]  # keeps a measured gap at or above the allowed gap after snapping
 
-# (spacing in um, J/2pi in GHz); every value is simulated, never measured
+# family -> (spacings in um, J/2pi in GHz) from the coupling tables of configs/zhu.toml and configs/victor_torres.toml
 J_TABLES = {
-    "torres_dev1": (
-        (0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60),  # simulated value
-        (3.364, 2.647, 2.084, 1.642, 1.294, 1.021, 0.806),  # simulated value
-    ),
-    "torres_dev2": (
-        (0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60),  # simulated value
-        (1.989, 1.562, 1.227, 0.964, 0.758, 0.596, 0.469),  # simulated value
-    ),
-    "zhu_dev2": (
-        (0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00),  # simulated value
-        (2.198, 1.357, 0.839, 0.519, 0.322, 0.200, 0.124, 0.078),  # simulated value
-    ),
-    "zhu_dev3": (
-        (0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00),  # simulated value
-        (0.870, 0.526, 0.319, 0.194, 0.118, 0.072, 0.044, 0.027),  # simulated value
-    ),
+    f"{prefix}_{dev}": (table["spacing_um"], table["j_over_2pi_ghz"])
+    for prefix, name in (("torres", "victor_torres"), ("zhu", "zhu"))
+    for dev, table in load(name)["coupling"].items()
 }
 
 

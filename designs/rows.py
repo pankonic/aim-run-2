@@ -13,6 +13,7 @@ import klayout.db as kdb
 
 from designs.common import write_gds
 from layout import defaults
+from layout.configfile import load
 from layout.constraints import get_constraints
 from layout.couplers import edge_coupler
 from layout.layers import levels
@@ -27,10 +28,11 @@ from layout.routing import (
     window_slots,
 )
 
-DIE_WIDTH = 6000.0  # owner value: proposed die width (um)
-DIE_HEIGHT = 8500.0  # owner value: proposed die height (um)
-SLOT_PITCH = 127.0  # owner value: facet pitch of a standard fiber array (um); a die variant may set its own pitch
-ROUTE_GRID = 0.5  # assumed value: grid to which the lane pitch is rounded up (um)
+VALUES = load("defaults")["die"]
+DIE_WIDTH = VALUES["die_width"]
+DIE_HEIGHT = VALUES["die_height"]
+SLOT_PITCH = VALUES["slot_pitch"]  # facet pitch of a standard fiber array (um); a die variant may set its own pitch
+ROUTE_GRID = VALUES["route_grid"]  # grid to which the lane pitch is rounded up (um)
 LANE_BUS_WIDTH = defaults.EDGE_COUPLER["bus_width"]  # assumed value: widest bus a lane carries (um)
 DIAGONAL = math.sqrt(2)  # neighbouring routes at a corner are offset along the diagonal
 
@@ -57,7 +59,7 @@ def routes(slot_pitch: float = SLOT_PITCH) -> RouteSettings:
     )
 
 
-LABEL_CLEAR = 10.0  # assumed value: free distance between the printed label text and the next coupler axis (um)
+LABEL_CLEAR = VALUES["label_clear"]  # free distance between the printed label text and the next coupler axis (um)
 TEXT_ROWS = 5  # printed characters are five pixels high
 
 
@@ -78,7 +80,7 @@ def label_kwargs(pitch: float) -> dict:
     return {} if (pixel, offset) == normal else {"text_pixel": pixel, "text_offset": offset}
 
 
-GAP_MARGIN = 20.0  # assumed value: extra distance between neighbouring devices
+GAP_MARGIN = VALUES["gap_margin"]  # extra distance between neighbouring devices
 
 
 @dataclass(frozen=True)
@@ -103,11 +105,7 @@ class RowFamily:
 
 
 TORRES_DUAL = RowFamily(top="ii", bottom="i", parts=4)  # two buses, main and auxiliary ring
-TORRES_SINGLE = RowFamily(
-    top=None, bottom="i", parts=3
-)  # paper reference: one bus, main and auxiliary ring
 ZHU_DUAL = RowFamily(top="i", bottom="ii", parts=4)  # two buses, RC and NR
-RING_SINGLE = RowFamily(top="s", bottom=None, parts=2)  # test ring: one bus and the ring
 
 
 def legs_between_devices(family: RowFamily) -> int:

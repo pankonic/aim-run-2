@@ -1,0 +1,67 @@
+# The VICTOR_TORRES die (H = Helgason et al., DOI 10.1038/s41566-023-01280-3): design 1 (Device 1) and design 2 (Device 2), two buses each,
+# their sweep, and the die itself (facet pitch, routing style, rows and counts).
+# The chip frame and the spacing rules both dies share are in configs/defaults.toml.
+# Read by designs/victor_torres.py and layout/defaults.py. A change needs a rebuild (uv run python designs/victor_torres.py and the die scripts).
+# Every value line is `name = value  # source`; the source is published (paper, page), simulated, owner, assumed or placeholder.
+# A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
+
+[bus]
+overhang = 50.0 # assumed
+headroom = 8.0  # assumed
+
+[design1]
+name = "Device 1, main FSR about 100 GHz (owner target regime)" # published device name, H Methods PDF p9
+main_ring_radius = 227.26                                       # published: H Methods PDF p9
+aux_ring_radius = 23.36                                         # published: H Methods PDF p9
+main_ring_width = 1.8                                           # published: H Methods PDF p9
+aux_ring_width = 1.8                                            # published: H Methods PDF p9
+main_ring_to_aux_ring_gap = 0.45                                # published: H Methods PDF p9, reference value of the row sweep
+main_ring_to_main_bus_gap = 0.415                               # simulated: gap for published Qe at 750 nm (Helgason Methods p9); paper: 0.30 at 740 nm
+aux_ring_to_main_bus_gap = 0.825                                # simulated: gap for published Qe at 750 nm (Helgason Methods p9); paper: 0.67 at 740 nm
+bus_width = 1.8                                                 # simulated: bus width of the coupling runs, equal to the ring width
+second_bus = true                                               # owner: a bus for each ring; bus i couples both rings, bus ii the main ring only
+main_ring_to_second_bus_gap = 0.415                             # simulated: same Qe as the main bus (symmetric drop), design choice
+second_bus_width = "pdk"                                        # same as bus_width
+heater_main = true                                              # assumed
+heater_aux = true                                               # assumed
+heater_offsets = "pdk"                                          # computed from the heater-metal minimum space
+fan_out = true                                                  # assumed: leads fan out before crossing a bus
+heater_lead_direction_main = "up"                               # assumed
+heater_lead_direction_aux = "down"                              # assumed
+couplers = true                                                 # owner: facet couplers
+label_prefix = ""                                               # assumed: no labels until the device is placed on a die
+main_ring_fsr_ghz = 99.79                                       # published: H Methods PDF p9
+aux_ring_fsr_ghz = 967.0                                        # published: H Methods PDF p9, FSRs H p995
+published_shift_ghz = 0.735                                     # published: H Methods PDF p9 (measured resonance shift)
+
+
+[design2]
+extends = "design1"
+name = "Device 2, main FSR about 50 GHz (different regime than the 100 GHz target)" # published device name, H Methods PDF p9
+main_ring_radius = 455.02                                                           # published: H Methods PDF p9
+aux_ring_radius = 46.62                                                             # published: H Methods PDF p9
+main_ring_to_main_bus_gap = 0.46                                                    # simulated: gap for published Qe at 750 nm (Helgason Methods p9); paper: 0.35 at 740 nm
+aux_ring_to_main_bus_gap = 0.82                                                     # simulated: gap for published Qe at 750 nm (Helgason Methods p9); paper: 0.70 at 740 nm
+main_ring_to_second_bus_gap = 0.46                                                  # simulated: same Qe as the main bus (symmetric drop), design choice
+main_ring_fsr_ghz = 49.86                                                           # published: H Methods PDF p9
+aux_ring_fsr_ghz = 486.5                                                            # published: H Methods PDF p9
+published_shift_ghz = 0.44                                                          # published: H Methods PDF p9 (measured resonance shift)
+
+
+[sweep]
+reference = 0.45 # published: H Methods PDF p9 (ring-ring gap of both devices)
+step = 0.025     # assumed: step of the row sweep
+count = 5        # assumed: points of the ring-ring sweep of one device
+
+[die]  # VICTOR_TORRES.gds: the die with the Torres rows (never exported); rows bottom to top as (family, devices)
+pitch = 127.0                                                                # owner value: facet pitch of this die (um); a smaller pitch needs routed = true
+routed = false                                                               # owner value: bundle routing of the facets (true) or one lane per device (false)
+rows = [["torres_design1", 5], ["torres_design1", 5], ["torres_design2", 4]] # assumed: devices per row
+
+[coupling.design1]  # ring-ring coupling J/2pi against ring-ring spacing: predicted values, interpolated log-linearly
+spacing_um = [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6]                # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+j_over_2pi_ghz = [3.364, 2.647, 2.084, 1.642, 1.294, 1.021, 0.806] # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+
+[coupling.design2]  # ring-ring coupling J/2pi against ring-ring spacing: predicted values, interpolated log-linearly
+spacing_um = [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6]                # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+j_over_2pi_ghz = [1.989, 1.562, 1.227, 0.964, 0.758, 0.596, 0.469] # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured

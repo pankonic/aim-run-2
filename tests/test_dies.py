@@ -7,7 +7,7 @@ import pytest
 
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.frame import add_frame
-from designs import die, test_band
+from designs import die
 from designs.rows import DIE_HEIGHT, SLOT_PITCH
 
 
@@ -28,20 +28,9 @@ def mini(tmp_path_factory):
 
     activate_pdk()
     out = tmp_path_factory.mktemp("die")
-    rings = test_band.calibration_set()[:2]
-    blocks = [
-        die.dual_block("zhu_dev2", 2, "1"),
-        die.rings_block(rings, "1"),
-        die.lines_block(
-            [
-                {"name": "straight_1", "kind": "straight"},
-                {"name": "crossings_10", "kind": "crossings", "count": 10},
-            ],
-            "2",
-        ),
-    ]
+    blocks = [die.dual_block("zhu_design1", 2, "1"), die.dual_block("torres_design1", 2, "2")]
     c, records = die.stack(blocks, "mini_die")
-    parts = 2 * 4 + 2 * 2 + 2
+    parts = 2 * 4 + 2 * 4
     root = load_config().get("AIM_PDK_ROOT")
     if not root:
         pytest.skip("AIM_PDK_ROOT is not set")
@@ -106,9 +95,9 @@ def test_die_stays_inside_the_frame(mini):
     )  # test value: coupler tips overlap the dicing band
 
 
-def test_lines_block_labels_are_in_the_gds(mini):
+def test_second_row_labels_are_in_the_gds(mini):
     _, _, _, check = mini
-    assert "T2A" in check["labels"] and "T2B" in check["labels"]
+    assert "2Ai" in check["labels"] and "2Aii" in check["labels"]
 
 
 def test_the_die_holds_the_frame_and_every_tip_reaches_into_it(mini):

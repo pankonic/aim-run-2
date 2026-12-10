@@ -40,7 +40,7 @@ def test_k2_follows_the_external_q():
 
 def test_strong_ring_ring_coupling_splits_the_drop_resonance_by_twice_g(zhu_model):
     j = 1.357  # test value: J/2pi in GHz
-    m = simulate.zhu_metrics("dev2", j, 10e6, zhu_model)
+    m = simulate.zhu_metrics("design1", j, 10e6, zhu_model)
     assert m["splitting_ghz"] == pytest.approx(2 * j, rel=0.2)
     assert m["gamma"] > 1
 
@@ -48,20 +48,20 @@ def test_strong_ring_ring_coupling_splits_the_drop_resonance_by_twice_g(zhu_mode
 def test_power_is_conserved_or_lost(zhu_model):
     wls = simulate.wavelengths(0.4, 401)
     sp = simulate.spectrum(
-        zhu_model, simulate.zhu_settings("dev2", 1.357, Q0), wls, "in", ["thru", "drop"]
+        zhu_model, simulate.zhu_settings("design1", 1.357, Q0), wls, "in", ["thru", "drop"]
     )  # test value: J/2pi in GHz
     assert np.all(sp["thru"] + sp["drop"] <= 1 + 1e-6)
 
 
 def test_aux_ring_shifts_the_main_resonance(torres_model):
-    r = simulate.torres_shift("dev1", 1.642, Q0, torres_model, steps=21)  # test value: J/2pi in GHz
+    r = simulate.torres_shift("design1", 1.642, Q0, torres_model, steps=21)  # test value: J/2pi in GHz
     assert 0.1 < r["shift_ghz"] < 3 * 1.642
     assert r["main_extinction_db"] < -3
 
 
 def test_heater_alignment_peaks_near_zero_phase(zhu_model):
     h = simulate.heater_alignment(
-        "dev2", 1.357, Q0, zhu_model, steps=21
+        "design1", 1.357, Q0, zhu_model, steps=21
     )  # test value: J/2pi in GHz
     assert abs(h["best_phase_rad"]) < 0.5
     assert 0 < h["half_range_rad"] < 2 * math.pi

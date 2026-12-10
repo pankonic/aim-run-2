@@ -58,7 +58,7 @@ def test_labels_in_the_gds_and_the_manifest_agree(real_pdk, tmp_path, name):
         texts = label_texts(gds)
         labelled = [r for r in rows if r["label"]]
         assert len(texts) == len(labelled)
-        offset = next(iter(r["parameters"]["coupler"]["label_offset"]["value"] for r in rows))
+        offset = next(iter(r["parameters"]["coupler"]["label_offset"] for r in rows))
         for text, x, y in texts:  # each text sits beside the coupler of exactly such a row
             assert any(
                 r["label"] == text

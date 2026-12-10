@@ -12,7 +12,7 @@ Q0_SWEEP = (
 
 # Zhu devices: ring radii (um, simulated at 750 nm for the 100 GHz target), group indices (simulated), external Q targets (published Z Methods p8)
 ZHU = {
-    "dev2": {
+    "design1": {
         "nr": {
             "radius": 225.726,
             "ng": 2.1138,
@@ -25,7 +25,7 @@ ZHU = {
         },  # simulated radius and ng; published Qe, Z Methods p8
         "published_g_ghz": 1.65,  # published: Z Methods p8 (G / 2 pi)
     },
-    "dev3": {
+    "design2": {
         "nr": {
             "radius": 227.936,
             "ng": 2.0934,
@@ -42,13 +42,13 @@ ZHU = {
 # Torres devices: radii (um, published H Methods p9), ng (simulated, about the same for both rings), external Q targets (published H Methods p9; the
 # second bus equals the main bus, a design choice)
 TORRES = {
-    "dev1": {
+    "design1": {
         "main": {"radius": 227.26, "ng": 2.12, "qe": 1.5e6},
         "aux": {"radius": 23.36, "ng": 2.12, "qe": 50e6},
         "bus2_qe": 1.5e6,
         "published_shift_ghz": 0.735,  # published: H Methods p9 (measured resonance shift)
     },
-    "dev2": {
+    "design2": {
         "main": {"radius": 455.02, "ng": 2.12, "qe": 2.5e6},
         "aux": {"radius": 46.62, "ng": 2.12, "qe": 60e6},
         "bus2_qe": 2.5e6,

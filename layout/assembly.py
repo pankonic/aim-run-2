@@ -210,7 +210,7 @@ def place_heaters(
         used[r.tag] = offs.get(r.tag, 0.0)
         beyond_bus = beyond[0] if beyond else None
 
-        def attempt(extra: float):
+        def attempt(extra: float, r=r, beyond=beyond, beyond_bus=beyond_bus):
             """Heater with the crossing columns `extra` outside the arc ends, with the measured ring separation at every crossing."""
             comp, found = heater_with_leads(
                 layers, r.radius, r.width, r.direction, heater, crossing, offset=used[r.tag],

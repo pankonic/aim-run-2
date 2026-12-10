@@ -1,15 +1,16 @@
 # aim-run-2
 
 Private research project: thick-SiN photonic ICs for AIM Photonics run 2. Governance: `CLAUDE.md`;
-records: `docs/development/`.
+records: `../development/` (outside the repository, no version history).
 
 ## Setup
     uv sync --locked
-    cp config.example.toml config.local.toml   # then edit local paths (ignored by git)
+    cp config.example.toml config.local.toml   # set KLAYOUT_EXE (AIM_PDK_ROOT only to override the in-repo PDK folder); ignored by git
     uv run pytest
     uv run python main.py --help
 
-Confidential foundry files stay outside this repository (see ADR-0002).
+The foundry KLayout files are tracked unmodified in `aim_run2_pdk/klayout/`: never edited, never read by AI sessions. Generated dies are in
+`out/gds/`; the retired AIM_RUN_2 dies are in `archive/aim_run_2/`; design values are in `configs/`.
 
 ## GDSFactory+ (GF+) entries
 GF+ manages some entries in `pyproject.toml` and `uv.lock` (the `gdsfactoryplus` dependency, its constraint, overrides and required

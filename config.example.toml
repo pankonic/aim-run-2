@@ -1,7 +1,4 @@
-# Copy to config.local.toml (git-ignored) and set real paths.
-# Environment variables of the same name override this file.
-AIM_PDK_ROOT = "<path to PDK folder>"  # optional: defaults to aim_run2_pdk/klayout/ when present
-AIM_PAPERS_ROOT = "<path to Papers folder>"
-AIM_REFERENCE_ROOT = "<path to Previous Run folder>"
-AIM_VAULT_ROOT = "<path to Obsidian vault>"
+# Copy to config.local.toml (git-ignored) and set the local path.
+# Environment variables of the same name override this file. Unknown keys in config.local.toml are ignored.
 KLAYOUT_EXE = "<path to klayout_app.exe>"
+# AIM_PDK_ROOT = "<path to a PDK folder>"  # optional: only to override the in-repo folder aim_run2_pdk/klayout/

@@ -1,4 +1,4 @@
-# Confidential / local (ADR-0002 rule 4)
+# Local files and file types that stay out of Git by default
 .local/
 config.local.toml
 .env*
@@ -34,9 +34,18 @@ dist/
 *.pptx
 *.tmp.*
 .vscode/
-.claude/settings.local.json
 scripts/
-# Generated outputs are tracked (ADR-0013); the type patterns above still apply everywhere else.
+# AI assistant and editor files (not project specific)
+.claude/
+AGENTS.md
+.opencode/
+.cursor/
+.windsurf/
+.clinerules/
+.codex/
+.github/copilot-instructions.md
+.idea/
+# Generated outputs, the foundry KLayout files and the archive are tracked on purpose; the type patterns above still apply everywhere else.
 !out/**
-# Owner example images (style reference), one folder only.
-!docs/example layout/*.png
+!aim_run2_pdk/klayout/**
+!archive/**

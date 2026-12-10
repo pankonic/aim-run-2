@@ -1,0 +1,75 @@
+# Shared design values: the reference settings every public factory builds with when no argument is given.
+# Read by layout/defaults.py. A change needs a rebuild of the dies (uv run python designs/zhu.py and designs/victor_torres.py).
+# Every value line is `name = value  # source`; the source is published (paper, page), simulated, owner, assumed or placeholder.
+# A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
+
+[coupler]  # facet coupler settings (also the CouplerSettings of the device factories)
+tip_width = 0.2         # owner
+length = 300.0          # owner
+access_length = 20.0    # assumed
+facet_overlap = "pdk"   # assumed, active PDK assumption
+dicing_margin = "pdk"   # assumed, active PDK assumption
+label_offset = 15.0     # assumed
+
+[edge_coupler]              # further values of the edge coupler and its printed label text
+bus_width = 1.8             # assumed
+text_pixel = 4.0            # assumed: pixel size of the printed label text (characters are five pixels high)
+text_offset = 25.0          # assumed: distance of the printed text above the coupler axis
+text_piece_max = 40.0       # assumed: largest size of one printed character piece; larger waveguide pieces are rings and buses
+text_pixel_tight = 2.0      # assumed: pixel size of the printed label text when the coupler pitch is too small for the normal size
+text_start = 40.0           # assumed: distance of the printed text from the die edge
+
+[heater]  # heater and pad settings (also the HeaterSettings of the device factories)
+via_array = [4, 4]          # assumed
+pad_clearance = 20.0        # assumed
+lead_margin = 6.0           # assumed
+pad_standoff = 12.0         # assumed
+max_opening_deg = 90.0      # assumed
+heater_width = "pdk"        # assumed, active PDK assumption
+pad_size = "pdk"            # assumed, active PDK assumption
+pad_pitch = "pdk"           # assumed, active PDK assumption
+
+[ring_heater]  # further values of the stand-alone ring heater cell
+layers = { heater = "HEATER", via = "VIA", line = "PAD", opening = "PAD_OPEN" }  # assumed: generic level names
+radius = 100.0          # placeholder
+ring_width = 1.8        # placeholder
+lead_direction = "up"   # assumed
+heater_offset = 0.0  # assumed: heater centred on the ring
+
+[resonator]
+kind = "ring"           # assumed
+radius = 100.0          # placeholder
+width = 1.8             # placeholder
+straight_length = 0.0   # placeholder
+
+[bus]
+overhang = 50.0     # assumed
+headroom = 8.0      # assumed
+
+[crossing]
+bridge_clearance = 10.0     # assumed, heater height unknown
+coupling_margin = 5.0       # assumed
+straight_extra = 3.0        # assumed
+
+[pulley_coupler]
+radius = 100.0          # placeholder
+ring_width = 1.8        # placeholder
+bus_width = 1.4         # placeholder
+gap = 0.6               # placeholder
+coupling_angle = 30.0   # placeholder
+wg_length = 200.0       # placeholder
+bend_radius = 60.0      # placeholder
+
+[die]  # the chip frame and the placement rules both dies share; the facet pitch, routing style and rows of each die are in its own file
+die_width = 6000.0          # owner value: proposed die width (um)
+die_height = 8500.0         # owner value: proposed die height (um)
+slot_pitch = 127.0          # owner value: facet pitch of a standard fiber array (um); each die states its own pitch
+end_margin = 200.0          # owner value: end margin of the facet slots at the top and the bottom of the die (um)
+route_grid = 0.5            # assumed value: grid to which the lane pitch is rounded up (um)
+gap_margin = 20.0           # assumed value: extra distance between neighbouring devices (um)
+label_clear = 10.0          # assumed value: free distance between the printed label text and the next coupler axis (um)
+block_separation = 10.0     # assumed value: free vertical distance between two blocks (um)
+probe_keepout = 30.0        # assumed value: free distance around every probe pad (um)
+simplify = 1.0              # assumed value: tolerance (um) of the simplified outlines used for the clearance tests between blocks; the clearances include it
+text_zone = 200.0           # assumed value: how far from the die edge printed label text is looked for (um)
+snap_margin = 0.003         # assumed value: keeps a measured gap at or above the allowed gap after grid snapping and polygon chords (um)

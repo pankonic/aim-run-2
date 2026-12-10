@@ -2,15 +2,11 @@ import gdsfactory as gf
 import klayout.db as kdb
 import pytest
 
-from aim_run2_pdk.config import REPO_ROOT
 
-
-def test_generic_pdk_gds_roundtrip():
+def test_generic_pdk_gds_roundtrip(tmp_path):
     gf.gpdk.PDK.activate()
     c = gf.components.straight(length=10, width=0.5)  # test value
-    out = REPO_ROOT / "out"
-    out.mkdir(exist_ok=True)
-    path = out / "smoke_straight.gds"
+    path = tmp_path / "smoke_straight.gds"
     c.write_gds(path)
 
     ly = kdb.Layout()

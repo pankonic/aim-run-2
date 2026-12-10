@@ -307,7 +307,6 @@ def test_crossings_counted_perpendicular_and_clear(reference, dual, tmp_path):
     buses = sorted(parts(ly)[1], key=lambda b: b.centroid.y)
     bridges = [p for p in region(ly, "line").each() if p.bbox().width() < BRIDGE_MAX]
     assert len(bridges) == 4
-    ax = dual.info["centres"]["aux"][0]
     for b in bridges:
         bb = b.bbox()
         assert bb.height() > bb.width()  # runs along the lead, so across the bus
