@@ -6,7 +6,7 @@ from pathlib import Path
 import gdsfactory as gf
 import pytest
 
-from designs import common
+from layout import gds_io as common
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "gds"
 

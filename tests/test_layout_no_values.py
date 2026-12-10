@@ -30,6 +30,16 @@ ALLOWED_CONSTANTS = {  # name -> why it is not a design choice
     "MEASURE_STEPS": "grid steps of slack when re-measuring a distance on snapped polygons",
     "SLACK_STEPS": "grid steps of slack on a computed heater offset after snapping",
     "CONFIGS": "location of the config folder (index of the parent folder), not a design value",
+    "ONE_BUS_LEGS": "column pitches between the vertical legs next to a one-bus device (structural)",
+    "HEIGHT_SLACK": "floating-point slack when comparing the stack height with the die height",
+    "DIAGONAL": "neighbouring routes at a 45 degree corner are offset along the diagonal (square root of two)",
+    "TEXT_ROWS": "printed characters are five pixels high (property of the text font)",
+    "TORRES_DUAL": "port structure of a device family (which buses, how many parts), not a design choice",
+    "ZHU_DUAL": "port structure of a device family (which buses, how many parts), not a design choice",
+    "ONE_PITCH": "one slot pitch, as a count of pitches (structural)",
+    "ROUND_SLACK": "floating-point slack when rounding up to a slot line",
+    "MAX_RECORD_BYTES": "a GDS record length is a signed 16-bit field in some readers (format property)",
+    "VERTEX_LIMIT": "vertices per polygon record, chosen so a record stays below the format limit",
     "PLACED_STEPS": "grid steps of tolerance on a computed, snapped ring centre",
 }
 BODY_ALLOWED = {

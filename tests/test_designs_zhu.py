@@ -1,4 +1,4 @@
-"""designs/zhu.py: every factory argument is written out (no PDK needed); builds use the real PDK (skipped without AIM_PDK_ROOT)."""
+"""dies/zhu.py: every factory argument is written out (no PDK needed); builds use the real PDK (skipped without AIM_PDK_ROOT)."""
 
 import dataclasses
 import importlib.util
@@ -13,7 +13,7 @@ from layout import defaults
 from layout.settings import BusSettings, CouplerSettings, CrossingSettings, HeaterSettings
 from layout.zhu import create_zhu_device
 
-SCRIPT = Path(__file__).resolve().parent.parent / "designs" / "zhu.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "dies" / "zhu.py"
 
 
 def load():
@@ -44,7 +44,7 @@ def test_every_factory_argument_is_written_out(device):
 
 
 def test_shared_settings_tables_cover_every_field():
-    from designs.common import COUPLER, CROSSING, HEATER
+    from dies.common import COUPLER, CROSSING, HEATER
 
     for table, cls in (
         (HEATER, HeaterSettings),

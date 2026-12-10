@@ -7,18 +7,19 @@ The coupling tables are simulated (FEM, 750 nm film, fundamental TE mode; J/2pi 
 
 import math
 
-from layout.configfile import load
+from configs import load
 from layout.constraints import get_constraints
 
+ROUNDING_EPS = 1e-9  # floating-point slack when comparing sweep points with the lower limit
 DIGITS = 3  # sweep points are written to the nanometre
 SNAP_MARGIN = load("defaults")["die"]["snap_margin"]  # keeps a measured gap at or above the allowed gap after snapping
 
-# family -> (spacings in um, J/2pi in GHz) from the coupling tables of configs/zhu.toml and configs/victor_torres.toml
-J_TABLES = {
-    f"{prefix}_{dev}": (table["spacing_um"], table["j_over_2pi_ghz"])
-    for prefix, name in (("torres", "victor_torres"), ("zhu", "zhu"))
-    for dev, table in load(name)["coupling"].items()
-}
+J_TABLES: dict[str, tuple[tuple[float, ...], tuple[float, ...]]] = {}  # family -> (spacings in um, J/2pi in GHz); see register_coupling
+
+
+def register_coupling(family: str, spacing_um: tuple[float, ...], j_over_2pi_ghz: tuple[float, ...]) -> None:
+    """Give the lookup table (simulated J/2pi against ring-ring spacing) of a device family."""
+    J_TABLES[family] = (spacing_um, j_over_2pi_ghz)
 
 
 def smallest_allowed_gap() -> float:
@@ -30,14 +31,14 @@ def around(reference: float, step: float, count: int) -> list[float]:
     """`count` points centred on `reference`, spaced by `step`; points below the smallest allowed gap are dropped."""
     floor = smallest_allowed_gap()
     pts = [round(reference + (k - (count - 1) / 2) * step, DIGITS) for k in range(count)]
-    return [p for p in pts if p >= floor - 1e-9]
+    return [p for p in pts if p >= floor - ROUNDING_EPS]
 
 
 def window(reference: float, step: float, count: int) -> list[float]:
     """`count` points from `reference` - m * step upward, where m is the largest number of steps below the reference that
     keeps every point at or above the smallest allowed gap, at most count // 2. The reference is always a point of the list."""
     floor = smallest_allowed_gap()
-    below = min(count // 2, math.floor((reference - floor) / step + 1e-9))
+    below = min(count // 2, math.floor((reference - floor) / step + ROUNDING_EPS))
     return [round(reference + (k - below) * step, DIGITS) for k in range(count)]
 
 

@@ -5,7 +5,7 @@ aux-bus gaps) and, with `second_bus=True`, the owner-approved option A: a second
 main ring only. It is a thin composer: rings from `create_resonator`, heaters and their bridged
 leads from `layout/assembly.py` and `layout/leads.py`, facet couplers from `edge_coupler`, measurements from `layout/measure.py`.
 All gaps are edge-to-edge and every geometric value is an explicit argument: no device table lives here (published values and
-device names belong in `designs/`).
+device names belong in `dies/`).
 
 Geometry: both buses are straight and horizontal. The auxiliary ring sits between the main ring and bus i on the +x
 side: the aux-bus gap sets its height dy, the ring-ring gap the centre distance d, and dx = sqrt(d^2 - dy^2).

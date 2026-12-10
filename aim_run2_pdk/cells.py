@@ -7,8 +7,8 @@ from functools import partial
 import gdsfactory as gf
 from gdsfactory.get_factories import get_cells
 
-from designs import victor_torres as torres_designs
-from designs import zhu as zhu_designs
+from dies import victor_torres as torres_designs
+from dies import zhu as zhu_designs
 from layout import defaults
 from layout.constraints import effective_curve_edge
 from layout.couplers import edge_coupler

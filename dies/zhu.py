@@ -1,16 +1,18 @@
 """Zhu Device 2 and Device 3: build with the real PDK and write GDS to out/gds/.
 
-Run: `uv run python designs/zhu.py`. The values are in configs/zhu.toml (each with its source as a comment); `parameters(device)` returns the
+Run: `uv run python dies/zhu.py`. The values are in configs/zhu.toml (each with its source as a comment); `parameters(device)` returns the
 keyword arguments for the factory.
 """
 
 from pathlib import Path
 
-from designs import common, sweeps
-from designs.common import settings, write_gds
-from designs.manifest import write_manifest
-from layout import defaults
-from layout.configfile import load
+from configs import load
+from dies import common
+from dies.common import settings
+from layout import defaults, die, sweeps
+from layout.gds_io import write_gds
+from layout.manifest import write_manifest
+from layout.rows import ZHU_DUAL
 from layout.zhu import create_zhu_device
 
 OUT = Path(__file__).resolve().parent.parent / "out" / "gds"
@@ -64,11 +66,16 @@ def build_design2():
 
 DIE = _CONFIG["die"]  # ZHU.gds: die with the Zhu rows (never exported)
 
+for _device in DEVICES:  # the families and coupling tables the rows of this die use
+    die.register_family(f"zhu_{_device}", ZHU_DUAL, make_device, _device, lambda n, d=_device: gaps_for(n, d))
+    sweeps.register_coupling(
+        f"zhu_{_device}", _CONFIG["coupling"][_device]["spacing_um"], _CONFIG["coupling"][_device]["j_over_2pi_ghz"]
+    )
+
 
 def main(out: Path = OUT) -> list[Path]:
     """The single devices (zhu_design1.gds, zhu_design2.gds) and the die ZHU.gds."""
     from aim_run2_pdk import activate_pdk
-    from designs import die
 
     activate_pdk()
     out.mkdir(parents=True, exist_ok=True)
@@ -84,7 +91,7 @@ def main(out: Path = OUT) -> list[Path]:
         )  # fmt: skip
         print(path)
         paths.append(path)
-    report = die.build_die("ZHU", DIE, out)
+    report = die.build_die("ZHU", DIE, out, frame=common.aim_frame())
     print(
         report["name"],
         report["placed_per_family"],

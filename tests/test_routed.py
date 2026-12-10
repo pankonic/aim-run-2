@@ -3,10 +3,9 @@
 import pytest
 
 from aim_run2_pdk import activate_pdk
-from designs import die
-from designs.rows import SLOT_PITCH, TEXT_ROWS, label_kwargs, label_style
-from layout import defaults
+from layout import defaults, die
 from layout.routing import RowDevice, bundle_slots
+from layout.rows import SLOT_PITCH, TEXT_ROWS, label_kwargs, label_style
 
 TIGHT_PITCH = 26.0  # test value: a pitch below the normal one that needs bundle routing
 

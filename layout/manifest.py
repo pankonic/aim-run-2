@@ -20,6 +20,9 @@ COLUMNS = (
 )  # fmt: skip
 
 
+DIGITS = 4  # manifest positions are written to a tenth of a nanometre
+
+
 def geometry_hash(comp: gf.Component) -> dict[str, str]:
     """sha256 of the merged polygons of each level (sorted, so it does not depend on drawing order)."""
     out = {}
@@ -60,8 +63,8 @@ def write_manifest(
                 "bus": bus,
                 "port": port.name,
                 "port_role": dict(info.get("port_roles", {})).get(port.name, ""),
-                "x_um": round(float(port.dcenter[0]), 4),
-                "y_um": round(float(port.dcenter[1]), 4),
+                "x_um": round(float(port.dcenter[0]), DIGITS),
+                "y_um": round(float(port.dcenter[1]), DIGITS),
                 "device": info["name"],
                 "family": family,
                 "variant": variant,

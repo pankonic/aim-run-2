@@ -30,7 +30,7 @@ required-environments = [
 override-dependencies = ["sax>=0.18.2,<1.0.0", "kfnetlist>=0.2.0,<1.0.0", "doroutes>=1.2.0,<2.0.0", "circulax>=0.2.3,<1.0.0", "gdsfactoryplus>=2.2,<2.4,<3.0.0"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["aim_run2_pdk", "layout", "designs"]
+packages = ["aim_run2_pdk", "layout", "dies", "configs"]
 
 [tool.gdsfactoryplus.pdk]
 name = "aim_run2_pdk"

@@ -1,6 +1,6 @@
 """Verification of the three dies: official deck, supplemental frame check, printed labels, manifest against GDS, checksums, tool versions.
 
-Run: `uv run python designs/verify_dies.py`. Writes `out/gds/verification.json` (ignored). The foundry export macro is not run.
+Run: `uv run python dies/verification.py`. Writes `out/gds/verification.json` (ignored). The foundry export macro is not run.
 """
 
 import hashlib
@@ -14,10 +14,10 @@ from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
 from aim_run2_pdk.drc import category_count, deck_path, run_deck
 from aim_run2_pdk.frame import check_frame
-from designs.die import _iter, printed_parts
-from designs.rows import SLOT_PITCH, VALUES
 from layout import defaults
+from layout.die import _iter, printed_parts
 from layout.layers import levels
+from layout.rows import SLOT_PITCH, VALUES
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "gds"
 DIES = ("ZHU", "VICTOR_TORRES")

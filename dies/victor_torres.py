@@ -1,17 +1,19 @@
 """Helgason / Torres-Company devices (Device 1 and Device 2, two buses each) with the real PDK.
 
-Run: `uv run python designs/victor_torres.py`. Writes out/gds/victor_torres_design1.gds and _design2.gds (two buses each) and the die VICTOR_TORRES.gds.
+Run: `uv run python dies/victor_torres.py`. Writes out/gds/victor_torres_design1.gds and _design2.gds (two buses each) and the die VICTOR_TORRES.gds.
 The values are in configs/victor_torres.toml (each with its source as a comment); `parameters(device)` returns the keyword arguments for
 the factory.
 """
 
 from pathlib import Path
 
-from designs import common, sweeps
-from designs.common import settings, write_gds
-from designs.manifest import write_manifest
-from layout import defaults
-from layout.configfile import load
+from configs import load
+from dies import common
+from dies.common import settings
+from layout import defaults, die, sweeps
+from layout.gds_io import write_gds
+from layout.manifest import write_manifest
+from layout.rows import TORRES_DUAL
 from layout.victor_torres import create_victor_torres_device
 
 OUT = Path(__file__).resolve().parents[1] / "out" / "gds"
@@ -62,11 +64,16 @@ def build_all() -> dict:
 
 DIE = _CONFIG["die"]  # VICTOR_TORRES.gds: die with the Torres rows (never exported)
 
+for _device in DEVICES:  # the families and coupling tables the rows of this die use
+    die.register_family(f"torres_{_device}", TORRES_DUAL, make_device, _device, gaps_for)
+    sweeps.register_coupling(
+        f"torres_{_device}", _CONFIG["coupling"][_device]["spacing_um"], _CONFIG["coupling"][_device]["j_over_2pi_ghz"]
+    )
+
 
 def main(out_dir: Path = OUT) -> list[Path]:
     """The single devices (victor_torres_*.gds) and the development die VICTOR_TORRES.gds."""
     from aim_run2_pdk import activate_pdk
-    from designs import die
 
     activate_pdk()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -82,7 +89,7 @@ def main(out_dir: Path = OUT) -> list[Path]:
         )  # fmt: skip
         paths.append(path)
         print(path)
-    report = die.build_die("VICTOR_TORRES", DIE, out_dir)
+    report = die.build_die("VICTOR_TORRES", DIE, out_dir, frame=common.aim_frame())
     print(
         report["name"],
         report["placed_per_family"],

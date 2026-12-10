@@ -2,61 +2,61 @@
 
 A block is built in its own frame, with its slots on the grid, and moved up by a multiple of the slot pitch. Rows are numbered from the
 bottom, columns A, B, ... from the left; test rows carry the prefix T. Each die is a list of rows (family, devices) from its design file.
-(`designs/victor_torres.py`, `designs/zhu.py`).
+(`dies/victor_torres.py`, `dies/zhu.py`). Works with any PDK: families and the frame are given by the caller.
 """
 
 import csv
 import itertools
 import json
 import math
+import string
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import gdsfactory as gf
 import klayout.db as kdb
 
-from aim_run2_pdk.config import load_config
-from aim_run2_pdk.frame import add_frame, check_frame
-from designs import sweeps, victor_torres, zhu
-from designs.common import write_gds
-from designs.rows import (
+from layout import defaults, sweeps
+from layout.constraints import get_constraints
+from layout.gds_io import write_gds
+from layout.layers import layer_pair, levels
+from layout.rows import (
     DIE_HEIGHT,
     DIE_WIDTH,
     SLOT_PITCH,
-    TORRES_DUAL,
     VALUES,
-    ZHU_DUAL,
+    RowFamily,
     build_row,
     label_kwargs,
 )
-from layout import defaults
-from layout.constraints import get_constraints
-from layout.layers import layer_pair, levels
 
 END_MARGIN = VALUES["end_margin"]  # end margin of the facet slots at the top and the bottom of the die (um)
 BLOCK_SEPARATION = VALUES["block_separation"]  # free vertical distance between two blocks (um)
 ONE_PITCH = 1  # one slot pitch, as a count of pitches
 ROUND_SLACK = 1e-9  # floating-point slack when rounding up to a slot line
+HEIGHT_SLACK = 1e-6  # floating-point slack when comparing the total of the blocks with the die limit (um)
+DIGITS = 3  # manifest positions are written to the nanometre
 TEXT_PART_MAX = defaults.EDGE_COUPLER["text_piece_max"]  # largest size of one printed character (um); larger pieces are waveguide parts
 PROBE_KEEPOUT = VALUES["probe_keepout"]  # free distance around every probe pad (um)
 
 _IDS = itertools.count()  # makes every block cell name unique within one process
-FAMILIES = {
-    "torres_design1": (
-        TORRES_DUAL,
-        victor_torres.make_device,
-        "design1",
-        victor_torres.gaps_for,
-    ),
-    "torres_design2": (
-        TORRES_DUAL,
-        victor_torres.make_device,
-        "design2",
-        victor_torres.gaps_for,
-    ),
-    "zhu_design1": (ZHU_DUAL, zhu.make_device, "design1", zhu.gaps_for),
-    "zhu_design2": (ZHU_DUAL, zhu.make_device, "design2", lambda n: zhu.gaps_for(n, "design2")),
-}
+FAMILIES: dict[str, tuple] = {}  # family name -> (RowFamily, make_device(device, ring_gap), device, gaps_for(n)); filled by register_family
+
+
+def register_family(name: str, row_family: RowFamily, make_device, device: str, gaps_for) -> None:
+    """Make a device family available to the rows of a die: `make_device(device, ring_gap)` builds one body without facet couplers,
+    `gaps_for(n)` gives the ring-ring gaps of a row of `n`."""
+    FAMILIES[name] = (row_family, make_device, device, gaps_for)
+
+
+@dataclass(frozen=True)
+class Frame:
+    """The chip frame of a platform: how it is added to a die and how the written file is checked (`check(path, tips)`).
+    A die built without a frame has none; the platform's die scripts give theirs."""
+
+    add: Callable[[gf.Component], None]
+    check: Callable[[str, int | None], dict]
 
 
 @dataclass
@@ -102,8 +102,8 @@ def column(k: int) -> str:
     """Column letters A, B, ..., Z, AA, ..."""
     out, k = "", k + 1
     while k:
-        k, r = divmod(k - 1, 26)
-        out = chr(65 + r) + out
+        k, r = divmod(k - 1, len(string.ascii_uppercase))
+        out = string.ascii_uppercase[r] + out
     return out
 
 
@@ -244,7 +244,7 @@ def stack(
         placed["top"] = max(placed["top"], b.y_max + shift)
         done.append(b)
     top = max(b.y_max + b.detail["shift"] for b in done)
-    if top > DIE_HEIGHT - END_MARGIN + 1e-6:
+    if top > DIE_HEIGHT - END_MARGIN + HEIGHT_SLACK:
         raise ValueError(
             f"the blocks need {top:.0f} um of height, the die allows {DIE_HEIGHT - END_MARGIN:.0f} um"
         )
@@ -322,7 +322,7 @@ def readback(
     path: str,
     parts_expected: int,
     boxes: list | None = None,
-    pdk_root: str | None = None,
+    frame: Frame | None = None,
     tips: int | None = None,
 ) -> dict:
     """Write the die, read it back: waveguide parts, minimum-space violations, pad keep-out violations, labels."""
@@ -356,7 +356,7 @@ def readback(
         for it in _iter(top.begin_shapes_rec(ly.layer(*lv["label"])))
         if it.shape().is_text()
     )
-    frame_result = check_frame(path, pdk_root, expected_tips=tips) if pdk_root else None
+    frame_result = frame.check(path, tips) if frame else None
     bb = top.dbbox()
     content = (
         frame_result["content_bbox_um"] if frame_result else [bb.left, bb.bottom, bb.right, bb.top]
@@ -378,11 +378,12 @@ def _label_layer(variant: dict) -> str | None:
     return "LABEL" if variant.get("label_records", True) else None
 
 
-def build_die(name: str, variant: dict, out_dir: Path) -> dict:
+def build_die(name: str, variant: dict, out_dir: Path, frame: Frame | None = None) -> dict:
     """Build, stack, read back and write one die; returns the report (placed devices per family, slots, heights, checks).
 
     `variant["rows"]` lists the device rows bottom to top as (family, devices); `variant["pitch"]` is the facet pitch (default `SLOT_PITCH`) and `variant["routed"]`
-    selects the bundle routing (nearest device straight, every other route two bends). A die whose rows do not fit raises ValueError.
+    selects the bundle routing (nearest device straight, every other route two bends). `frame` is added to the die and checked on the
+    written file; without it the die has none. A die whose rows do not fit raises ValueError.
     """
     pitch = variant.get("pitch", SLOT_PITCH)
     duals = [
@@ -391,15 +392,15 @@ def build_die(name: str, variant: dict, out_dir: Path) -> dict:
     ]
     die, records = stack(duals, name, pitch)
     parts = sum(b.count * FAMILIES[b.family][0].parts for b in duals)
-    pdk_root = load_config()["AIM_PDK_ROOT"]
-    add_frame(die, pdk_root)
+    if frame:
+        frame.add(die)
     slots = sum(b.slots_per_side for b in duals)
     check = readback(
         die,
         str(out_dir / f"{name}.gds"),
         parts,
         [bx for b in duals for bx in b.detail.get("boxes_die", [])],
-        pdk_root=pdk_root,
+        frame=frame,
         tips=2 * slots,
     )
     if not variant.get("label_records", True):  # no text records in the GDS: the labels are those of the facet records (printed pieces are counted below)
@@ -446,7 +447,7 @@ def write_manifest(
             "label": r["label"],
             "side": r["side"],
             "x_um": 0.0 if r["side"] == "left" else DIE_WIDTH,
-            "y_um": round(r["slot_y_die"], 3),
+            "y_um": round(r["slot_y_die"], DIGITS),
             "row": r["block"],
             "family": r["family"],
             "port": r["port"],

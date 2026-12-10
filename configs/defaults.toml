@@ -1,5 +1,5 @@
 # Shared design values: the reference settings every public factory builds with when no argument is given.
-# Read by layout/defaults.py. A change needs a rebuild of the dies (uv run python designs/zhu.py and designs/victor_torres.py).
+# Read by layout/defaults.py. A change needs a rebuild of the dies (uv run python dies/zhu.py and dies/victor_torres.py).
 # Every value line is `name = value  # source`; the source is published (paper, page), simulated, owner, assumed or placeholder.
 # A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
 
@@ -73,3 +73,7 @@ probe_keepout = 30.0        # assumed value: free distance around every probe pa
 simplify = 1.0              # assumed value: tolerance (um) of the simplified outlines used for the clearance tests between blocks; the clearances include it
 text_zone = 200.0           # assumed value: how far from the die edge printed label text is looked for (um)
 snap_margin = 0.003         # assumed value: keeps a measured gap at or above the allowed gap after grid snapping and polygon chords (um)
+route_radius = 60.0         # assumed value: bend radius of the facet routes (um)
+route_stub = 60.0           # assumed value: straight stub of a route at its device port (um)
+route_clearance = 40.0      # assumed value: route clearance to the devices, larger than the probe keep-out around the pads (um)
+route_fan_margin = 130.0    # assumed value: margin of the fan-out of the routes at the facets (um)

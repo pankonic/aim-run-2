@@ -1,4 +1,4 @@
-"""The ONLY place in layout/ that holds design values: it reads them from configs/ (see layout/configfile.py).
+"""The ONLY place in layout/ that holds design values: it reads them from configs/ (see configs/__init__.py).
 
 These are the reference parameter sets that make every public factory build with no arguments. Each value carries its label in the
 config file: published (paper and page or figure), simulated (run id), owner, assumed, or placeholder (not a design value). The
@@ -6,7 +6,7 @@ Torres and Zhu reference sets are the Device 1 and Device 2 tables of configs/vi
 Nothing here is a foundry rule: rule values come only from the active PDK through constraints.py.
 """
 
-from layout.configfile import load
+from configs import load
 
 _PLAIN = load("defaults")
 

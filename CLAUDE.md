@@ -69,9 +69,9 @@ Create a parameter provenance matrix: parameter, value, units, source/figure/pag
 ```text
 aim_run2_pdk/         # AIM PDK package: layers, cross-sections, frame, DRC runner, local configuration
   klayout/            # foundry KLayout files (tracked, never edited)
-layout/               # reusable device toolbox, works with any PDK: devices, heaters, couplers, routing
-designs/              # die scripts: what goes on each die, verification
-configs/              # design values (TOML), one file per die plus shared defaults
+layout/               # reusable device toolbox and chip-building API (die, rows, sweeps, manifest), works with any PDK
+dies/                 # die scripts: what goes on each die, verification
+configs/              # design values (TOML), one file per die plus shared defaults, and their loader
 analysis/             # local SAX simulation
 archive/              # retired designs, frozen
 tests/

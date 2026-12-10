@@ -4,7 +4,7 @@ from itertools import pairwise
 
 import pytest
 
-from designs import sweeps
+from layout import sweeps
 from tests.values import named_pdk
 
 

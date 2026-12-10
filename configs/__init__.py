@@ -9,7 +9,7 @@ it lists.
 import tomllib
 from pathlib import Path
 
-CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+CONFIGS = Path(__file__).resolve().parent  # the folder of the TOML files
 EXTENDS = "extends"
 FROM_PDK = "pdk"
 

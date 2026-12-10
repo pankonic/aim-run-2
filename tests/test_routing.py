@@ -8,7 +8,6 @@ from itertools import pairwise
 import gdsfactory as gf
 import pytest
 
-from designs.rows import RowFamily, build_row, check_row, lane_pitch, routes
 from layout.routing import (
     RouteSettings,
     RowDevice,
@@ -17,6 +16,7 @@ from layout.routing import (
     plan_left,
     window_slots,
 )
+from layout.rows import RowFamily, build_row, check_row, lane_pitch, routes
 from tests.values import named_pdk
 
 BUS = 1.8  # test value

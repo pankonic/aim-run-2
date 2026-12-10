@@ -6,13 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from layout import configfile, defaults
-from layout.configfile import load
+import configs
+from configs import load
+from layout import defaults
 from layout.victor_torres import create_victor_torres_device
 from layout.zhu import create_zhu_device
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = sorted(p.stem for p in configfile.CONFIGS.glob("*.toml"))
+NAMES = sorted(p.stem for p in configs.CONFIGS.glob("*.toml"))
 DIE_KEYS = {"rows", "pitch", "routed", "label_records"}
 DIE_SHARED_KEYS = {
     "die_width",
@@ -24,6 +25,10 @@ DIE_SHARED_KEYS = {
     "label_clear",
     "block_separation",
     "probe_keepout",
+    "route_radius",
+    "route_stub",
+    "route_clearance",
+    "route_fan_margin",
     "simplify",
     "snap_margin",
     "text_zone",
@@ -54,7 +59,7 @@ def test_the_expected_files_exist():
 
 @pytest.mark.parametrize("name", NAMES)
 def test_every_value_line_has_a_source_comment(name):
-    text = (configfile.CONFIGS / f"{name}.toml").read_text(encoding="utf-8")
+    text = (configs.CONFIGS / f"{name}.toml").read_text(encoding="utf-8")
     assert sum(1 for line in text.splitlines() if VALUE_LINE.match(line)) > 0
     assert not lines_without_source(text)
 
@@ -67,7 +72,7 @@ def test_a_value_line_without_a_source_is_found():
 
 def write(tmp_path, monkeypatch, text: str):
     (tmp_path / "t.toml").write_text(text, encoding="utf-8")
-    monkeypatch.setattr(configfile, "CONFIGS", tmp_path)
+    monkeypatch.setattr(configs, "CONFIGS", tmp_path)
     return load("t")
 
 
@@ -119,7 +124,7 @@ def test_shared_die_keys_are_known():
         ("defaults", "crossing", ("layout/settings.py",)),
         ("defaults", "resonator", ("layout/resonator.py",)),
         ("defaults", "pulley_coupler", ("layout/couplers.py",)),
-        ("defaults", "edge_coupler", ("layout/couplers.py", "designs/rows.py", "layout/assembly.py")),
+        ("defaults", "edge_coupler", ("layout/couplers.py", "layout/rows.py", "layout/assembly.py")),
         ("defaults", "ring_heater", ("layout/heaters.py",)),
         ("zhu", "bus", ("layout/settings.py",)),
         ("victor_torres", "bus", ("layout/settings.py",)),
@@ -132,7 +137,7 @@ def test_every_key_is_read_by_the_code(name, table, files):
 
 
 def test_the_sweep_keys_are_read_by_the_design_scripts():
-    for name, script in (("zhu", "designs/zhu.py"), ("victor_torres", "designs/victor_torres.py")):
+    for name, script in (("zhu", "dies/zhu.py"), ("victor_torres", "dies/victor_torres.py")):
         text = sources(script)
         for key in load(name)["sweep"]:
             assert re.sub(r"_design\d$", "", key) in text, key

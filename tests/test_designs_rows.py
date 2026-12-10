@@ -2,9 +2,9 @@
 
 import pytest
 
-from designs import victor_torres as vt
-from designs import zhu as zr
-from designs.rows import TORRES_DUAL, ZHU_DUAL, build_row, check_row, gap_needed, routes
+from dies import victor_torres as vt
+from dies import zhu as zr
+from layout.rows import TORRES_DUAL, ZHU_DUAL, build_row, check_row, gap_needed, routes
 
 TOLERANCE = 1e-9  # test value: floating-point slack
 
@@ -39,7 +39,8 @@ def test_two_device_row_on_the_real_pdk(module, device, family, tmp_path):
 
 
 def test_sweep_windows_contain_the_published_reference():
-    from designs import sweeps, victor_torres
+    from dies import victor_torres
+    from layout import sweeps
 
     for n in (4, 5, 6):
         pts = sweeps.window(victor_torres.SWEEP_REFERENCE, victor_torres.SWEEP_STEP, n)

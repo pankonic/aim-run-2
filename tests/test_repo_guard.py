@@ -165,11 +165,12 @@ SIMULATION_IMPORT = re.compile(
     r"^\s*(?:import|from)\s+(?:jax|sax)\b", re.MULTILINE
 )  # allowed in analysis/ only
 CREDENTIAL = re.compile(r"://[^/\s]+:[^/\s]+@|eyJ[A-Za-z0-9_-]{10,}|api[_-]?key", re.IGNORECASE)
-OUR_CODE = ("layout", "aim_run2_pdk", "designs", "tests", "main.py", "analysis")
+OUR_CODE = ("layout", "aim_run2_pdk", "dies", "configs", "tests", "main.py", "analysis")
 NO_SIMULATION_CODE = (
     "layout",
     "aim_run2_pdk",
-    "designs",
+    "dies",
+    "configs",
     "tests",
     "main.py",
 )  # everything except analysis/

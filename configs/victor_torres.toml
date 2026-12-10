@@ -1,7 +1,7 @@
 # The VICTOR_TORRES die (H = Helgason et al., DOI 10.1038/s41566-023-01280-3): design 1 (Device 1) and design 2 (Device 2), two buses each,
 # their sweep, and the die itself (facet pitch, routing style, rows and counts).
 # The chip frame and the spacing rules both dies share are in configs/defaults.toml.
-# Read by designs/victor_torres.py and layout/defaults.py. A change needs a rebuild (uv run python designs/victor_torres.py and the die scripts).
+# Read by dies/victor_torres.py and layout/defaults.py. A change needs a rebuild (uv run python dies/victor_torres.py and the die scripts).
 # Every value line is `name = value  # source`; the source is published (paper, page), simulated, owner, assumed or placeholder.
 # A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
 

@@ -1,4 +1,4 @@
-"""designs/victor_torres.py: parameter tables (no PDK needed) and a real-PDK build (skipped without the local PDK files)."""
+"""dies/victor_torres.py: parameter tables (no PDK needed) and a real-PDK build (skipped without the local PDK files)."""
 
 import dataclasses
 import importlib.util
@@ -13,7 +13,7 @@ from layout import defaults
 from layout.settings import BusSettings
 from layout.victor_torres import create_victor_torres_device
 
-SCRIPT = Path(__file__).resolve().parent.parent / "designs" / "victor_torres.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "dies" / "victor_torres.py"
 
 
 def load():

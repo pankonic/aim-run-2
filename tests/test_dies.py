@@ -5,10 +5,9 @@ import json
 
 import pytest
 
-from aim_run2_pdk.config import load_config
-from aim_run2_pdk.frame import add_frame
-from designs import die
-from designs.rows import DIE_HEIGHT, SLOT_PITCH
+from dies import common, victor_torres, zhu  # noqa: F401  (importing registers the families)
+from layout import die
+from layout.rows import DIE_HEIGHT, SLOT_PITCH
 
 
 @pytest.fixture(autouse=True)
@@ -31,16 +30,14 @@ def mini(tmp_path_factory):
     blocks = [die.dual_block("zhu_design1", 2, "1"), die.dual_block("torres_design1", 2, "2")]
     c, records = die.stack(blocks, "mini_die")
     parts = 2 * 4 + 2 * 4
-    root = load_config().get("AIM_PDK_ROOT")
-    if not root:
-        pytest.skip("AIM_PDK_ROOT is not set")
-    add_frame(c, root)
+    frame = common.aim_frame()
+    frame.add(c)
     check = die.readback(
         c,
         str(out / "mini_die.gds"),
         parts,
         [bx for b in blocks for bx in b.detail.get("boxes_die", [])],
-        pdk_root=root,
+        frame=frame,
         tips=2 * sum(b.slots_per_side for b in blocks),
     )
     die.write_manifest(out, "mini_die", blocks, records, {"name": "mini_die"})
@@ -112,7 +109,7 @@ def test_printed_text_pieces_match_the_labels(mini):
 
 
 def test_every_coupler_has_printed_text_within_the_set_distance(mini):
-    from designs.verify_dies import printed_labels
+    from dies.verification import printed_labels
 
     out, _, _, _ = mini
     manifest = json.loads((out / "mini_die.manifest.json").read_text(encoding="utf8"))["couplers"]

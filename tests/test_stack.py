@@ -3,8 +3,8 @@
 import gdsfactory as gf
 import pytest
 
-from designs import die
-from designs.rows import SLOT_PITCH
+from layout import die
+from layout.rows import SLOT_PITCH
 
 
 @pytest.fixture(autouse=True)

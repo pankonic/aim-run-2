@@ -11,7 +11,7 @@ import pytest
 from aim_run2_pdk import activate_pdk
 from aim_run2_pdk.config import load_config
 
-ROOT = Path(__file__).resolve().parent.parent / "designs"
+ROOT = Path(__file__).resolve().parent.parent / "dies"
 
 
 def load(name):

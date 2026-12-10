@@ -11,11 +11,11 @@ from dataclasses import dataclass
 import gdsfactory as gf
 import klayout.db as kdb
 
-from designs.common import write_gds
+from configs import load
 from layout import defaults
-from layout.configfile import load
 from layout.constraints import get_constraints
 from layout.couplers import edge_coupler
+from layout.gds_io import write_gds
 from layout.layers import levels
 from layout.routing import (
     RouteSettings,
@@ -48,18 +48,19 @@ def routes(slot_pitch: float = SLOT_PITCH) -> RouteSettings:
     """The route settings of a die with facet pitch `slot_pitch` (the active PDK must be set: the lane pitch follows from its constraints)."""
     pitch = lane_pitch()
     return RouteSettings(
-        radius=60.0,  # assumed value: bend radius of the routes
-        stub=60.0,  # assumed value
-        clearance=40.0,  # assumed value: larger than the probe keep-out around the pads
+        radius=VALUES["route_radius"],
+        stub=VALUES["route_stub"],
+        clearance=VALUES["route_clearance"],
         lane_pitch=pitch,
         column_pitch=pitch,
-        fan_margin=130.0,  # assumed value
+        fan_margin=VALUES["route_fan_margin"],
         slot_pitch=slot_pitch,
         cross_section="waveguide",
     )
 
 
 LABEL_CLEAR = VALUES["label_clear"]  # free distance between the printed label text and the next coupler axis (um)
+ONE_BUS_LEGS = 3  # column pitches between the vertical legs in the gap next to a one-bus device (structural)
 TEXT_ROWS = 5  # printed characters are five pixels high
 
 
@@ -110,7 +111,7 @@ ZHU_DUAL = RowFamily(top="i", bottom="ii", parts=4)  # two buses, RC and NR
 
 def legs_between_devices(family: RowFamily) -> int:
     """Column pitches between the vertical legs in a gap: one more than the number of ports per device on both sides, minus one."""
-    return 3 if family.ports == 2 else 1
+    return ONE_BUS_LEGS if family.ports == 2 else 1
 
 
 def device_gap(rs: RouteSettings, family: RowFamily, margin: float = GAP_MARGIN) -> float:
