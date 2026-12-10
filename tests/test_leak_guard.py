@@ -82,7 +82,7 @@ def test_no_foundry_numbers_in_tracked_files():
         ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
     ).stdout.splitlines()
     files = [
-        f for f in files if not f.startswith("out/")
-    ]  # generated outputs under out/ are tracked
+        f for f in files if not f.startswith(("out/", "aim_run2_pdk/klayout/"))
+    ]  # generated outputs under out/ and the foundry files under aim_run2_pdk/klayout/ (owner-authorized) are tracked
     bad = scan_files(REPO_ROOT, files, numbers, pairs, SKIP_FILES)
     assert not bad, bad
