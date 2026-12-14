@@ -45,7 +45,7 @@ def test_no_forbidden_extensions():
     bad = [
         p
         for p in _tracked()
-        if not p.startswith(("out/", ARCHIVE_OUT, FOUNDRY_DIR))
+        if not p.startswith(("out/", ARCHIVE_OUT, FOUNDRY_DIR, PARAMETERS_PDF))
         and any(p.lower().endswith(e) for e in FORBIDDEN)
     ]
     assert not bad, bad
@@ -57,6 +57,7 @@ def test_no_forbidden_names():
 
 
 ARCHIVE_OUT = "archive/aim_run_2/out/"  # archived generated outputs of the retired die (same rule as out/)
+PARAMETERS_PDF = "docs/parameters/AIM_Run2_parameters.pdf"  # the one tracked PDF: parameters and decisions of the dies
 FOUNDRY_DIR = "aim_run2_pdk/klayout/"  # the one folder where the owner-authorized foundry KLayout files are tracked
 PDK_ORIGINALS = (
     "DRC_AIM_",

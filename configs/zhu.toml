@@ -40,10 +40,10 @@ published_g_ghz = 1.65            # published: Z Methods p8 (G/2pi)
 [design2]  # Zhu Device 3, octave-spanning (Z Fig. 3, p5): design 1 with the entries below changed; NR 3.4 um, RC 1.8 um wide
 extends = "design1"
 name = "Zhu Device 3"        # published device name, Z p3
-nr_ring_radius = 230.229     # simulated: FEM ring solver, 750 nm film, 1.4 um width: NR FSR 96.9 GHz (published, Z p3)
-rc_ring_radius = 253.345     # simulated: FEM ring solver, 750 nm film, 1.4 um width: RC FSR 87.9 GHz (published, Z p3)
-nr_ring_width = 3.4          # owner: ring width 1.4 um (design 2 keeps the published widths, Z p4, Methods p8)
-rc_ring_width = 1.8          # owner: ring width 1.4 um (design 2 keeps the published widths, Z p4, Methods p8)
+nr_ring_radius = 230.229     # simulated: FEM ring solver, 750 nm film, 3.4 um width: NR FSR 99.0 GHz (owner: just under 100 GHz)
+rc_ring_radius = 253.345     # simulated: FEM ring solver, 750 nm film, 1.8 um width: RC FSR 89.1 GHz (published RC/NR ratio of Z Methods p8 times the NR target)
+nr_ring_width = 3.4          # published: Z p4, Methods p8; kept by the owner (option A)
+rc_ring_width = 1.8          # published: Z p4, Methods p8; kept by the owner (option A)
 rc_ring_to_rc_bus_gap = 0.45 # simulated: FEM pulley scan, 750 nm film: the wrap reaches the target at this gap
 rc_pulley_width = 1.502      # simulated: FEM, phase-matched bus width inside the wrap (um)
 nr_ring_to_nr_bus_gap = 0.50 # simulated: FEM pulley scan, 750 nm film: nominal row gap (the die rows sweep it)
@@ -54,16 +54,16 @@ label_prefix = "Z3"          # assumed: label prefix of the device
 published_g_ghz = 0.73       # published: Z Methods p8 (G/2pi)
 
 [sweep]
-centre_design1 = 0.46 # published: Z Methods p8: the gap where the simulated J/2pi reaches the published G/2pi 1.65 GHz (ring-ring sweep centre, um)
+centre_design1 = 0.46 # simulated: gap where the simulated J/2pi reaches the published G/2pi of 1.65 GHz (Z Methods p8); ring-ring sweep centre (um)
 step_design1 = 0.05   # assumed: step of the ring-ring sweep (um)
-centre_design2 = 0.33 # published: Z Methods p8: the gap where the simulated J/2pi reaches the published G/2pi 0.73 GHz (ring-ring sweep centre, um); the sweep starts above the smallest allowed gap
+centre_design2 = 0.33 # simulated: gap where the simulated J/2pi reaches the published G/2pi of 0.73 GHz (Z Methods p8); ring-ring sweep centre (um), below the smallest allowed gap: the sweep starts above it
 step_design2 = 0.025  # assumed: step of the ring-ring sweep (um)
 count = 5             # assumed: points of the ring-ring sweep of one device
 
 [die]  # ZHU.gds: the die with the Zhu rows (never exported); rows bottom to top as (family, devices, NR-to-bus gap of the row)
 pitch = 26.0                                                                                                                                                    # owner: facet pitch of this die (um)
 routed = true                                                                                                                                                   # owner: bundle routing of the facets
-route_radius = 100.0                                                                                                                                            # owner: bend radius of the facet routes (um)
+route_radius = 100.0                                                                                                                                            # assumed: bend radius of the facet routes (um); 125 um (owner choice) does not fit four devices per row, so 100 um
 route_stub = 100.0                                                                                                                                              # assumed: straight stub of a route at its device port (um); not shorter than the bend radius
 edge_taper = 300.0                                                                                                                                              # owner: length of the facet coupler taper of this die (um); 4 devices per row need this much room beside the first device
 rows = [["zhu_design1", 4, 0.7], ["zhu_design1", 4, 0.8], ["zhu_design1", 4, 0.9], ["zhu_design2", 4, 0.45], ["zhu_design2", 4, 0.5], ["zhu_design2", 4, 0.55]] # owner: rows of 4 devices (columns = ring-ring gap, rows = NR-to-bus gap); counts that do not fit are reported

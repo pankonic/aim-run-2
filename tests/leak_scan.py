@@ -27,13 +27,13 @@ ALLOW = [
 # Lines that cite a published source (paper figure/page) are exempt: paper values may coincide with rule values.
 # A line may carry the comment "# owner", "# assumed" or "# test" (a source comment in configs/ or a code comment) to be exempt; reviewers check each use.
 PUBLISHED = re.compile(
-    r'\b(?:Z|H) (?:p\d|Methods|Fig|PDF)|\bSI Sec|\bSI p\d|# (?:owner|assumed|test)\b'
+    r'\b(?:Z|H) (?:p\d|Methods|Fig|PDF)|\bSI Sec|\bSI p\d|(?:# |<!-- )(?:owner|assumed|test|published)\b'
 )
 
 
 # A code line marked "# simulated value" is exempt only when it holds no rule wording: a value taken from a simulation table may coincide
 # with a rule value, but a line that talks about rules never gets the exemption. Reviewers check each use.
-SIMULATED = re.compile(r'# simulated\b')
+SIMULATED = re.compile(r'(?:# |<!-- )simulated\b')  # also the HTML comment form, for docs/parameters/narrative.html
 RULE_WORDING = re.compile(r"recommend|minimum|\brules?\b|\bDRC\b|\bGF\d{3}", re.IGNORECASE)
 
 

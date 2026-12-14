@@ -4,7 +4,7 @@ import os
 import tomllib
 from pathlib import Path
 
-KEYS = ("AIM_PDK_ROOT", "KLAYOUT_EXE")
+KEYS = ("AIM_PDK_ROOT", "KLAYOUT_EXE", "PDF_BROWSER_EXE")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PDK_ROOT = Path(__file__).resolve().parent / "klayout"  # foundry KLayout files, tracked unmodified
 

@@ -1,0 +1,183 @@
+<!-- T-DOC-03 narrative (ADVISOR, 2026-12-14). Fixed text; the generated tables are inserted at {{GENERATED}}.
+     No foundry rule values in this file: PDK checks are stated as pass/fail only. -->
+<h1>AIM Run 2: design parameters and decisions</h1>
+<p class="small">Repository state: {{COMMIT}} &middot; generated {{DATE}} &middot; dies ZHU and VICTOR_TORRES (second pass, T-DIE-01 phase 1).
+Labels used throughout: <b>published</b> (paper value), <b>owner</b> (chosen by the project owner), <b>simulated</b> (owner MATLAB FEM solver,
+750 nm SiN, fundamental TE, 1550 nm), <b>assumed</b> (engineering default), <b>measured</b> (none yet). Nothing in this document is measured.
+Foundry rule values are not printed; PDK and DRC checks are given as pass or fail.</p>
+
+<h2>1. The two dies at a glance</h2>
+<table>
+<tr><th></th><th>ZHU</th><th>VICTOR_TORRES</th></tr>
+<tr><td>Physics</td><td>Zhu et al. (2026): resonantly coupled rings. The pump enters the RC (resonant coupler) on bus i (top bus); the comb forms in the NR (nonlinear resonator) and leaves on bus ii (bottom bus, drop). Each ring has its own bus.</td><td>Helgason et al. (2023): main ring pumped directly; a small auxiliary ring shifts the pumped mode. As in the paper, the aux ring couples weakly to the main bus (bus i), here through a pulley; owner dual-bus variant: a second bus (bus ii) on the main ring with the same gap as the main bus (the die rows set both gaps equal).</td></tr>
+<tr><td>Designs on the die</td><td>Bottom half: Zhu Device 2 (high power, ultra-broadband). Top half: Zhu Device 3 (octave, about 100 GHz).</td><td>Helgason Device 1 only (main radius 227.26 µm in the paper; Device 2 with 455.02 µm dropped by the owner).</td></tr>
+<tr><td>Grid</td><td>6 rows x 4 columns = 24 devices. Columns A-D: RC-NR ring gap. Rows: NR ring to NR bus gap (3 rows per design).</td><td>5 rows x 5 columns = 25 devices. Columns A-E: main-aux ring gap. Rows 1-5: main ring to main bus gap.</td></tr> <!-- owner -->
+<tr><td>Facet couplers</td><td>4 per device (two per side), 26 µm pitch, routed in bundles</td><td>4 per device, 26 µm pitch, routed</td></tr>
+<tr><td>Edge taper</td><td>300 µm (owner, 2026-12-14; 400 µm does not leave room for 4 devices)</td><td>400 µm (owner)</td></tr>
+<tr><td>Routing bends</td><td>100 µm radius (125 µm does not fit)</td><td>125 µm radius (owner)</td></tr> <!-- owner -->
+</table>
+<p>Exact per-device values, the sweep grid with every label, coupler positions and the verification record follow in the generated sections.</p>
+
+{{GENERATED}}
+
+<h2>Design decisions and the reasons for them</h2>
+<table>
+<tr><th>Item</th><th>Value</th><th>Authority</th><th>Why</th></tr>
+<tr><td>SiN thickness, pump</td><td>750 nm, 1550 nm</td><td>owner</td><td>Process of this run. The papers used 740 nm (Helgason) and 786 nm (Zhu): published performance does not transfer automatically.</td></tr>
+<tr><td>Ring and bus width</td><td>1.4 µm everywhere; Zhu Device 3 keeps NR 3.4 µm and RC 1.8 µm</td><td>owner (option A)</td><td>One width for all devices (run-1 practice). Device 3 keeps its rings because the wide 3.4 µm NR gives the near-zero dispersion (simulated β2 -2.9 ps²/km) the octave comb needs.</td></tr>
+<tr><td>Radii</td><td>from the FSR targets (section "Simulation results")</td><td>simulated</td><td>FSR = c / (2π R n_g). The radius sets the FSR; width changes it only by about 0.2 GHz per 0.1 µm.</td></tr> <!-- simulated -->
+<tr><td>FSR targets</td><td>Zhu D2 NR 96.9 / RC 87.9 GHz; Zhu D3 NR 99.0 / RC 89.1 GHz; Torres main 99.79 / aux 967 GHz</td><td>published (D2, Torres); owner (D3 NR 99.0, "just under 100 GHz"); D3 RC from the paper's RC/NR ratio</td><td>Keep the published mode spacing relations; D3 slightly under 100 GHz.</td></tr>
+<tr><td>Pulley couplers</td><td>every Zhu ring; Torres aux ring</td><td>owner</td><td>Zhu uses pulleys in the paper; on Torres the main bus wraps the aux ring as a pulley (weak aux coupling, published Qe 50 M).</td></tr>
+<tr><td>Phase-matched pulley bus</td><td>bus narrows inside the wrap only, back to 1.4 µm outside</td><td>owner</td><td>A bus on a larger circle with the same width falls out of step with the ring (simulated mismatch +15 to +19 per radian for 1.4 on 1.4 µm), which caps the coupling and makes it ripple with wavelength. A plain 1.4 µm bus cannot reach the Zhu RC targets at all.</td></tr>
+<tr><td>Wrap angle rule</td><td>shortest wrap that reaches the target coupling, but not under 5°</td><td>owner rule; 5° limit ADVISOR</td><td>Short wraps couple over a wide band (good for broadband combs). The model only counts the arc; below about 5° the bend-in and bend-out sections (not modelled) contribute as much as the arc, so the prediction is unreliable.</td></tr>
+<tr><td>Zhu pulley gaps</td><td>D2 NR 0.8 µm (rows 0.7/0.8/0.9), D2 RC 0.55 µm, D3 NR 0.50 µm (rows 0.45/0.50/0.55), D3 RC 0.45 µm</td><td>ADVISOR from simulation, shown to the owner</td><td>Owner asked for 0.45-0.60 µm to be simulated. D2 NR gives under 5° at every gap from 0.45 to 0.60, so it stays at 0.8 µm (7°). The others take the smallest gap with a wrap of 7-10°; D3 NR is centred at 0.50 so that every row gap was simulated.</td></tr>
+<tr><td>Torres aux pulley</td><td>plain 1.4 µm bus, gap 0.8 µm, 10° wrap</td><td>ADVISOR</td><td>The published aux external Q is 50 M (very weak coupling). The plain bus reaches it at 10°; a matched 0.7 µm bus would need 1-2°, which the model cannot predict.</td></tr> <!-- simulated -->
+<tr><td>Torres main bus</td><td>straight 1.4 µm bus; rows 0.50-0.70 µm in 0.05 µm steps</td><td>owner (rows); ADVISOR (range)</td><td>The published external Q of 1-2 M falls at about 0.55-0.60 µm (simulated); the rows bracket it (Qe 0.79-5.1 M). Bus ii uses the same gap as the row.</td></tr> <!-- simulated -->
+<tr><td>Ring-ring gaps (columns)</td><td>Zhu D2 0.41/0.46/0.51/0.56; Zhu D3 0.405/0.43/0.455/0.48; Torres 0.425/0.45/0.475/0.50/0.525 µm</td><td>ADVISOR; Torres centre published; D3 owner</td><td>Centred on the published coupling where the PDK allows: Zhu D2 G/2π 1.65 GHz falls at about 0.46 µm (simulated J), Torres 0.45 µm is the published gap. Sweeps start above the smallest allowed gap, so Torres moved up one step. Zhu D3 would need about 0.33 µm for the published 0.73 GHz, below the smallest allowed gap; its sweep starts at the first step above the smallest allowed gap and gives about 0.51/0.45/0.40/0.35 GHz (simulated), 30-50 % weaker than the paper. Owner decision 2026-12-14: keep it.</td></tr> <!-- simulated -->
+<tr><td>Facet pitch</td><td>26 µm centre to centre</td><td>owner (run 1)</td><td>Run 1 used 25 µm between 1.0 µm waveguides = 26 µm pitch. Needs bundle routing.</td></tr> <!-- owner -->
+<tr><td>Edge coupler tip</td><td>0.15 µm</td><td>owner (run 1)</td><td>Passes the PDK minimum width and the official deck (checked 2026-12-10).</td></tr> <!-- owner -->
+<tr><td>Edge taper length</td><td>ZHU 300 µm, VICTOR_TORRES 400 µm</td><td>owner</td><td>400 µm is the run-1 value. On ZHU, 4 devices per row only fit at 300 µm (325, 350 and 400 µm fail; owner chose 4 per row at 300 over 3 per row at 400). Taper loss is not simulated for either length.</td></tr>
+<tr><td>Tip into the dicing zone</td><td>10 µm</td><td>PDK check</td><td>Run 1 used 20 µm; it fails the official deck (one marker per tip, rule GF726e) and the frame check. 10 µm passes.</td></tr> <!-- assumed -->
+<tr><td>End margin (top and bottom)</td><td>100 µm</td><td>owner (run 1)</td><td>Passes the frame check and the deck.</td></tr>
+<tr><td>Routing waveguide</td><td>1.0 µm</td><td>owner (run 1)</td><td>Buses taper 1.4 to 1.0 µm before routing; routes start with the port width (fix for 120 spacing markers found in the first build).</td></tr> <!-- owner -->
+<tr><td>Routing bend radius</td><td>VICTOR_TORRES 125 µm, ZHU 100 µm (straight stub = radius)</td><td>owner chose 125; ZHU 100 by ADVISOR</td><td>On ZHU the route to the device nearest the coupler has too little sideways room for two 125 µm bends. Bend loss of the 1.0 µm guide is not simulated (the solver cannot model leaky modes).</td></tr> <!-- owner -->
+<tr><td>Bus straight before the S-bend (overhang)</td><td>40 µm both dies</td><td>owner</td><td>Was 40 (Zhu) / 50 µm (Torres); 40 µm passes the clearance checks and the deck; each Torres device is 20 µm narrower.</td></tr> <!-- owner -->
+<tr><td>Headroom</td><td>0</td><td>owner</td><td>A clearance check only; geometry is unchanged. With 0, the minimum space of the PDK applies.</td></tr>
+<tr><td>Heaters</td><td>independent heater above each ring, four pads per device</td><td>owner (CLAUDE.md)</td><td>Geometry from the device library; continuity, isolation and via checks in the test suite and the deck.</td></tr>
+</table>
+
+<h2>Alternatives checked and rejected</h2>
+<table>
+<tr><th>Alternative</th><th>Result</th></tr>
+<tr><td>ZHU 5 devices per row</td><td>Does not fit: row body 6158 µm against about 5180 µm between the couplers (400 µm taper).</td></tr>
+<tr><td>ZHU 4 per row with taper 400 / 350 / 325 µm</td><td>Fails: nearest-device route needs 225-250 µm sideways; available 150 / 200 / 225 µm. 300 µm passes (250 µm).</td></tr>
+<tr><td>ZHU 3 per row at 400 µm</td><td>Fits (18 devices); owner preferred 24 devices with the 300 µm taper.</td></tr>
+<tr><td>ZHU bends 125 µm</td><td>Fails (placer error in the nearest-device S route); 100 µm fits.</td></tr> <!-- assumed -->
+<tr><td>Tip 20 µm into the dicing zone (run 1)</td><td>Fails the official deck and the frame check.</td></tr> <!-- assumed -->
+<tr><td>Torres Device 2 (main 455.02 µm)</td><td>Dropped by the owner.</td></tr>
+<tr><td>Phase-matched bus on the Torres aux ring</td><td>Would need 1-2° wraps: below what the model predicts reliably.</td></tr>
+<tr><td>Zhu D2 NR pulley at 0.45-0.60 µm</td><td>Wraps 1.5-4° only (unreliable); kept at 0.8 µm.</td></tr>
+</table>
+
+<h2>Simulation results (all simulated; owner MATLAB FEM solver, 750 nm, fundamental TE)</h2>
+<p class="small">Raw results stay local (<code>.local/sim/results</code>). Radii were confirmed by a second solver run (at most 0.007 % off target).</p>
+<h3>Radii, group index and dispersion</h3>
+<table>
+<tr><th>Ring</th><th>Width (µm)</th><th>Target FSR (GHz)</th><th>Radius (µm)</th><th>n_g</th><th>β2 (ps²/km)</th></tr>
+<tr><td>Torres main</td><td>1.4</td><td>99.79</td><td>224.664</td><td>2.1282</td><td>-102</td></tr>
+<tr><td>Torres aux</td><td>1.4</td><td>967.0</td><td>23.118</td><td>2.1345</td><td>-55</td></tr>
+<tr><td>Zhu D2 NR</td><td>1.4</td><td>96.9</td><td>231.405</td><td>2.1279</td><td>-105</td></tr>
+<tr><td>Zhu D2 RC</td><td>1.4</td><td>87.9</td><td>255.099</td><td>2.1279</td><td>-105</td></tr>
+<tr><td>Zhu D3 NR</td><td>3.4</td><td>99.0</td><td>230.229</td><td>2.0933</td><td>-2.9</td></tr>
+<tr><td>Zhu D3 RC</td><td>1.8</td><td>89.1</td><td>253.345</td><td>2.1137</td><td>-91.8</td></tr>
+</table>
+<h3>FSR against width (Torres main ring at R 227.26 µm)</h3>
+<table>
+<tr><th>Width (µm)</th><th>1.2</th><th>1.3</th><th>1.4</th><th>1.5</th><th>1.6</th><th>1.8</th></tr> <!-- simulated -->
+<tr><td>n_g</td><td>2.1374</td><td>2.1327</td><td>2.1282</td><td>2.1242</td><td>2.1204</td><td>2.1141</td></tr>
+<tr><td>FSR (GHz)</td><td>98.23</td><td>98.45</td><td>98.65</td><td>98.84</td><td>99.01</td><td>99.31</td></tr>
+<tr><td>β2 (ps²/km)</td><td>-77</td><td>-95</td><td>-102</td><td>-104</td><td>-102</td><td>-92</td></tr>
+</table>
+<p class="small">Run-1 check: run 1 labelled 237 µm at 1.4 µm as "100 GHz"; the solver gives 94.6 GHz there, and run 1's own mode data about 93.8 GHz. Run 1's index model gives n_g about 0.9 % higher than ours, so real FSRs may sit up to about 0.9 % below these predictions.</p>
+
+<h3>Zhu pulleys: phase-matched bus and wrap angle (gaps 0.45-0.60 µm, T-SIM-02)</h3>
+<table>
+<tr><th>Ring (target Qe)</th><th>Matched bus at 0.45 / 0.50 / 0.55 / 0.60 µm</th><th>Wrap, plain 1.4 µm bus</th><th>Wrap, matched bus</th></tr>
+<tr><td>D2 NR (3.81 M)</td><td>1.246 / 1.242 / 1.239 / 1.235</td><td>2.0 / 2.5 / 3.0 / 4.0°</td><td>1.5 / 2.0 / 2.5 / 3.0° (all under 5°)</td></tr>
+<tr><td>D2 RC (0.38 M)</td><td>1.258 / 1.255 / 1.251 / 1.248</td><td>5.5 / 7.5° / not reached / not reached</td><td>4.5 / 5.5 / 7.0 / 8.5°</td></tr>
+<tr><td>D3 NR (3.29 M)</td><td>1.887 / 1.877 / 1.867 / 1.857</td><td>7.0 / 9.0 / 12.0 / 15.5° (1.74 µm bus)</td><td>8.0 / 10.0 / 12.5 / 16.0°</td></tr>
+<tr><td>D3 RC (0.25 M)</td><td>1.502 / 1.497 / 1.492 / 1.487</td><td>9.5 / 13.0 / 17.5° / not reached</td><td>10.0 / 13.0 / 16.0 / 20.0°</td></tr>
+</table>
+<p class="small">Earlier scan (T-SIM-01) at 0.6-1.2 µm: D2 NR matched bus 1.237/1.223/1.209/1.195 µm, wraps 3.0/7.0/17.5/43.5°; D2 RC at 0.8 µm 23°.
+Confirmation runs at the exact chosen widths (2026-12-13): D2 NR 1.223 µm at 0.8 µm 7.0° (the 0.7 / 0.9 µm rows would need 4.5 / 11.5° at the same coupling, <!-- simulated -->
+so the row coupling simply changes); D2 RC 1.251 µm at 0.55 µm 7.0°; D3 NR 1.877 µm at 0.50 µm 10.0°; D3 RC 1.502 µm at 0.45 µm 10.0°.
+Coupling bandwidth (first nulls of K around 1550 nm): ±1.6 to ±5.0 µm for the chosen pulleys. Targets are the published external Q values of Zhu Devices 2 and 3.</p> <!-- simulated -->
+
+<h3>Torres aux pulley (T-SIM-01)</h3>
+<p>Matched bus 0.714 / 0.668 / 0.617 µm at gaps 0.6 / 0.8 / 1.0 µm. For the published aux Qe of 50 M: plain 1.4 µm bus 3° at 0.6 µm and 10° at 0.8 µm; <!-- simulated -->
+matched bus 1-2°. Chosen: plain 1.4 µm bus, 0.8 µm, 10°.</p>
+
+<h3>Ring-ring coupling J/2π against gap (GHz)</h3>
+<table>
+<tr><th>Gap (µm)</th><th>0.3</th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.7</th><th>0.8</th><th>0.9</th><th>1.0</th></tr> <!-- simulated -->
+<tr><td>Zhu D2 (1.4/1.4)</td><td>3.443</td><td>2.155</td><td>1.347</td><td>0.843</td><td>0.528</td><td>0.332</td><td>0.208</td><td>0.131</td></tr>
+<tr><td>Zhu D3 (RC 1.8 / NR 3.4)</td><td>0.861</td><td>0.520</td><td>0.315</td><td>0.191</td><td>0.116</td><td>0.071</td><td>0.043</td><td>0.027</td></tr>
+</table>
+<table>
+<tr><th>Gap (µm)</th><th>0.30</th><th>0.35</th><th>0.40</th><th>0.45</th><th>0.50</th><th>0.55</th><th>0.60</th><th>0.65</th><th>0.70</th></tr> <!-- simulated -->
+<tr><td>Torres main-aux (1.4/1.4)</td><td>5.870</td><td>4.656</td><td>3.694</td><td>2.932</td><td>2.329</td><td>1.850</td><td>1.471</td><td>1.170</td><td>0.931</td></tr>
+</table>
+<p class="small">J/2π = κc √(FSR_A FSR_B) / 2π. The published Zhu G and the Torres measured resonance shift (735 MHz) are different quantities; comparisons are indicative only.
+The Zhu D3 pair is asymmetric (about 10 %) because the 3.4 µm NR is multimode.</p>
+
+<h3>Torres main ring to a straight 1.4 µm bus</h3>
+<table>
+<tr><th>Gap (µm)</th><th>0.2</th><th>0.3</th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.7</th><th>0.8</th><th>0.9</th><th>1.0</th></tr> <!-- simulated -->
+<tr><td>K (%)</td><td>23.87</td><td>9.746</td><td>3.867</td><td>1.521</td><td>0.598</td><td>0.235</td><td>0.0928</td><td>0.0367</td><td>0.0145</td></tr>
+<tr><td>Qe (M)</td><td>0.051</td><td>0.124</td><td>0.312</td><td>0.793</td><td>2.02</td><td>5.13</td><td>13.0</td><td>32.9</td><td>83.0</td></tr>
+<tr><td>κ_ex/2π (MHz)</td><td>3792</td><td>1548</td><td>614</td><td>242</td><td>95</td><td>37</td><td>15</td><td>5.8</td><td>2.3</td></tr>
+</table>
+
+<h2>Published values</h2>
+<h3>Helgason et al., Nat. Photon. 17, 992 (2023), DOI 10.1038/s41566-023-01280-3, 740 nm film</h3>
+<p class="small">One common bus for both rings, straight point couplers. Methods, PDF p9.</p>
+<table>
+<tr><th>Parameter</th><th>Device 1 (used)</th><th>Device 2 (dropped)</th></tr>
+<tr><td>Main ring radius / width (µm)</td><td>227.26 / 1.8</td><td>455.02 / 1.8</td></tr>
+<tr><td>Aux ring radius / width (µm)</td><td>23.36 / 1.8</td><td>46.62 / 1.8</td></tr>
+<tr><td>Main-aux gap / aux-bus gap / main-bus gap (nm)</td><td>450 / 670 / 300</td><td>450 / 700 / 350</td></tr>
+<tr><td>Main / aux FSR (GHz)</td><td>99.79 / 967</td><td>49.86 / 486.5</td></tr>
+<tr><td>Main Q0 / Qe (M)</td><td>about 14 / 1-2</td><td>about 10 / 2-3</td></tr>
+<tr><td>Aux Q0 / Qe (M)</td><td>0.6 / 50</td><td>about 4 / 60</td></tr>
+<tr><td>Other</td><td>GVD -81 ps²/km, max resonance shift 735 MHz, γ 0.9 /(W m)</td><td>GVD -82 ps²/km, max shift 440 MHz</td></tr>
+</table>
+<h3>Zhu et al., Light Sci. Appl. 15, 185 (2026), DOI 10.1038/s41377-026-02186-9, 786 nm film</h3>
+<p class="small">No radii, gaps, bus widths or wrap angles are published. Methods p7-8, Fig. 2, supplement.</p>
+<table>
+<tr><th>Parameter</th><th>Dev 1</th><th>Dev 2 (used)</th><th>Dev 3 (used)</th><th>Dev 4</th><th>Dev 5</th></tr>
+<tr><td>Role</td><td>NR alone</td><td>high power, ultra-broadband</td><td>octave, 100 GHz</td><td>octave, 25 GHz</td><td>DFB-laser pumped</td></tr>
+<tr><td>NR / RC width (µm)</td><td>1.8 / -</td><td>1.8 / 1.5</td><td>3.4 / 1.8</td><td>3.8 / 1.3</td><td>2.5 / 1.0</td></tr> <!-- published -->
+<tr><td>NR / RC FSR (GHz)</td><td>-</td><td>96.9 / 87.9</td><td>about 100 / about 90</td><td>25 / 115</td><td>99 / -</td></tr>
+<tr><td>G/2π (GHz)</td><td>-</td><td>1.65</td><td>0.73</td><td>0.32</td><td>0.47</td></tr>
+<tr><td>NR Q0 / Qe (M)</td><td>7.29 / 3.83</td><td>6.48 / 3.81</td><td>20.64 / 3.29</td><td>9.56 / 9.56</td><td>14.52 / 21.44</td></tr>
+<tr><td>RC Q0 / Qe (M)</td><td>-</td><td>6.75 / 0.38</td><td>6.67 / 0.25</td><td>-</td><td>2.79 / 0.2</td></tr>
+</table>
+
+<h2>Run 1 compared with this design</h2>
+<table>
+<tr><th>Item</th><th>Run 1</th><th>This design</th></tr>
+<tr><td>Facet pitch</td><td>26 µm (25 µm gap + 1 µm guide)</td><td>26 µm</td></tr> <!-- owner -->
+<tr><td>Edge taper / tip</td><td>400 µm (one linear taper) / 0.15 µm</td><td>ZHU 300, VICTOR_TORRES 400 µm / 0.15 µm</td></tr> <!-- owner -->
+<tr><td>Tip into the dicing zone</td><td>20 µm</td><td>10 µm (20 fails the deck)</td></tr> <!-- assumed -->
+<tr><td>Bus to routing taper</td><td>1.4 to 1.0 µm, slope limit 0.01 (20 µm long)</td><td>1.4 to 1.0 µm</td></tr> <!-- owner -->
+<tr><td>Routing width / bends</td><td>1.0 µm / 125 µm</td><td>1.0 µm / ZHU 100, VICTOR_TORRES 125 µm</td></tr> <!-- owner -->
+<tr><td>Ring / bus width</td><td>1.4 / 1.4 µm</td><td>1.4 / 1.4 µm (Zhu D3 rings 3.4 / 1.8 µm; pulley buses phase-matched)</td></tr>
+<tr><td>Gap stepped along a row</td><td>ring-bus gap, 0.05 µm steps (0.5-0.7 µm)</td><td>ring-ring gap (0.025-0.05 µm steps); ring-bus gap steps across rows</td></tr> <!-- owner -->
+<tr><td>"100 GHz" radius at 1.4 µm</td><td>237 µm (nominal label)</td><td>about 94.6 GHz at 237 µm (simulated); radii here are solved for each target</td></tr>
+</table>
+
+<h2>Questions likely to come up</h2>
+<dl>
+<dt>Why 1.4 µm rings and not the paper widths?</dt><dd>Owner choice for one common width (run-1 practice). All 1.4 µm rings are anomalous (β2 about -100 ps²/km, simulated). Zhu Device 3 keeps its 3.4 / 1.8 µm rings for its near-zero dispersion.</dd> <!-- owner -->
+<dt>Will the FSRs be exactly on target?</dt><dd>Predicted only. The solver and run 1's model differ by about 0.9 % in n_g; film thickness and width errors move the FSR too. Width moves it about 0.2 GHz per 0.1 µm.</dd> <!-- simulated -->
+<dt>Why are the pulley buses narrower than 1.4 µm?</dt><dd>Phase matching: the bus sits on a larger circle, so with the same width it travels out of step with the ring. The matched width makes the coupling grow cleanly with the wrap. Without it the Zhu RC targets cannot be reached.</dd>
+<dt>Why such short wraps (7-10°)?</dt><dd>The shortest wrap that reaches the target gives the widest coupling bandwidth (±1.6 to ±5 µm around 1550 nm here). Below about 5° the model is not reliable, so that is the floor.</dd> <!-- simulated -->
+<dt>Why does the Torres aux ring use a plain bus?</dt><dd>Its target coupling is very weak (Qe 50 M); the plain bus reaches it at 10°, while a matched bus would need 1-2°.</dd>
+<dt>What does each row and column sweep?</dt><dd>ZHU: columns = RC-NR ring gap, rows = NR ring to NR bus gap (D2 bottom three rows, D3 top three). VICTOR_TORRES: columns = main-aux ring gap, rows = main ring to main bus gap. The generated grid table lists every value and label.</dd>
+<dt>How do I find a device on the chip?</dt><dd>Labels: row number (bottom to top) + column letter + bus (i, ii), e.g. 1Ai / 1Aii; the same label is printed beside each physical coupler on both facets. Bus i / ii mapping: see the generated coupler table (Torres: bus i = main bus, which also wraps the aux ring; bus ii = second bus on the main ring).</dd>
+<dt>Why different taper lengths on the two dies?</dt><dd>4 Zhu devices per row only fit with 300 µm tapers; the owner preferred 24 devices with 300 µm over 18 devices with 400 µm. Torres fits at 400 µm.</dd>
+<dt>Why 100 µm bends on ZHU?</dt><dd>The route to the device nearest the coupler has too little sideways room for two 125 µm bends.</dd> <!-- assumed -->
+<dt>Is the edge coupler optimised?</dt><dd>No. Tip 0.15 µm and the taper lengths come from run 1 and the room on the die; no mode or EME simulation was run, so no insertion-loss figure is claimed.</dd> <!-- owner -->
+<dt>Did the layout pass DRC?</dt><dd>See the verification section: official AIM deck, all categories, zero markers on both dies, plus the frame and label checks. This is not a fabrication release; export and release need the owner.</dd>
+<dt>Are the heaters checked?</dt><dd>Heater continuity, isolation, via size and enclosure are checked in the test suite and by the deck; resistance and current limits are not modelled.</dd>
+</dl>
+
+<h2>Limits and open items</h2>
+<ul>
+<li>All optical values are simulated with one solver; nothing is measured. The 3.4 µm Zhu D3 NR is multimode; higher-order modes are not modelled.</li>
+<li>Pulley transitions (where the bus bends in and out) are not in the coupling model.</li>
+<li>Bend loss of the 1.0 µm routing guide and edge-taper loss are not simulated.</li> <!-- assumed -->
+<li>Published performance (comb bandwidth, efficiency) is not claimed for 750 nm.</li>
+<li>Zhu D3 ring-ring coupling is 30-50 % below the published G (smallest legal gap); kept by the owner.</li>
+<li>Fabrication release, the foundry export macro and the choice of the submitted die are owner decisions and have not been made.</li>
+</ul>

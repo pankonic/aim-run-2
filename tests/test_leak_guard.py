@@ -43,6 +43,14 @@ def test_simulated_value_marker():
     assert find_leaks('"nr_bus_gap": 7.0,', nums, code=True)  # unmarked line still fails
 
 
+def test_html_comment_markers():
+    nums = {7.0}
+    for word in ("owner", "assumed", "published", "simulated"):
+        assert not find_leaks(f"<p>gap 7.0 um <!-- {word} --></p>", nums)
+    assert find_leaks("<p>gap 7.0 um <!-- simulated, minimum rule --></p>", nums)  # rule wording
+    assert find_leaks("<p>gap 7.0 um <!-- guess --></p>", nums)  # other words do not exempt
+
+
 def test_code_mode_flags_literals_but_not_indexing():
     nums = {7.0, 9.0}
     assert find_leaks("pad_size = 7", nums, code=True)  # assignment next to a keyword
