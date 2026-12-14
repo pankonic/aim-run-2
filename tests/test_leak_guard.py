@@ -6,6 +6,7 @@ import pytest
 from aim_run2_pdk.config import REPO_ROOT
 from tests import leak_scan
 from tests.leak_scan import find_leaks, scan_files
+from tests.owner_tracked import is_owner_tracked
 
 RULES = REPO_ROOT / ".local" / "rules.local.toml"
 # CLAUDE.md is governance text that quotes the die area and rule names, so it is not scanned; every other tracked file is.
@@ -90,7 +91,7 @@ def test_no_foundry_numbers_in_tracked_files():
         ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
     ).stdout.splitlines()
     files = [
-        f for f in files if not f.startswith(("out/", "archive/aim_run_2/out/", "aim_run2_pdk/klayout/"))
+        f for f in files if not f.startswith(("out/", "archive/aim_run_2/out/")) and not is_owner_tracked(f)
     ]  # generated outputs under out/ and archive/aim_run_2/out/ and the foundry files under aim_run2_pdk/klayout/ (owner-authorized) are tracked
     bad = scan_files(REPO_ROOT, files, numbers, pairs, SKIP_FILES)
     assert not bad, bad

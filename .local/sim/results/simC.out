@@ -1,0 +1,9 @@
+START C_ZhuD2NR
+DONE C_ZhuD2NR exit=0 elapsed_s=115
+START C_ZhuD2RC
+DONE C_ZhuD2RC exit=0 elapsed_s=114
+START C_ZhuD3NR
+DONE C_ZhuD3NR exit=0 elapsed_s=186
+START C_ZhuD3RC
+DONE C_ZhuD3RC exit=0 elapsed_s=99
+ALL DONE

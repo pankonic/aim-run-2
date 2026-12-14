@@ -1,0 +1,44 @@
+
+===== Zhu_RC_1p8_tgt : R = 250.81 um, 1800 x 750 nm, pump 1550.0 nm =====
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_h750_tgt (line 72)] 
+generate_mesh: 9967 nodes, 19558 elements, 3452 ring elements.
+m0 = 1864 : lambda = 1549.787 nm, n_eff = 1.83311
+  mu =  +10 : lambda = 1542.609 nm
+  mu =  +20 : lambda = 1535.498 nm
+  mu =  +30 : lambda = 1528.451 nm
+  mu =  +40 : lambda = 1521.468 nm
+  mu =  +50 : lambda = 1514.548 nm
+  mu =  +60 : lambda = 1507.690 nm
+  mu =  +70 : lambda = 1500.893 nm
+  mu =  +80 : lambda = 1494.157 nm
+  mu =  +90 : lambda = 1487.481 nm
+  mu = +100 : lambda = 1480.864 nm
+  mu = +110 : lambda = 1474.304 nm
+  mu = +120 : lambda = 1467.803 nm
+  mu = +130 : lambda = 1461.357 nm
+  mu = +140 : lambda = 1454.968 nm
+  mu = +150 : lambda = 1448.634 nm
+  mu =  -10 : lambda = 1557.031 nm
+  mu =  -20 : lambda = 1564.342 nm
+  mu =  -30 : lambda = 1571.722 nm
+  mu =  -40 : lambda = 1579.171 nm
+  mu =  -50 : lambda = 1586.691 nm
+  mu =  -60 : lambda = 1594.282 nm
+  mu =  -70 : lambda = 1601.945 nm
+  mu =  -80 : lambda = 1609.682 nm
+  mu =  -90 : lambda = 1617.494 nm
+  mu = -100 : lambda = 1625.381 nm
+  mu = -110 : lambda = 1633.344 nm
+  mu = -120 : lambda = 1641.386 nm
+  mu = -130 : lambda = 1649.506 nm
+  mu = -140 : lambda = 1657.707 nm
+  mu = -150 : lambda = 1665.989 nm
+Zhu_RC_1p8_tgt: FSR = D1/2pi = 90.000 GHz, n_g = 2.1137, D2/2pi = 662.1 kHz, D3/2pi = -0.14 kHz, beta2 = -91.7 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): none in range
+           name            R_um     width_nm    height_nm     m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km    dispersive_waves
+    __________________    ______    ________    _________    ____    ______    __________    _______    ______    __________    __________    ________________    ________________
+
+    {'Zhu_RC_1p8_tgt'}    250.81      1800         750       1864    1.8331      1549.8        90       2.1137      662.15       -0.13609         -91.733         "none in range" 
+

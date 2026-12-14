@@ -1,0 +1,44 @@
+
+===== Torres_main_1p8_tgt : R = 225.69 um, 1800 x 750 nm, pump 1565.0 nm =====
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_h750_tgt (line 72)] 
+generate_mesh: 9967 nodes, 19558 elements, 3452 ring elements.
+m0 = 1659 : lambda = 1564.609 nm, n_eff = 1.83044
+  mu =  +10 : lambda = 1556.485 nm
+  mu =  +20 : lambda = 1548.445 nm
+  mu =  +30 : lambda = 1540.487 nm
+  mu =  +40 : lambda = 1532.609 nm
+  mu =  +50 : lambda = 1524.811 nm
+  mu =  +60 : lambda = 1517.091 nm
+  mu =  +70 : lambda = 1509.449 nm
+  mu =  +80 : lambda = 1501.882 nm
+  mu =  +90 : lambda = 1494.390 nm
+  mu = +100 : lambda = 1486.973 nm
+  mu = +110 : lambda = 1479.627 nm
+  mu = +120 : lambda = 1472.354 nm
+  mu = +130 : lambda = 1465.151 nm
+  mu = +140 : lambda = 1458.018 nm
+  mu = +150 : lambda = 1450.953 nm
+  mu =  -10 : lambda = 1572.817 nm
+  mu =  -20 : lambda = 1581.111 nm
+  mu =  -30 : lambda = 1589.492 nm
+  mu =  -40 : lambda = 1597.962 nm
+  mu =  -50 : lambda = 1606.522 nm
+  mu =  -60 : lambda = 1615.174 nm
+  mu =  -70 : lambda = 1623.918 nm
+  mu =  -80 : lambda = 1632.757 nm
+  mu =  -90 : lambda = 1641.692 nm
+  mu = -100 : lambda = 1650.725 nm
+  mu = -110 : lambda = 1659.856 nm
+  mu = -120 : lambda = 1669.089 nm
+  mu = -130 : lambda = 1678.424 nm
+  mu = -140 : lambda = 1687.864 nm
+  mu = -150 : lambda = 1697.409 nm
+Torres_main_1p8_tgt: FSR = D1/2pi = 100.000 GHz, n_g = 2.1141, D2/2pi = 818.4 kHz, D3/2pi = -0.08 kHz, beta2 = -91.9 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): none in range
+             name               R_um     width_nm    height_nm     m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km    dispersive_waves
+    _______________________    ______    ________    _________    ____    ______    __________    _______    ______    __________    __________    ________________    ________________
+
+    {'Torres_main_1p8_tgt'}    225.69      1800         750       1659    1.8304      1564.6        100      2.1141      818.42      -0.083247         -91.854         "none in range" 
+

@@ -1,0 +1,44 @@
+
+===== Zhu_NR_1p8_tgt : R = 225.73 um, 1800 x 750 nm, pump 1550.0 nm =====
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_h750_tgt (line 72)] 
+generate_mesh: 9967 nodes, 19558 elements, 3452 ring elements.
+m0 = 1677 : lambda = 1550.249 nm, n_eff = 1.83304
+  mu =  +10 : lambda = 1542.273 nm
+  mu =  +20 : lambda = 1534.379 nm
+  mu =  +30 : lambda = 1526.564 nm
+  mu =  +40 : lambda = 1518.828 nm
+  mu =  +50 : lambda = 1511.169 nm
+  mu =  +60 : lambda = 1503.587 nm
+  mu =  +70 : lambda = 1496.079 nm
+  mu =  +80 : lambda = 1488.646 nm
+  mu =  +90 : lambda = 1481.286 nm
+  mu = +100 : lambda = 1473.997 nm
+  mu = +110 : lambda = 1466.779 nm
+  mu = +120 : lambda = 1459.631 nm
+  mu = +130 : lambda = 1452.552 nm
+  mu = +140 : lambda = 1445.541 nm
+  mu = +150 : lambda = 1438.596 nm
+  mu =  -10 : lambda = 1558.307 nm
+  mu =  -20 : lambda = 1566.448 nm
+  mu =  -30 : lambda = 1574.674 nm
+  mu =  -40 : lambda = 1582.986 nm
+  mu =  -50 : lambda = 1591.386 nm
+  mu =  -60 : lambda = 1599.875 nm
+  mu =  -70 : lambda = 1608.454 nm
+  mu =  -80 : lambda = 1617.125 nm
+  mu =  -90 : lambda = 1625.889 nm
+  mu = -100 : lambda = 1634.748 nm
+  mu = -110 : lambda = 1643.703 nm
+  mu = -120 : lambda = 1652.756 nm
+  mu = -130 : lambda = 1661.909 nm
+  mu = -140 : lambda = 1671.163 nm
+  mu = -150 : lambda = 1680.520 nm
+Zhu_NR_1p8_tgt: FSR = D1/2pi = 99.999 GHz, n_g = 2.1138, D2/2pi = 814.3 kHz, D3/2pi = -0.18 kHz, beta2 = -91.4 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): 1555 nm, 1546 nm
+           name            R_um     width_nm    height_nm     m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km     dispersive_waves 
+    __________________    ______    ________    _________    ____    ______    __________    _______    ______    __________    __________    ________________    __________________
+
+    {'Zhu_NR_1p8_tgt'}    225.73      1800         750       1677    1.833       1550.2      99.999     2.1138      814.31       -0.18331         -91.381         "1555 nm, 1546 nm"
+

@@ -1,0 +1,2 @@
+name,R_um,width_nm,height_nm,m0,n_eff0,lambda0_nm,FSR_GHz,n_g,D2_2pi_kHz,D3_2pi_kHz,beta2_ps2_per_km,dispersive_waves
+Zhu_RC_1p5_tgt,247.664,1500,750,1825,1.81788091489685,1550.04859100777,90.7113537464068,2.12381313983249,766.93557218735,0.337732106195293,-105.087562179267,none in range

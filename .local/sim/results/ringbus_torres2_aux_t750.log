@@ -1,0 +1,147 @@
+Solving ring: R = 46.3 um, w = 1800 nm
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres2_aux_t750 (line 57)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555194      192.768541    1.83350    1
+   2        1.527853      196.218159    1.80126    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563252      191.774908    1.83225    1
+   2        1.535510      195.239721    1.79973    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.567312      191.278119    1.83162    1
+   2        1.539367      194.750520    1.79896    3
+Solving bus: R = 2e+04 um, w = 1800 nm
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres2_aux_t750 (line 57)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553380      192.993617    1.83210    1
+   2        1.525703      196.494693    1.79945    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563653      191.725650    1.83053    1
+   2        1.535464      195.245543    1.79752    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564848      191.579268    1.83034    1
+   2        1.536599      195.101331    1.79730    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564980      191.563132    1.83032    1
+   2        1.536724      195.085434    1.79728    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564999      191.560826    1.83032    1
+   2        1.536742      195.083163    1.79727    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.565008      191.559674    1.83032    1
+   2        1.536751      195.082027    1.79727    3
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres2_aux_t750 (line 63)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555215      192.765916    1.83352    1
+   2        1.527873      196.215552    1.80129    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563273      191.772298    1.83228    1
+   2        1.535530      195.237128    1.79976    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.567333      191.275516    1.83165    1
+   2        1.539387      194.747935    1.79899    3
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres2_aux_t750 (line 64)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559191      192.274333    1.83285    1
+   2        1.531651      195.731533    1.80048    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563230      191.777519    1.83223    1
+   2        1.535489      195.242313    1.79971    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.567290      191.280722    1.83160    1
+   2        1.539346      194.753105    1.79894    3
+ring: n_eff = 1.83198, n_g = 2.1184, FSR = 486.428 GHz
+bus : n_eff = 1.83032   (phase mismatch dn = -0.0017)
+gap = 0.40 um : |k_RB| = 4.8463e-02  |k_BR| = 4.8650e-02
+gap = 0.50 um : |k_RB| = 2.9795e-02  |k_BR| = 2.9895e-02
+gap = 0.60 um : |k_RB| = 1.8353e-02  |k_BR| = 1.8405e-02
+gap = 0.70 um : |k_RB| = 1.1325e-02  |k_BR| = 1.1350e-02
+gap = 0.80 um : |k_RB| = 6.9991e-03  |k_BR| = 7.0096e-03
+gap = 0.90 um : |k_RB| = 4.3317e-03  |k_BR| = 4.3350e-03
+gap = 1.00 um : |k_RB| = 2.6844e-03  |k_BR| = 2.6843e-03
+    gap_um      kappa      K_percent      Qe_M      QL_M      kex_2pi_MHz    Qe_over_Qi
+    ______    _________    __________    ______    _______    ___________    __________
+
+     0.4       0.048556       0.23558    1.0503    0.83188       182.38       0.26258  
+     0.5       0.029845      0.089044    2.7788     1.6397       68.936       0.69471  
+     0.6       0.018379      0.033775    7.3261     2.5873       26.148        1.8315  
+     0.7       0.011338      0.012854    19.251     3.3118       9.9509        4.8127  
+     0.8      0.0070044     0.0049061    50.435     3.7061       3.7981        12.609  
+     0.9      0.0043334     0.0018778    131.77     3.8822       1.4537        32.943  
+       1      0.0026843    0.00072056     343.4     3.9539      0.55784        85.849  
+

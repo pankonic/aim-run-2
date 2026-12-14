@@ -1,0 +1,895 @@
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 56)] 
+generate_mesh: 12185 nodes, 23932 elements, 3452 ring elements.
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.541116      194.529484    1.81242    1
+   2        1.517615      197.541797    1.78478    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548977      193.542217    1.81103    1
+   2        1.525153      196.565462    1.78318    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549696      193.452471    1.81090    1
+   2        1.525842      196.476707    1.78303    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550415      193.362726    1.81078    1
+   2        1.526532      196.387953    1.78288    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 56)] 
+generate_mesh: 12185 nodes, 23932 elements, 3452 ring elements.
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.540426      194.616603    1.81257    1
+   2        1.516954      197.627937    1.78495    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547563      193.719087    1.81131    1
+   2        1.523797      196.740366    1.78349    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548998      193.539595    1.81106    1
+   2        1.525173      196.562857    1.78320    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549717      193.449850    1.81093    1
+   2        1.525862      196.474104    1.78305    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 56)] 
+generate_mesh: 12185 nodes, 23932 elements, 3452 ring elements.
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.542518      194.352607    1.81214    1
+   2        1.518960      197.366894    1.78447    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549675      193.455093    1.81088    1
+   2        1.525822      196.479311    1.78301    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551114      193.275601    1.81063    1
+   2        1.527202      196.301800    1.78271    3
+Assembly done.  nnz(K)=552177
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550394      193.365346    1.81075    1
+   2        1.526512      196.390555    1.78286    3
+  n_eff = 1.81085, n_g = 2.1279
+ring: n_eff = 1.81085, n_g = 2.1279, FSR = 87.899 GHz, K_target = 3.638 %
+
+bus width 900 nm
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 17023 nodes, 33474 elements, 3452 ring elements.
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.525729      196.491314    1.74980    1
+   2        1.516367      197.704482    1.73906    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.545829      193.936335    1.74511    1
+   2        1.536174      195.155252    1.73421    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549349      193.495787    1.74428    1
+   2        1.539642      194.715647    1.73336    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550055      193.407676    1.74412    1
+   2        1.540338      194.627722    1.73319    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 17023 nodes, 33474 elements, 3452 ring elements.
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.524382      196.664907    1.75014    1
+   2        1.515039      197.877672    1.73941    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.544446      194.109987    1.74546    1
+   2        1.534811      195.328536    1.73457    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547959      193.669451    1.74464    1
+   2        1.538273      194.888947    1.73372    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548664      193.581342    1.74447    1
+   2        1.538968      194.801026    1.73355    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549369      193.493233    1.74431    1
+   2        1.539662      194.713104    1.73338    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 17023 nodes, 33474 elements, 3452 ring elements.
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.526393      196.405814    1.74962    1
+   2        1.517021      197.619177    1.73887    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.546511      193.850785    1.74492    1
+   2        1.536846      195.069881    1.73401    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550034      193.410229    1.74410    1
+   2        1.540318      194.630263    1.73316    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550741      193.322116    1.74393    1
+   2        1.541014      194.542336    1.73299    3
+Assembly done.  nnz(K)=772179
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551448      193.234002    1.74377    1
+   2        1.541711      194.454408    1.73282    3
+  n_eff = 1.74413, n_g = 2.1489
+
+bus width 1000 nm
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 15641 nodes, 30748 elements, 3452 ring elements.
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.531826      195.709239    1.76782    1
+   2        1.517990      197.493077    1.75186    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547170      193.768317    1.76447    1
+   2        1.532991      195.560512    1.74830    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549286      193.503654    1.76401    1
+   2        1.535059      195.296964    1.74781    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549992      193.415434    1.76385    1
+   2        1.535750      195.209114    1.74764    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550700      193.327213    1.76370    1
+   2        1.536442      195.121263    1.74748    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 15641 nodes, 30748 elements, 3452 ring elements.
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.531156      195.794853    1.76800    1
+   2        1.517335      197.578319    1.75204    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.545783      193.942175    1.76480    1
+   2        1.531635      195.733639    1.74865    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548600      193.589296    1.76418    1
+   2        1.534389      195.382250    1.74800    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549306      193.501077    1.76403    1
+   2        1.535080      195.294402    1.74783    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 15641 nodes, 30748 elements, 3452 ring elements.
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.533188      195.535394    1.76750    1
+   2        1.519321      197.319990    1.75151    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547854      193.682676    1.76429    1
+   2        1.533660      195.475228    1.74811    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550679      193.329788    1.76367    1
+   2        1.536422      195.123823    1.74746    3
+Assembly done.  nnz(K)=709329
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551387      193.241567    1.76352    1
+   2        1.537114      195.035970    1.74729    3
+  n_eff = 1.76385, n_g = 2.1462
+
+bus width 1100 nm
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 14489 nodes, 28476 elements, 3452 ring elements.
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.536436      195.122057    1.78231    1
+   2        1.519168      197.339879    1.76227    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547654      193.707655    1.78000    1
+   2        1.530065      195.934425    1.75977    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549776      193.442472    1.77956    1
+   2        1.532126      195.670900    1.75930    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550484      193.354078    1.77942    1
+   2        1.532814      195.583059    1.75914    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 14489 nodes, 28476 elements, 3452 ring elements.
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.535065      195.296247    1.78261    1
+   2        1.517837      197.512956    1.76261    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.546969      193.793453    1.78017    1
+   2        1.529400      196.019684    1.75995    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548381      193.616664    1.77988    1
+   2        1.530772      195.844004    1.75963    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549089      193.528271    1.77973    1
+   2        1.531459      195.756164    1.75948    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 14489 nodes, 28476 elements, 3452 ring elements.
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.537111      195.036269    1.78214    1
+   2        1.519825      197.254639    1.76210    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549047      193.533460    1.77968    1
+   2        1.531418      195.761320    1.75943    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550463      193.356670    1.77939    1
+   2        1.532794      195.585634    1.75911    3
+Assembly done.  nnz(K)=656945
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551173      193.268276    1.77925    1
+   2        1.533483      195.497791    1.75896    3
+  n_eff = 1.77952, n_g = 2.1419
+
+bus width 1200 nm
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 13481 nodes, 26488 elements, 3452 ring elements.
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.538861      194.814458    1.79429    1
+   2        1.518967      197.366061    1.77109    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548721      193.574192    1.79238    1
+   2        1.528494      196.135886    1.76897    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550140      193.397024    1.79210    1
+   2        1.529864      195.960149    1.76866    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549430      193.485608    1.79224    1
+   2        1.529179      196.048017    1.76881    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 13481 nodes, 26488 elements, 3452 ring elements.
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.538183      194.900427    1.79445    1
+   2        1.518311      197.451322    1.77127    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547326      193.748754    1.79268    1
+   2        1.527146      196.309030    1.76929    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548742      193.571585    1.79240    1
+   2        1.528514      196.133296    1.76899    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549451      193.483002    1.79226    1
+   2        1.529199      196.045429    1.76884    3
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 13481 nodes, 26488 elements, 3452 ring elements.
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.540242      194.639891    1.79399    1
+   2        1.520300      197.192925    1.77077    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549409      193.488214    1.79221    1
+   2        1.529159      196.050606    1.76879    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550829      193.311044    1.79194    1
+   2        1.530530      195.874867    1.76848    3
+Assembly done.  nnz(K)=611109
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551540      193.222461    1.79180    1
+   2        1.531217      195.786998    1.76833    3
+  n_eff = 1.79213, n_g = 2.1371
+
+bus width 1300 nm
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 12703 nodes, 24954 elements, 3452 ring elements.
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.540273      194.635936    1.80416    1
+   2        1.518385      197.441617    1.77852    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548750      193.570601    1.80260    1
+   2        1.526542      196.386681    1.77675    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550172      193.393057    1.80233    1
+   2        1.527910      196.210863    1.77645    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549461      193.481828    1.80247    1
+   2        1.527225      196.298772    1.77660    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 12703 nodes, 24954 elements, 3452 ring elements.
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.539591      194.722086    1.80431    1
+   2        1.517730      197.526915    1.77869    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548061      193.656756    1.80275    1
+   2        1.525879      196.471990    1.77692    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548771      193.567984    1.80262    1
+   2        1.526562      196.384082    1.77677    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549481      193.479213    1.80249    1
+   2        1.527246      196.296175    1.77662    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 12703 nodes, 24954 elements, 3452 ring elements.
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.541659      194.461001    1.80388    1
+   2        1.519719      197.268402    1.77821    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549440      193.484443    1.80244    1
+   2        1.527205      196.301369    1.77658    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550863      193.306899    1.80218    1
+   2        1.528574      196.125549    1.77628    3
+Assembly done.  nnz(K)=575739
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551575      193.218128    1.80205    1
+   2        1.529260      196.037640    1.77613    3
+  n_eff = 1.80237, n_g = 2.1323
+
+bus width 1400 nm
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 11983 nodes, 23534 elements, 3452 ring elements.
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.541090      194.532719    1.81239    1
+   2        1.517627      197.540324    1.78480    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548881      193.554259    1.81102    1
+   2        1.525097      196.572739    1.78321    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549593      193.465314    1.81089    1
+   2        1.525780      196.484780    1.78306    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550306      193.376369    1.81077    1
+   2        1.526463      196.396821    1.78292    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 11983 nodes, 23534 elements, 3452 ring elements.
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.540407      194.619037    1.81254    1
+   2        1.516971      197.625668    1.78496    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548190      193.640581    1.81117    1
+   2        1.524435      196.658093    1.78338    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548902      193.551636    1.81104    1
+   2        1.525117      196.570134    1.78323    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549614      193.462692    1.81092    1
+   2        1.525800      196.482176    1.78309    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 11983 nodes, 23534 elements, 3452 ring elements.
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.542480      194.357444    1.81212    1
+   2        1.518959      197.367012    1.78449    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549572      193.467935    1.81087    1
+   2        1.525759      196.487383    1.78304    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550998      193.290044    1.81062    1
+   2        1.527127      196.311464    1.78275    3
+Assembly done.  nnz(K)=542999
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551712      193.201100    1.81049    1
+   2        1.527811      196.223504    1.78260    3
+  n_eff = 1.81082, n_g = 2.1279
+
+bus width 1500 nm
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 193)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 11407 nodes, 22398 elements, 3452 ring elements.
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.541579      194.471088    1.81928    1
+   2        1.516870      197.638911    1.79012    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548675      193.580011    1.81808    1
+   2        1.523655      196.758762    1.78871    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550102      193.401807    1.81784    1
+   2        1.525019      196.582739    1.78843    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.643222e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549388      193.490909    1.81796    1
+   2        1.524337      196.670750    1.78857    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 194)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 11407 nodes, 22398 elements, 3452 ring elements.
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.540188      194.646670    1.81955    1
+   2        1.515540      197.812321    1.79043    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.547983      193.666485    1.81823    1
+   2        1.522994      196.844162    1.78888    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.548696      193.577383    1.81811    1
+   2        1.523675      196.756151    1.78874    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.645345e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.549409      193.488281    1.81799    1
+   2        1.524357      196.668141    1.78859    3
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In P_ZhuD2RC_1p4>mode_with_ng (line 195)
+In P_ZhuD2RC_1p4 (line 72)] 
+generate_mesh: 11407 nodes, 22398 elements, 3452 ring elements.
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.542264      194.384617    1.81914    1
+   2        1.517525      197.553516    1.78996    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550081      193.404433    1.81782    1
+   2        1.524999      196.585347    1.78840    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.550795      193.315330    1.81770    1
+   2        1.525682      196.497335    1.78826    3
+Assembly done.  nnz(K)=516807
+Solving (sigma = 1.641104e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.551510      193.226229    1.81758    1
+   2        1.526366      196.409324    1.78812    3
+  n_eff = 1.81786, n_g = 2.1238
+
+Azimuthal phase mismatch dnu = nu_bus - nu_ring  (|dnu|*theta << pi needed)
+               g600nm     g800nm     g1000nm    g1200nm
+               _______    _______    _______    _______
+
+    w900nm      -56.62    -55.206    -53.792    -52.378
+    w1000nm    -35.732    -34.302    -32.872    -31.442
+    w1100nm    -19.057    -17.615    -16.172    -14.729
+    w1200nm     -5.559    -4.1061    -2.6531    -1.2002
+    w1300nm     5.4728      6.934     8.3953     9.8565
+    w1400nm      14.65     16.118     17.586     19.054
+    w1500nm     22.355     23.829     25.302     26.776
+
+Phase-matched bus width vs gap:
+  gap 600 nm : w_b = 1250 nm
+  gap 800 nm : w_b = 1237 nm
+  gap 1000 nm : w_b = 1224 nm
+  gap 1200 nm : w_b = 1211 nm
+
+Wrap angle [deg] for Q_e = 0.38 M (NaN = not reachable)
+               g600nm    g800nm    g1000nm    g1200nm
+               ______    ______    _______    _______
+
+    w900nm      NaN       NaN        NaN        NaN  
+    w1000nm     NaN       NaN        NaN        NaN  
+    w1100nm     NaN       NaN        NaN        NaN  
+    w1200nm     8.5        23        NaN        NaN  
+    w1300nm     9.5       NaN        NaN        NaN  
+    w1400nm     NaN       NaN        NaN        NaN  
+    w1500nm     NaN       NaN        NaN        NaN  
+
+
+Coupling bandwidth (first nulls of K around lambda0), best-matched width:
+  gap 600 nm, w_b 1300 nm, theta   9.5 deg (arc  42.3 um): null spacing +/- 2741.1 nm
+  gap 800 nm, w_b 1200 nm, theta  23.0 deg (arc 102.4 um): null spacing +/- 875.6 nm

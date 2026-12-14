@@ -1,0 +1,44 @@
+
+===== W_Taux_1p6 : R = 23.36 um, 1600 x 750 nm, pump 1565.0 nm =====
+[Warning: generate_mesh: 300 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_w (line 81)] 
+generate_mesh: 10169 nodes, 19956 elements, 3452 ring elements.
+m0 = 171 : lambda = 1566.393 nm, n_eff = 1.82492
+  mu =   +1 : lambda = 1558.587 nm
+  mu =   +2 : lambda = 1550.859 nm
+  mu =   +3 : lambda = 1543.207 nm
+  mu =   +4 : lambda = 1535.629 nm
+  mu =   +5 : lambda = 1528.125 nm
+  mu =   +6 : lambda = 1520.694 nm
+  mu =   +7 : lambda = 1513.335 nm
+  mu =   +8 : lambda = 1506.047 nm
+  mu =   +9 : lambda = 1498.828 nm
+  mu =  +10 : lambda = 1491.678 nm
+  mu =  +11 : lambda = 1484.595 nm
+  mu =  +12 : lambda = 1477.579 nm
+  mu =  +13 : lambda = 1470.629 nm
+  mu =  +14 : lambda = 1463.744 nm
+  mu =  +15 : lambda = 1456.923 nm
+  mu =   -1 : lambda = 1574.277 nm
+  mu =   -2 : lambda = 1582.241 nm
+  mu =   -3 : lambda = 1590.285 nm
+  mu =   -4 : lambda = 1598.411 nm
+  mu =   -5 : lambda = 1606.621 nm
+  mu =   -6 : lambda = 1614.915 nm
+  mu =   -7 : lambda = 1623.295 nm
+  mu =   -8 : lambda = 1631.762 nm
+  mu =   -9 : lambda = 1640.318 nm
+  mu =  -10 : lambda = 1648.964 nm
+  mu =  -11 : lambda = 1657.701 nm
+  mu =  -12 : lambda = 1666.531 nm
+  mu =  -13 : lambda = 1675.455 nm
+  mu =  -14 : lambda = 1684.476 nm
+  mu =  -15 : lambda = 1693.594 nm
+W_Taux_1p6: FSR = D1/2pi = 958.501 GHz, n_g = 2.1310, D2/2pi = 27516.8 kHz, D3/2pi = 273.53 kHz, beta2 = -33.9 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): none in range
+         name         R_um     width_nm    height_nm    m0     n_eff0    lambda0_nm    FSR_GHz     n_g     D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km    dispersive_waves
+    ______________    _____    ________    _________    ___    ______    __________    _______    _____    __________    __________    ________________    ________________
+
+    {'W_Taux_1p6'}    23.36      1600         750       171    1.8249      1566.4       958.5     2.131      27517         273.53          -33.883         "none in range" 
+

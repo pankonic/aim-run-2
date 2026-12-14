@@ -1,0 +1,12 @@
+START ringbus_torres2pub_main_t750
+DONE ringbus_torres2pub_main_t750 exit=0 elapsed_s=189
+START ringbus_torres2pub_aux_t750
+DONE ringbus_torres2pub_aux_t750 exit=0 elapsed_s=95
+START ringring_torres2pub_t750
+DONE ringring_torres2pub_t750 exit=0 elapsed_s=319
+START ringbus_torres1pub_main_t750
+DONE ringbus_torres1pub_main_t750 exit=0 elapsed_s=159
+START ringbus_torres1pub_aux_t750
+DONE ringbus_torres1pub_aux_t750 exit=0 elapsed_s=82
+START ringring_torres1pub_t750
+DONE ringring_torres1pub_t750 exit=0 elapsed_s=189

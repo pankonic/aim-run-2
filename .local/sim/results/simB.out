@@ -1,0 +1,21 @@
+START 1
+DONE 1 exit=0 elapsed_s=115
+START 2
+DONE 2 exit=0 elapsed_s=113
+START 3
+DONE 3 exit=0 elapsed_s=119
+START 4
+DONE 4 exit=0 elapsed_s=129
+START 5
+DONE 5 exit=0 elapsed_s=128
+START 6
+DONE 6 exit=0 elapsed_s=134
+START 7
+DONE 7 exit=0 elapsed_s=112
+START 8
+DONE 8 exit=0 elapsed_s=102
+START 9
+DONE 9 exit=0 elapsed_s=97
+START 10
+DONE 10 exit=0 elapsed_s=104
+ALL DONE

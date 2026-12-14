@@ -1,0 +1,846 @@
+Ring 1: R = 452.75 um, w = 1800 nm, h = 750 nm, pad_rho = 4.40 um
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In FEM_Ring_Solver_fields_interp (line 24)
+In ringring_torres2_t750>solve_ring (line 182)
+In ringring_torres2_t750 (line 77)] 
+generate_mesh: 9679 nodes, 18990 elements, 3452 ring elements.
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553429      192.987510    1.83209    1
+   2        1.525777      196.485166    1.79948    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553839      192.936588    1.83203    1
+   2        1.526166      196.435002    1.79940    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.554250      192.885666    1.83196    1
+   2        1.526556      196.384837    1.79932    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.554660      192.834745    1.83190    1
+   2        1.526946      196.334673    1.79925    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555071      192.783824    1.83184    1
+   2        1.527336      196.284510    1.79917    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555481      192.732902    1.83178    1
+   2        1.527727      196.234346    1.79909    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555893      192.681982    1.83171    1
+   2        1.528117      196.184182    1.79901    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.556304      192.631061    1.83165    1
+   2        1.528508      196.134019    1.79894    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.556715      192.580141    1.83159    1
+   2        1.528899      196.083856    1.79886    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557127      192.529221    1.83152    1
+   2        1.529290      196.033693    1.79878    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557539      192.478301    1.83146    1
+   2        1.529682      195.983531    1.79870    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557951      192.427382    1.83140    1
+   2        1.530074      195.933368    1.79863    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.558364      192.376462    1.83133    1
+   2        1.530465      195.883206    1.79855    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.558776      192.325543    1.83127    1
+   2        1.530857      195.833044    1.79847    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559189      192.274625    1.83121    1
+   2        1.531250      195.782883    1.79840    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559602      192.223706    1.83115    1
+   2        1.531642      195.732721    1.79832    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560015      192.172788    1.83108    1
+   2        1.532035      195.682560    1.79824    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560429      192.121870    1.83102    1
+   2        1.532427      195.632399    1.79816    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560842      192.070952    1.83096    1
+   2        1.532820      195.582238    1.79808    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.561256      192.020035    1.83089    1
+   2        1.533214      195.532077    1.79801    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.561670      191.969118    1.83083    1
+   2        1.533607      195.481916    1.79793    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562085      191.918201    1.83077    1
+   2        1.534001      195.431756    1.79785    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562499      191.867284    1.83070    1
+   2        1.534395      195.381596    1.79777    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562914      191.816367    1.83064    1
+   2        1.534789      195.331436    1.79770    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563329      191.765451    1.83058    1
+   2        1.535183      195.281276    1.79762    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563744      191.714535    1.83051    1
+   2        1.535577      195.231117    1.79754    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564159      191.663620    1.83045    1
+   2        1.535972      195.180957    1.79746    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564575      191.612704    1.83038    1
+   2        1.536367      195.130798    1.79738    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564991      191.561789    1.83032    1
+   2        1.536762      195.080639    1.79731    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.565407      191.510874    1.83026    1
+   2        1.537157      195.030481    1.79723    3
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In FEM_Ring_Solver_fields_interp (line 24)
+In ringring_torres2_t750>solve_ring (line 182)
+In ringring_torres2_t750 (line 82)] 
+generate_mesh: 9679 nodes, 18990 elements, 3452 ring elements.
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.552631      193.086724    1.83224    1
+   2        1.525018      196.582882    1.79965    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553041      193.035802    1.83218    1
+   2        1.525407      196.532717    1.79958    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553450      192.984880    1.83211    1
+   2        1.525797      196.482554    1.79950    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553860      192.933959    1.83205    1
+   2        1.526186      196.432390    1.79942    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.554271      192.883038    1.83199    1
+   2        1.526576      196.382226    1.79935    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.554681      192.832117    1.83193    1
+   2        1.526966      196.332063    1.79927    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555092      192.781197    1.83186    1
+   2        1.527357      196.281900    1.79919    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555503      192.730277    1.83180    1
+   2        1.527747      196.231737    1.79911    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555914      192.679356    1.83174    1
+   2        1.528138      196.181574    1.79904    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.556325      192.628437    1.83167    1
+   2        1.528529      196.131412    1.79896    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.556737      192.577517    1.83161    1
+   2        1.528920      196.081250    1.79888    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557148      192.526598    1.83155    1
+   2        1.529311      196.031087    1.79881    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557560      192.475679    1.83149    1
+   2        1.529702      195.980926    1.79873    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557972      192.424760    1.83142    1
+   2        1.530094      195.930764    1.79865    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.558385      192.373842    1.83136    1
+   2        1.530486      195.880603    1.79857    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.558797      192.322923    1.83130    1
+   2        1.530878      195.830441    1.79850    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559210      192.272005    1.83123    1
+   2        1.531270      195.780280    1.79842    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559623      192.221088    1.83117    1
+   2        1.531662      195.730120    1.79834    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560036      192.170170    1.83111    1
+   2        1.532055      195.679959    1.79826    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560450      192.119253    1.83104    1
+   2        1.532448      195.629799    1.79819    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560864      192.068336    1.83098    1
+   2        1.532841      195.579638    1.79811    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.561277      192.017419    1.83092    1
+   2        1.533234      195.529478    1.79803    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.561692      191.966503    1.83085    1
+   2        1.533627      195.479319    1.79795    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562106      191.915586    1.83079    1
+   2        1.534021      195.429159    1.79788    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562520      191.864670    1.83073    1
+   2        1.534415      195.379000    1.79780    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562935      191.813755    1.83066    1
+   2        1.534809      195.328841    1.79772    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563350      191.762839    1.83060    1
+   2        1.535203      195.278682    1.79764    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563765      191.711924    1.83054    1
+   2        1.535598      195.228523    1.79756    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564181      191.661009    1.83047    1
+   2        1.535992      195.178364    1.79749    3
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In FEM_Ring_Solver_fields_interp (line 24)
+In ringring_torres2_t750>solve_ring (line 182)
+In ringring_torres2_t750 (line 84)] 
+generate_mesh: 9679 nodes, 18990 elements, 3452 ring elements.
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.554639      192.837372    1.83188    1
+   2        1.526926      196.337284    1.79922    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555049      192.786450    1.83181    1
+   2        1.527316      196.287119    1.79914    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555460      192.735529    1.83175    1
+   2        1.527706      196.236955    1.79907    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555871      192.684607    1.83169    1
+   2        1.528097      196.186791    1.79899    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.556283      192.633686    1.83162    1
+   2        1.528488      196.136627    1.79891    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.556694      192.582765    1.83156    1
+   2        1.528879      196.086463    1.79884    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557106      192.531844    1.83150    1
+   2        1.529270      196.036299    1.79876    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557518      192.480924    1.83144    1
+   2        1.529662      195.986136    1.79868    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.557930      192.430003    1.83137    1
+   2        1.530053      195.935973    1.79860    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.558342      192.379083    1.83131    1
+   2        1.530445      195.885810    1.79853    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.558755      192.328164    1.83125    1
+   2        1.530837      195.835647    1.79845    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559168      192.277244    1.83118    1
+   2        1.531229      195.785485    1.79837    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559581      192.226325    1.83112    1
+   2        1.531622      195.735323    1.79829    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559994      192.175406    1.83106    1
+   2        1.532014      195.685160    1.79822    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560407      192.124487    1.83099    1
+   2        1.532407      195.634999    1.79814    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560821      192.073569    1.83093    1
+   2        1.532800      195.584837    1.79806    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.561235      192.022651    1.83087    1
+   2        1.533193      195.534675    1.79798    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.561649      191.971733    1.83080    1
+   2        1.533587      195.484514    1.79791    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562063      191.920815    1.83074    1
+   2        1.533980      195.434353    1.79783    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562478      191.869897    1.83068    1
+   2        1.534374      195.384192    1.79775    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.562893      191.818980    1.83061    1
+   2        1.534768      195.334031    1.79767    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563308      191.768063    1.83055    1
+   2        1.535162      195.283871    1.79759    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563723      191.717147    1.83049    1
+   2        1.535557      195.233711    1.79752    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564138      191.666230    1.83042    1
+   2        1.535951      195.183551    1.79744    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564554      191.615314    1.83036    1
+   2        1.536346      195.133391    1.79736    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564970      191.564398    1.83030    1
+   2        1.536741      195.083231    1.79728    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.565386      191.513482    1.83023    1
+   2        1.537137      195.033071    1.79720    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.565802      191.462567    1.83017    1
+   2        1.537532      194.982912    1.79713    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.566218      191.411652    1.83010    1
+   2        1.537928      194.932753    1.79705    3
+Ring 2: R = 46.30 um, w = 1800 nm, h = 750 nm, pad_rho = 4.40 um
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In FEM_Ring_Solver_fields_interp (line 24)
+In ringring_torres2_t750>solve_ring (line 182)
+In ringring_torres2_t750 (line 77)] 
+generate_mesh: 9679 nodes, 18990 elements, 3452 ring elements.
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555180      192.770263    1.83348    1
+   2        1.527864      196.216723    1.80128    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559199      192.273433    1.83286    1
+   2        1.531683      195.727508    1.80051    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563238      191.776621    1.83223    1
+   2        1.535521      195.238306    1.79975    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.567298      191.279827    1.83161    1
+   2        1.539378      194.749116    1.79898    3
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In FEM_Ring_Solver_fields_interp (line 24)
+In ringring_torres2_t750>solve_ring (line 182)
+In ringring_torres2_t750 (line 82)] 
+generate_mesh: 9679 nodes, 18990 elements, 3452 ring elements.
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.555201      192.767638    1.83351    1
+   2        1.527884      196.214116    1.80130    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559220      192.270815    1.83288    1
+   2        1.531703      195.724908    1.80054    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563259      191.774010    1.83226    1
+   2        1.535541      195.235714    1.79977    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.567319      191.277223    1.83163    1
+   2        1.539398      194.746531    1.79900    3
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In FEM_Ring_Solver_fields_interp (line 24)
+In ringring_torres2_t750>solve_ring (line 182)
+In ringring_torres2_t750 (line 84)] 
+generate_mesh: 9679 nodes, 18990 elements, 3452 ring elements.
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.559177      192.276050    1.83283    1
+   2        1.531662      195.730108    1.80049    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563216      191.779231    1.83221    1
+   2        1.535500      195.240898    1.79972    3
+m value has been decreased by one...
+Assembly done.  nnz(K)=438231
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.567277      191.282430    1.83158    1
+   2        1.539357      194.751702    1.79895    3
+Ring A mode 1: n_eff = 1.830320, nu = 3326.978, n_g = 2.11396, raw P = -1.322e+00 W
+Ring B mode 1: n_eff = 1.831962, nu = 340.565, n_g = 2.11826, raw P = -1.288e+01 W
+gap =  0.30 um : |k_AB| = 8.0790e-02, |k_BA| = 8.0478e-02, arg = +180.00 deg  (4.1 s)
+gap =  0.35 um : |k_AB| = 6.3403e-02, |k_BA| = 6.3171e-02, arg = +180.00 deg  (4.0 s)
+gap =  0.40 um : |k_AB| = 4.9786e-02, |k_BA| = 4.9614e-02, arg = +180.00 deg  (4.1 s)
+gap =  0.45 um : |k_AB| = 3.9118e-02, |k_BA| = 3.8992e-02, arg = +180.00 deg  (4.1 s)
+gap =  0.50 um : |k_AB| = 3.0751e-02, |k_BA| = 3.0659e-02, arg = +180.00 deg  (4.3 s)
+gap =  0.55 um : |k_AB| = 2.4188e-02, |k_BA| = 2.4122e-02, arg = +180.00 deg  (4.1 s)
+gap =  0.60 um : |k_AB| = 1.9035e-02, |k_BA| = 1.8988e-02, arg = +180.00 deg  (3.9 s)
+
+Fit: |kappa| = 0.3415 * exp(-4.8161 * gap[um])
+    gap_um     Re_kAB        Im_kAB      abs_kAB     abs_kBA      kappa      kc_field     K_power      J_over_2pi_GHz    splitting_GHz
+    ______    _________    __________    ________    ________    ________    ________    __________    ______________    _____________
+
+      0.3      -0.08079    9.4123e-10     0.08079    0.080478    0.080634    0.080546     0.0064877        1.9963            3.9927   
+     0.35     -0.063403    7.3867e-10    0.063403    0.063171    0.063287    0.063245     0.0039999        1.5675             3.135   
+      0.4     -0.049786    5.8002e-10    0.049786    0.049614      0.0497    0.049679      0.002468        1.2313            2.4626   
+     0.45     -0.039118    4.5574e-10    0.039118    0.038992    0.039055    0.039045     0.0015245       0.96772            1.9354   
+      0.5     -0.030751    3.5827e-10    0.030751    0.030659    0.030705    0.030701    0.00094252       0.76091            1.5218   
+     0.55     -0.024188    2.8181e-10    0.024188    0.024122    0.024155    0.024153    0.00058336       0.59862            1.1972   
+      0.6     -0.019035    2.2176e-10    0.019035    0.018988    0.019011     0.01901    0.00036139       0.47116           0.94232   
+

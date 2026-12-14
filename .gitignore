@@ -1,5 +1,5 @@
 # Local files and file types that stay out of Git by default
-.local/
+.local/*
 config.local.toml
 .env*
 *.gds
@@ -29,7 +29,7 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 *.egg-info/
-build/
+build/*
 dist/
 *.pptx
 *.tmp.*
@@ -50,3 +50,13 @@ AGENTS.md
 !aim_run2_pdk/klayout/**
 !archive/**
 !docs/parameters/AIM_Run2_parameters.pdf
+# Owner decision 2026-12-14: these paths are tracked (see tests/owner_tracked.py); the type patterns above do not apply to them.
+!.local/rules.local.toml
+!.local/sim/
+!.local/sim/**
+!aim_run2_pdk/foundry_docs/**
+!build/gds/
+!build/gds/**
+.local/sim/**/__pycache__/
+.local/sim/**/*.pyc
+build/gds/**/*.pyc

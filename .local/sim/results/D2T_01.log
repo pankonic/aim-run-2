@@ -1,0 +1,44 @@
+
+===== Torres_Dev2_main_tgt_h750 : R = 452.75 um, 1800 x 750 nm, pump 1550.1 nm =====
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_h750_dev2t (line 68)] 
+generate_mesh: 9967 nodes, 19558 elements, 3452 ring elements.
+m0 = 3364 : lambda = 1550.064 nm, n_eff = 1.83302
+  mu =  +10 : lambda = 1546.078 nm
+  mu =  +20 : lambda = 1542.113 nm
+  mu =  +30 : lambda = 1538.167 nm
+  mu =  +40 : lambda = 1534.242 nm
+  mu =  +50 : lambda = 1530.336 nm
+  mu =  +60 : lambda = 1526.450 nm
+  mu =  +70 : lambda = 1522.584 nm
+  mu =  +80 : lambda = 1518.736 nm
+  mu =  +90 : lambda = 1514.909 nm
+  mu = +100 : lambda = 1511.100 nm
+  mu = +110 : lambda = 1507.310 nm
+  mu = +120 : lambda = 1503.539 nm
+  mu = +130 : lambda = 1499.787 nm
+  mu = +140 : lambda = 1496.053 nm
+  mu = +150 : lambda = 1492.338 nm
+  mu =  -10 : lambda = 1554.070 nm
+  mu =  -20 : lambda = 1558.097 nm
+  mu =  -30 : lambda = 1562.145 nm
+  mu =  -40 : lambda = 1566.213 nm
+  mu =  -50 : lambda = 1570.303 nm
+  mu =  -60 : lambda = 1574.414 nm
+  mu =  -70 : lambda = 1578.546 nm
+  mu =  -80 : lambda = 1582.700 nm
+  mu =  -90 : lambda = 1586.876 nm
+  mu = -100 : lambda = 1591.073 nm
+  mu = -110 : lambda = 1595.293 nm
+  mu = -120 : lambda = 1599.535 nm
+  mu = -130 : lambda = 1603.799 nm
+  mu = -140 : lambda = 1608.086 nm
+  mu = -150 : lambda = 1612.396 nm
+Torres_Dev2_main_tgt_h750: FSR = D1/2pi = 49.860 GHz, n_g = 2.1136, D2/2pi = 204.6 kHz, D3/2pi = -0.02 kHz, beta2 = -92.4 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): none in range
+                name                  R_um     width_nm    height_nm     m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km    dispersive_waves
+    _____________________________    ______    ________    _________    ____    ______    __________    _______    ______    __________    __________    ________________    ________________
+
+    {'Torres_Dev2_main_tgt_h750'}    452.75      1800         750       3364    1.833       1550.1       49.86     2.1136      204.64      -0.023574         -92.366         "none in range" 
+

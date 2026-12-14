@@ -1,0 +1,2 @@
+name,R_um,width_nm,height_nm,m0,n_eff0,lambda0_nm,FSR_GHz,n_g,D2_2pi_kHz,D3_2pi_kHz,beta2_ps2_per_km,dispersive_waves
+Torres_Dev2_aux_tgt_h750,46.304,1800,750,344,1.83443594233374,1551.4667989655,486.480592572908,2.11815045669326,13403.70362387,-30.230877458498,-63.6868856482103,"1564 nm, 1539 nm"

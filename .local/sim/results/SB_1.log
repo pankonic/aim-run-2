@@ -1,0 +1,44 @@
+
+===== R_Tmain_99p5 : R = 225.32 um, 1400 x 750 nm, pump 1565.0 nm =====
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_r (line 76)] 
+generate_mesh: 10399 nodes, 20410 elements, 3452 ring elements.
+m0 = 1635 : lambda = 1565.260 nm, n_eff = 1.80770
+  mu =  +10 : lambda = 1557.170 nm
+  mu =  +20 : lambda = 1549.163 nm
+  mu =  +30 : lambda = 1541.237 nm
+  mu =  +40 : lambda = 1533.390 nm
+  mu =  +50 : lambda = 1525.623 nm
+  mu =  +60 : lambda = 1517.933 nm
+  mu =  +70 : lambda = 1510.319 nm
+  mu =  +80 : lambda = 1502.781 nm
+  mu =  +90 : lambda = 1495.317 nm
+  mu = +100 : lambda = 1487.926 nm
+  mu = +110 : lambda = 1480.607 nm
+  mu = +120 : lambda = 1473.359 nm
+  mu = +130 : lambda = 1466.181 nm
+  mu = +140 : lambda = 1459.071 nm
+  mu = +150 : lambda = 1452.030 nm
+  mu =  -10 : lambda = 1573.434 nm
+  mu =  -20 : lambda = 1581.693 nm
+  mu =  -30 : lambda = 1590.038 nm
+  mu =  -40 : lambda = 1598.471 nm
+  mu =  -50 : lambda = 1606.993 nm
+  mu =  -60 : lambda = 1615.606 nm
+  mu =  -70 : lambda = 1624.311 nm
+  mu =  -80 : lambda = 1633.110 nm
+  mu =  -90 : lambda = 1642.003 nm
+  mu = -100 : lambda = 1650.994 nm
+  mu = -110 : lambda = 1660.082 nm
+  mu = -120 : lambda = 1669.271 nm
+  mu = -130 : lambda = 1678.562 nm
+  mu = -140 : lambda = 1687.955 nm
+  mu = -150 : lambda = 1697.454 nm
+R_Tmain_99p5: FSR = D1/2pi = 99.500 GHz, n_g = 2.1282, D2/2pi = 897.1 kHz, D3/2pi = 1.10 kHz, beta2 = -102.4 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): 1569 nm, 1561 nm
+          name           R_um     width_nm    height_nm     m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km     dispersive_waves 
+    ________________    ______    ________    _________    ____    ______    __________    _______    ______    __________    __________    ________________    __________________
+
+    {'R_Tmain_99p5'}    225.32      1400         750       1635    1.8077      1565.3       99.5      2.1282      897.06        1.0971          -102.37         "1569 nm, 1561 nm"
+

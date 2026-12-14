@@ -1,0 +1,126 @@
+Solving ring: R = 23.1 um, w = 1800 nm
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres_aux_t750 (line 57)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560446      192.119716    1.83758    1
+   2        1.534002      195.431563    1.80644    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.568524      191.130265    1.83629    1
+   2        1.541681      194.458216    1.80486    3
+Solving bus: R = 2e+04 um, w = 1800 nm
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres_aux_t750 (line 57)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.553380      192.993617    1.83210    1
+   2        1.525703      196.494693    1.79945    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.563653      191.725650    1.83053    1
+   2        1.535464      195.245543    1.79752    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564848      191.579268    1.83034    1
+   2        1.536599      195.101331    1.79730    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564980      191.563132    1.83032    1
+   2        1.536724      195.085434    1.79728    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.564999      191.560826    1.83032    1
+   2        1.536742      195.083163    1.79727    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.611874e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.565008      191.559674    1.83032    1
+   2        1.536751      195.082027    1.79727    3
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres_aux_t750 (line 63)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560467      192.117105    1.83761    1
+   2        1.534023      195.428972    1.80646    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.613936e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.568546      191.127668    1.83632    1
+   2        1.541701      194.455640    1.80489    3
+[Warning: generate_mesh: 312 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In solve_ring_fast (line 10)
+In ringbus_torres_aux_t750 (line 64)] 
+generate_mesh: 10313 nodes, 20240 elements, 3452 ring elements.
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.560425      192.122326    1.83756    1
+   2        1.533982      195.434154    1.80642    3
+Assembly done.  nnz(K)=467053
+Solving (sigma = 1.609816e+13 m^{-2})...
+Done.
+
+Mode     lambda (um)     freq [THz]      n_eff   Dominant
+   1        1.568503      191.132861    1.83627    1
+   2        1.541660      194.460792    1.80484    3
+ring: n_eff = 1.83685, n_g = 2.1309, FSR = 968.852 GHz
+bus : n_eff = 1.83032   (phase mismatch dn = -0.0065)
+gap = 0.40 um : |k_RB| = 3.8639e-02  |k_BR| = 3.8920e-02
+gap = 0.50 um : |k_RB| = 2.3757e-02  |k_BR| = 2.3911e-02
+gap = 0.60 um : |k_RB| = 1.4636e-02  |k_BR| = 1.4717e-02
+gap = 0.70 um : |k_RB| = 9.0336e-03  |k_BR| = 9.0739e-03
+gap = 0.80 um : |k_RB| = 5.5844e-03  |k_BR| = 5.6030e-03
+gap = 0.90 um : |k_RB| = 3.4573e-03  |k_BR| = 3.4645e-03
+gap = 1.00 um : |k_RB| = 2.1435e-03  |k_BR| = 2.1449e-03
+    gap_um      kappa      K_percent      Qe_M       QL_M      kex_2pi_MHz    Qe_over_Qi
+    ______    _________    __________    _______    _______    ___________    __________
+
+     0.4       0.038779       0.15031    0.82651    0.34764       231.77        1.3775  
+     0.5       0.023834      0.056793     2.1874    0.47085       87.573        3.6457  
+     0.6       0.014677      0.021539     5.7678    0.54347       33.212        9.6129  
+     0.7      0.0090537     0.0081968     15.156    0.57715       12.639         25.26  
+     0.8      0.0055937     0.0031289     39.704    0.59107       4.8247        66.174  
+     0.9      0.0034609     0.0011978     103.72    0.59655       1.8469        172.86  
+       1      0.0021442    0.00045975     270.22    0.59867      0.70892        450.36  
+

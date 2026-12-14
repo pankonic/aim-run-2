@@ -1,0 +1,10 @@
+START Q_ZhuD2NR
+DONE Q_ZhuD2NR exit=0 elapsed_s=677
+START Q_ZhuD2RC
+DONE Q_ZhuD2RC exit=0 elapsed_s=825
+START Q_ZhuD3NR
+DONE Q_ZhuD3NR exit=0 elapsed_s=936
+START Q_ZhuD3RC
+DONE Q_ZhuD3RC exit=1 elapsed_s=670
+ALL DONE
+DONE Q_ZhuD3RC rerun exit=0

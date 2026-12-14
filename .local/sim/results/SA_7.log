@@ -1,0 +1,44 @@
+
+===== W_Taux_1p2 : R = 23.36 um, 1200 x 750 nm, pump 1565.0 nm =====
+[Warning: generate_mesh: 236 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_w (line 81)] 
+generate_mesh: 10745 nodes, 21092 elements, 3452 ring elements.
+m0 = 168 : lambda = 1564.447 nm, n_eff = 1.79068
+  mu =   +1 : lambda = 1556.694 nm
+  mu =   +2 : lambda = 1549.018 nm
+  mu =   +3 : lambda = 1541.417 nm
+  mu =   +4 : lambda = 1533.890 nm
+  mu =   +5 : lambda = 1526.435 nm
+  mu =   +6 : lambda = 1519.053 nm
+  mu =   +7 : lambda = 1511.741 nm
+  mu =   +8 : lambda = 1504.498 nm
+  mu =   +9 : lambda = 1497.325 nm
+  mu =  +10 : lambda = 1490.219 nm
+  mu =  +11 : lambda = 1483.179 nm
+  mu =  +12 : lambda = 1476.206 nm
+  mu =  +13 : lambda = 1469.297 nm
+  mu =  +14 : lambda = 1462.453 nm
+  mu =  +15 : lambda = 1455.671 nm
+  mu =   -1 : lambda = 1572.276 nm
+  mu =   -2 : lambda = 1580.184 nm
+  mu =   -3 : lambda = 1588.172 nm
+  mu =   -4 : lambda = 1596.240 nm
+  mu =   -5 : lambda = 1604.391 nm
+  mu =   -6 : lambda = 1612.625 nm
+  mu =   -7 : lambda = 1620.945 nm
+  mu =   -8 : lambda = 1629.350 nm
+  mu =   -9 : lambda = 1637.843 nm
+  mu =  -10 : lambda = 1646.424 nm
+  mu =  -11 : lambda = 1655.097 nm
+  mu =  -12 : lambda = 1663.861 nm
+  mu =  -13 : lambda = 1672.718 nm
+  mu =  -14 : lambda = 1681.671 nm
+  mu =  -15 : lambda = 1690.720 nm
+W_Taux_1p2: FSR = D1/2pi = 954.279 GHz, n_g = 2.1404, D2/2pi = 36760.8 kHz, D3/2pi = 2670.76 kHz, beta2 = -45.9 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): none in range
+         name         R_um     width_nm    height_nm    m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km    dispersive_waves
+    ______________    _____    ________    _________    ___    ______    __________    _______    ______    __________    __________    ________________    ________________
+
+    {'W_Taux_1p2'}    23.36      1200         750       168    1.7907      1564.4      954.28     2.1404      36761         2670.8           -45.87         "none in range" 
+

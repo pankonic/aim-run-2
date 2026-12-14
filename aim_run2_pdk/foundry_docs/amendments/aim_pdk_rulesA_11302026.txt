@@ -1,0 +1,12 @@
+Level Name	Level #	Data Type	Purpose			Details			Print	Reticle Tone	Aligns to
+2
+ZNAM		919	727		Nitride Waveguide	750 nm SiN thickness	Shape	CP		n/a
+
+
+The new rules for the heater contact:
+GR		Level Name	Item				Value
+GF834a,b	HVAM		HVAM Exact Width and Length	= 0.400 µm
+GF834c		HVAM		Min Space to next HVAM		≥ 0.400 µm
+GF834d		HVAM		HVAM must be within HLAM	≥ 0.080 µm
+GF834e		HVAM		HVAM must be within HMAM	≥ 0.080 µm
+GF834h		HVAM		Min Space to DIAM Shape		≥ 5.000 µm

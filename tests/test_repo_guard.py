@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from aim_run2_pdk.config import REPO_ROOT
+from tests.owner_tracked import FOUNDRY_KLAYOUT, is_owner_tracked
 
 FORBIDDEN = {
     ".gds",
@@ -45,20 +46,24 @@ def test_no_forbidden_extensions():
     bad = [
         p
         for p in _tracked()
-        if not p.startswith(("out/", ARCHIVE_OUT, FOUNDRY_DIR, PARAMETERS_PDF))
+        if not p.startswith(("out/", ARCHIVE_OUT, PARAMETERS_PDF)) and not is_owner_tracked(p)
         and any(p.lower().endswith(e) for e in FORBIDDEN)
     ]
     assert not bad, bad
 
 
 def test_no_forbidden_names():
-    bad = [p for p in _tracked() if p.startswith(".local/") or p == "config.local.toml"]
+    bad = [
+        p
+        for p in _tracked()
+        if (p.startswith(".local/") and not is_owner_tracked(p)) or p == "config.local.toml"
+    ]
     assert not bad, bad
 
 
 ARCHIVE_OUT = "archive/aim_run_2/out/"  # archived generated outputs of the retired die (same rule as out/)
 PARAMETERS_PDF = "docs/parameters/AIM_Run2_parameters.pdf"  # the one tracked PDF: parameters and decisions of the dies
-FOUNDRY_DIR = "aim_run2_pdk/klayout/"  # the one folder where the owner-authorized foundry KLayout files are tracked
+FOUNDRY_DIR = FOUNDRY_KLAYOUT  # the folder where the owner-authorized foundry KLayout files are tracked
 PDK_ORIGINALS = (
     "DRC_AIM_",
     "frame_50mm2",
@@ -73,7 +78,7 @@ PDK_ORIGINALS = (
 def is_pdk_original(p: str) -> bool:
     """True for a path that looks like a foundry original, wherever it sits (the foundry folder is exempted by the callers)."""
     return (
-        p.startswith(".local/")
+        (p.startswith(".local/") and not is_owner_tracked(p))
         or (Path(p).suffix.lower() in {".drc", ".lydrc", ".lyp", ".lyt", ".lym"})
         or (
             not p.startswith(("out/", ARCHIVE_OUT, "docs/", "tests/"))
@@ -86,7 +91,7 @@ def is_pdk_original(p: str) -> bool:
 
 def test_no_pdk_original_is_tracked():
     """Deck, frame file, layer properties, technology file and macros stay outside Git, except in the owner-authorized foundry folder."""
-    bad = [p for p in _tracked() if not p.startswith(FOUNDRY_DIR) and is_pdk_original(p)]
+    bad = [p for p in _tracked() if not is_owner_tracked(p) and is_pdk_original(p)]
     assert not bad, bad
 
 
@@ -97,10 +102,41 @@ def test_pdk_original_outside_the_foundry_folder_still_fails():
     assert is_pdk_original("elsewhere/AIM_ThickSiN_PDK.lyt")
 
 
+def test_owner_tracked_paths_are_exactly_the_authorized_ones():
+    for p in (
+        ".local/rules.local.toml",
+        ".local/sim/run.m",
+        "build/gds/a.gds",
+        "aim_run2_pdk/foundry_docs/x.pdf",
+        "aim_run2_pdk/klayout/x.lyp",
+    ):
+        assert is_owner_tracked(p), p
+    for p in (
+        ".local/other.toml",
+        ".local/rules.local.toml.bak",
+        ".local/simulation/x",
+        "build/log/x.log",
+        "build/gds",
+        "aim_run2_pdk/foundry_docs_copy/x",
+        "docs/foundry_docs/x.pdf",
+        "config.local.toml",
+    ):
+        assert not is_owner_tracked(p), p
+
+
+def test_tracked_files_under_local_and_build_are_only_the_authorized_ones():
+    bad = [p for p in _tracked() if p.startswith((".local/", "build/")) and not is_owner_tracked(p)]
+    assert not bad, bad
+
+
+def test_no_python_cache_is_tracked():
+    assert not [p for p in _tracked() if "__pycache__" in p or p.endswith(".pyc")]
+
+
 def test_no_absolute_local_paths():
     hits = []
     for p in _tracked():
-        if p.endswith(("uv.lock", "test_repo_guard.py")) or p.startswith(FOUNDRY_DIR):
+        if p.endswith(("uv.lock", "test_repo_guard.py")) or is_owner_tracked(p):
             continue
         try:
             text = (REPO_ROOT / p).read_text(encoding="utf-8")
@@ -122,7 +158,7 @@ def test_no_tracked_text_file_holds_a_local_path():
     """Every tracked text file, out/ included, is free of drive-letter paths, user folders, AppData and OneDrive."""
     hits = []
     for p in _tracked():
-        if p.endswith(("uv.lock", "test_repo_guard.py")) or p.startswith(FOUNDRY_DIR):
+        if p.endswith(("uv.lock", "test_repo_guard.py")) or is_owner_tracked(p):
             continue
         try:
             text = (REPO_ROOT / p).read_text(encoding="utf-8")

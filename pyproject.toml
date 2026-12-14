@@ -40,6 +40,6 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.ruff]
-extend-exclude = ["archive"]  # frozen code, not linted
+extend-exclude = ["archive", ".local"]  # frozen code, not linted
 line-length = 100
 target-version = "py312"

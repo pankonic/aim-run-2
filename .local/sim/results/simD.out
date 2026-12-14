@@ -1,0 +1,11 @@
+START P_ZhuD2NR_1p4
+DONE P_ZhuD2NR_1p4 exit=0 elapsed_s=455
+START P_ZhuD2RC_1p4
+DONE P_ZhuD2RC_1p4 exit=0 elapsed_s=434
+START P_TorresAux_1p4
+DONE P_TorresAux_1p4 exit=1 elapsed_s=66
+START P_ZhuD3NR_3p4
+DONE P_ZhuD3NR_3p4 exit=1 elapsed_s=15
+START P_ZhuD3RC_1p8
+DONE P_ZhuD3RC_1p8 exit=0 elapsed_s=535
+ALL DONE

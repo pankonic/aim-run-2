@@ -1,0 +1,90 @@
+# CONFIDENTIAL (ignored by git). Rule/stack values transcribed from the M01 audit; used by pdk/rules.py and the leak guard.
+# Units: um unless the key says otherwise. The leak guard flattens every table except [layers].
+[rules]
+wg_min_width = 0.150
+wg_min_space = 0.200
+wg_rec_space = 0.400
+heater_min_width = 1.000
+heater_min_space = 5.000
+heater_min_area = 5.0
+via_size = 0.400
+via_space = 0.400
+via_in_line = 0.080
+via_in_metal = 0.080
+line_min_width = 1.500
+line_min_space = 1.500
+line_min_area = 4.0
+wg_to_dicing = 5.000
+curve_max_edge = 0.05
+dicing_overlap_min = 5
+dicing_overlap_max = 15
+opening_min_width = 40
+opening_space = 25
+opening_min_area = 1600
+opening_in_line = 4.5
+opening_required_area = 2500
+
+[assumed]
+# ASSUMPTIONS (OD-14 probe pads, plan M03 table). Not foundry values.
+pad_size = 80
+pad_pitch = 150
+opening_margin_extra = 5.5
+heater_width = 2.0
+via_pitch = 1.0
+patch_margin = 0.6
+facet_overlap = 10
+dicing_overlap_margin = 3
+
+[numbers]
+znam_min_width = 0.150
+znam_min_space = 0.200
+znam_rec_space = 0.400
+snam_min_width = 0.150
+snam_min_space = 0.100
+hmam_min_width = 1.000
+hmam_min_space = 5.000
+hmam_min_area = 5.0
+hvam_size = 0.400
+hvam_space = 0.400
+hvam_in_hlam = 0.080
+hvam_in_hmam = 0.080
+wg_to_dicing = 5.000
+hlam_min_width = 1.500
+hlam_min_space = 1.500
+hlam_min_area = 4.0
+diam_min_width = 100
+diam_min_length = 1000
+diam_min_space = 1000
+wg_diam_min = 5
+wg_diam_max = 15
+paam_min_width = 40
+paam_space = 25
+paam_min_area = 1600
+paam_in_hlam = 4.5
+pad_opening_required_area = 2500
+legacy_hvam_size = 3.600
+legacy_hvam_space = 2.400
+legacy_hvam_in_hlam = 1.500
+legacy_hvam_in_hmam = 1.000
+sheet_resistance = 9.5
+fill_keepout = 10
+snam_thickness_nm = 220
+oxide_thickness_um = 5
+hmam_thickness_nm = 150
+al_thickness_um = 1.5
+oxide_gap_nm = 100
+dbu = 0.001
+frame_outer_x = 6200
+frame_outer_y = 8700
+frame_area_mm2 = 51
+edge_segment_nm = 50
+[layers]
+# name = [layer, datatype]
+ZNAM = [919, 727]
+SNAM = [735, 727]
+DIAM = [726, 727]
+HMAM = [832, 727]
+HVAM = [834, 727]
+HLAM = [836, 727]
+PAAM = [779, 727]
+TCAM = [741, 727]

@@ -1,0 +1,44 @@
+
+===== R_ZhuD2NR_96p9 : R = 231.40 um, 1400 x 750 nm, pump 1550.0 nm =====
+[Warning: generate_mesh: 234 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_r (line 76)] 
+generate_mesh: 10399 nodes, 20410 elements, 3452 ring elements.
+m0 = 1699 : lambda = 1549.707 nm, n_eff = 1.81089
+  mu =  +10 : lambda = 1541.982 nm
+  mu =  +20 : lambda = 1534.334 nm
+  mu =  +30 : lambda = 1526.760 nm
+  mu =  +40 : lambda = 1519.261 nm
+  mu =  +50 : lambda = 1511.834 nm
+  mu =  +60 : lambda = 1504.478 nm
+  mu =  +70 : lambda = 1497.193 nm
+  mu =  +80 : lambda = 1489.978 nm
+  mu =  +90 : lambda = 1482.831 nm
+  mu = +100 : lambda = 1475.751 nm
+  mu = +110 : lambda = 1468.739 nm
+  mu = +120 : lambda = 1461.792 nm
+  mu = +130 : lambda = 1454.909 nm
+  mu = +140 : lambda = 1448.091 nm
+  mu = +150 : lambda = 1441.336 nm
+  mu =  -10 : lambda = 1557.508 nm
+  mu =  -20 : lambda = 1565.387 nm
+  mu =  -30 : lambda = 1573.346 nm
+  mu =  -40 : lambda = 1581.386 nm
+  mu =  -50 : lambda = 1589.507 nm
+  mu =  -60 : lambda = 1597.712 nm
+  mu =  -70 : lambda = 1606.001 nm
+  mu =  -80 : lambda = 1614.376 nm
+  mu =  -90 : lambda = 1622.838 nm
+  mu = -100 : lambda = 1631.388 nm
+  mu = -110 : lambda = 1640.029 nm
+  mu = -120 : lambda = 1648.760 nm
+  mu = -130 : lambda = 1657.585 nm
+  mu = -140 : lambda = 1666.504 nm
+  mu = -150 : lambda = 1675.519 nm
+R_ZhuD2NR_96p9: FSR = D1/2pi = 96.901 GHz, n_g = 2.1279, D2/2pi = 870.2 kHz, D3/2pi = 0.81 kHz, beta2 = -104.7 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): none in range
+           name           R_um     width_nm    height_nm     m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km    dispersive_waves
+    __________________    _____    ________    _________    ____    ______    __________    _______    ______    __________    __________    ________________    ________________
+
+    {'R_ZhuD2NR_96p9'}    231.4      1400         750       1699    1.8109      1549.7      96.901     2.1279      870.22       0.81317          -104.69         "none in range" 
+

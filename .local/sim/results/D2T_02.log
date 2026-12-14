@@ -1,0 +1,44 @@
+
+===== Torres_Dev2_aux_tgt_h750 : R = 46.30 um, 1800 x 750 nm, pump 1550.1 nm =====
+[Warning: generate_mesh: 314 triangle(s) may straddle the ring boundary.] 
+[> In generate_mesh (line 176)
+In dint_h750_dev2t (line 68)] 
+generate_mesh: 9967 nodes, 19558 elements, 3452 ring elements.
+m0 = 344 : lambda = 1551.467 nm, n_eff = 1.83444
+  mu =   +1 : lambda = 1547.571 nm
+  mu =   +2 : lambda = 1543.694 nm
+  mu =   +3 : lambda = 1539.837 nm
+  mu =   +4 : lambda = 1535.998 nm
+  mu =   +5 : lambda = 1532.179 nm
+  mu =   +6 : lambda = 1528.378 nm
+  mu =   +7 : lambda = 1524.596 nm
+  mu =   +8 : lambda = 1520.833 nm
+  mu =   +9 : lambda = 1517.088 nm
+  mu =  +10 : lambda = 1513.362 nm
+  mu =  +11 : lambda = 1509.653 nm
+  mu =  +12 : lambda = 1505.963 nm
+  mu =  +13 : lambda = 1502.290 nm
+  mu =  +14 : lambda = 1498.635 nm
+  mu =  +15 : lambda = 1494.998 nm
+  mu =   -1 : lambda = 1555.383 nm
+  mu =   -2 : lambda = 1559.319 nm
+  mu =   -3 : lambda = 1563.274 nm
+  mu =   -4 : lambda = 1567.249 nm
+  mu =   -5 : lambda = 1571.245 nm
+  mu =   -6 : lambda = 1575.261 nm
+  mu =   -7 : lambda = 1579.297 nm
+  mu =   -8 : lambda = 1583.354 nm
+  mu =   -9 : lambda = 1587.432 nm
+  mu =  -10 : lambda = 1591.530 nm
+  mu =  -11 : lambda = 1595.650 nm
+  mu =  -12 : lambda = 1599.791 nm
+  mu =  -13 : lambda = 1603.953 nm
+  mu =  -14 : lambda = 1608.137 nm
+  mu =  -15 : lambda = 1612.343 nm
+Torres_Dev2_aux_tgt_h750: FSR = D1/2pi = 486.481 GHz, n_g = 2.1182, D2/2pi = 13403.7 kHz, D3/2pi = -30.23 kHz, beta2 = -63.7 ps^2/km
+   GVD is ANOMALOUS (soliton OK); D_int zero crossings (dispersive waves): 1564 nm, 1539 nm
+                name                 R_um     width_nm    height_nm    m0     n_eff0    lambda0_nm    FSR_GHz     n_g      D2_2pi_kHz    D3_2pi_kHz    beta2_ps2_per_km     dispersive_waves 
+    ____________________________    ______    ________    _________    ___    ______    __________    _______    ______    __________    __________    ________________    __________________
+
+    {'Torres_Dev2_aux_tgt_h750'}    46.304      1800         750       344    1.8344      1551.5      486.48     2.1182      13404        -30.231          -63.687         "1564 nm, 1539 nm"
+

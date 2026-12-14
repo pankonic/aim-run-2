@@ -8,6 +8,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from tests.owner_tracked import is_owner_tracked
+
 ROOT = Path(__file__).resolve().parents[1]
 THIS = "tests/test_no_process_refs.py"
 PATTERNS = {
@@ -31,7 +33,7 @@ def _python_files():
         text=True,
         check=True,
     ).stdout.split()
-    return [f for f in out if f != THIS]
+    return [f for f in out if f != THIS and not is_owner_tracked(f)]
 
 
 def test_python_files_have_no_process_references():

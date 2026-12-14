@@ -1,0 +1,10 @@
+START ringbus_zhuRC_1p5_t750
+DONE ringbus_zhuRC_1p5_t750 exit=0 elapsed_s=178
+START ringbus_zhuRC_1p8_t750
+DONE ringbus_zhuRC_1p8_t750 exit=0 elapsed_s=161
+START ringbus_torres2_main_t750
+DONE ringbus_torres2_main_t750 exit=0 elapsed_s=188
+START ringbus_torres2_aux_t750
+DONE ringbus_torres2_aux_t750 exit=0 elapsed_s=92
+START ringring_torres2_t750
+DONE ringring_torres2_t750 exit=0 elapsed_s=310
