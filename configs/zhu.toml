@@ -58,7 +58,7 @@ centre_design1 = 0.46 # simulated: gap where the simulated J/2pi reaches the pub
 step_design1 = 0.05   # assumed: step of the ring-ring sweep (um)
 centre_design2 = 0.33 # simulated: gap where the simulated J/2pi reaches the published G/2pi of 0.73 GHz (Z Methods p8); ring-ring sweep centre (um), below the smallest allowed gap: the sweep starts above it
 step_design2 = 0.025  # assumed: step of the ring-ring sweep (um)
-count = 5             # assumed: points of the ring-ring sweep of one device
+count = 5             # assumed: points of the ring-ring sweep centred on the published coupling; the device sweep has 5 points; the die rows place the first 4 as columns A-D (the 5th gap is not placed)
 
 [die]  # ZHU.gds: the die with the Zhu rows (never exported); rows bottom to top as (family, devices, NR-to-bus gap of the row)
 pitch = 26.0                                                                                                                                                    # owner: facet pitch of this die (um)
