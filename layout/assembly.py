@@ -5,10 +5,11 @@ from dataclasses import dataclass
 
 import gdsfactory as gf
 import klayout.db as kdb
+import numpy as np
 
 from layout import defaults
 from layout.constraints import Constraints, get_constraints
-from layout.couplers import edge_coupler
+from layout.couplers import edge_coupler, ramp
 from layout.heaters import LEAD_DIRECTIONS, SLACK_STEPS, heater_distance, heater_offsets
 from layout.layers import levels
 from layout.leads import BusCrossing, heater_with_leads
@@ -56,8 +57,12 @@ def validate_inputs(
     values = [*radii, *widths, *gaps, bus.overhang]
     if any(not (isinstance(v, (int, float)) and math.isfinite(v) and v > 0) for v in values):
         raise ValueError("radii, widths, gaps and bus overhang must be positive and finite")
-    if not (isinstance(bus.headroom, (int, float)) and math.isfinite(bus.headroom) and bus.headroom >= 0):
-        raise ValueError("bus headroom must be finite and not negative (0: only the minimum space applies)")
+    if not (
+        isinstance(bus.headroom, (int, float)) and math.isfinite(bus.headroom) and bus.headroom >= 0
+    ):
+        raise ValueError(
+            "bus headroom must be finite and not negative (0: only the minimum space applies)"
+        )
     if min(widths) < rules.wg_min_width:
         raise ValueError("a width is below the waveguide minimum width")
     if min(gaps) < rules.wg_min_space:
@@ -86,15 +91,52 @@ def contact_offset(outer_a: float, outer_b: float, gap: float, dy: float, what: 
 
 
 def straight_bus(
-    c: gf.Component, x0: float, x1: float, y: float, width: float, layer
+    c: gf.Component,
+    x0: float,
+    x1: float,
+    y: float,
+    width: float,
+    layer,
+    *,
+    end_left: float | None = None,
+    end_right: float | None = None,
+    taper: float | None = None,
 ) -> tuple[float, float]:
-    """Horizontal straight waveguide from x0 to x1 at height y (both ends on the grid); returns the snapped (x0, x1)."""
+    """Horizontal straight waveguide from x0 to x1 at height y (both ends on the grid); returns the snapped (x0, x1).
+
+    `end_left` / `end_right`: width at that end, reached linearly over `taper` from the bus width (None: no taper)."""
     dbu = gf.kcl.dbu
     x0, x1 = round(x0 / dbu) * dbu, round(x1 / dbu) * dbu
     if x1 - x0 <= 0:
         raise ValueError("the device is too short for its bus")
-    xs = gf.cross_section.cross_section(width=width, layer=layer)
-    (c << gf.components.straight(length=round(x1 - x0, DIGITS), cross_section=xs)).dmove((x0, y))
+    left = width if end_left is None else end_left
+    right = width if end_right is None else end_right
+    if (left == width and right == width) or not taper:
+        xs = gf.cross_section.cross_section(width=width, layer=layer)
+        (c << gf.components.straight(length=round(x1 - x0, DIGITS), cross_section=xs)).dmove(
+            (x0, y)
+        )
+        return x0, x1
+    length = round(x1 - x0, DIGITS)
+    t_left = taper if left != width else 0  # a tapered end needs `taper` of bus; an untouched end none
+    t_right = taper if right != width else 0
+    if length < t_left + t_right:
+        raise ValueError("the bus is shorter than its end tapers")
+    pieces = [(t_left, 0), (length - t_left - t_right, 1), (t_right, 2)]
+    path = None
+    for piece, _ in pieces:
+        if piece > 0:
+            seg = gf.path.straight(length=piece, npoints=2)
+            path = seg if path is None else path + seg
+
+    def profile(t):  # linear width at the tapered ends, the bus width between
+        s = t * length
+        w_left = width + (left - width) * ramp(s, t_left)
+        w_right = width + (right - width) * ramp(length - s, t_right)
+        return np.where(s < t_left, w_left, np.where(s > length - t_right, w_right, width))
+
+    xs = gf.cross_section.cross_section(width=profile, layer=layer)
+    (c << path.extrude(xs)).dmove((x0, y))
     return x0, x1
 
 
@@ -241,11 +283,21 @@ def place_heaters(
                 return None
             if not all(x["crossing_clear_of_rings"] for x in found):
                 return None
-            if extra == 0:  # straight leads have no sideways run, so no notch of the kind that needs this check
+            if (
+                extra == 0
+            ):  # straight leads have no sideways run, so no notch of the kind that needs this check
                 return comp, found
-            heater_metal = kdb.Region(comp.shapes(gf.get_layer(layers["heater"]))).merged()  # merged: touching pieces are one shape, not a notch
+            heater_metal = kdb.Region(
+                comp.shapes(gf.get_layer(layers["heater"]))
+            ).merged()  # merged: touching pieces are one shape, not a notch
             space = round(get_constraints().heater_min_space / gf.kcl.dbu)
-            return (comp, found) if heater_metal.space_check(space, False, kdb.Region.Euclidian, DECK_ANGLE_LIMIT).is_empty() else None  # no notch narrower than the heater-metal space, measured as the official deck does (euclidian, angle limit)
+            return (
+                (comp, found)
+                if heater_metal.space_check(
+                    space, False, kdb.Region.Euclidian, DECK_ANGLE_LIMIT
+                ).is_empty()
+                else None
+            )  # no notch narrower than the heater-metal space, measured as the official deck does (euclidian, angle limit)
 
         best = feasible(0.0)
         if best is None and fan_out and beyond_bus is not None:

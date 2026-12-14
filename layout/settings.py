@@ -8,10 +8,14 @@ from layout.constraints import get_assumptions
 
 @dataclass(frozen=True)
 class BusSettings:
-    """overhang: bus length beyond the outermost ring edge, per side; headroom: least distance of an uncoupled bus to a ring."""
+    """overhang: bus length beyond the outermost ring edge, per side; headroom: least distance of an uncoupled bus to a ring.
+    end_width / end_taper: the bus narrows linearly to `end_width` over `end_taper` at its outer ends, where the facet couplers attach
+    (None: the bus keeps its width to the end)."""
 
     overhang: float
     headroom: float
+    end_width: float | None = None
+    end_taper: float | None = None
 
 
 @dataclass(frozen=True)

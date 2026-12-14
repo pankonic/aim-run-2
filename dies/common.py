@@ -8,14 +8,16 @@ COUPLER = defaults.COUPLER_SETTINGS
 CROSSING = defaults.CROSSING
 
 
-def settings(bus: dict) -> dict:
+def settings(bus: dict, coupler_length: float | None = None) -> dict:
     """The four settings dataclasses of the device factories from the shared tables and a bus table."""
     from layout.settings import BusSettings, CouplerSettings, CrossingSettings, HeaterSettings
 
     return {
-        "bus": BusSettings(**bus),
+        "bus": BusSettings(**{**bus, "end_width": defaults.EDGE_COUPLER["bus_width"]}),
         "heater": HeaterSettings(**HEATER),
-        "coupler": CouplerSettings(**COUPLER),
+        "coupler": CouplerSettings(
+            **{**COUPLER, **({} if coupler_length is None else {"length": coupler_length})}
+        ),
         "crossing": CrossingSettings(**CROSSING),
     }
 

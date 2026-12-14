@@ -29,19 +29,28 @@ from layout.rows import (
     RowFamily,
     build_row,
     label_kwargs,
+    routes,
 )
 
-END_MARGIN = VALUES["end_margin"]  # end margin of the facet slots at the top and the bottom of the die (um)
+END_MARGIN = VALUES[
+    "end_margin"
+]  # end margin of the facet slots at the top and the bottom of the die (um)
 BLOCK_SEPARATION = VALUES["block_separation"]  # free vertical distance between two blocks (um)
 ONE_PITCH = 1  # one slot pitch, as a count of pitches
 ROUND_SLACK = 1e-9  # floating-point slack when rounding up to a slot line
-HEIGHT_SLACK = 1e-6  # floating-point slack when comparing the total of the blocks with the die limit (um)
+HEIGHT_SLACK = (
+    1e-6  # floating-point slack when comparing the total of the blocks with the die limit (um)
+)
 DIGITS = 3  # manifest positions are written to the nanometre
-TEXT_PART_MAX = defaults.EDGE_COUPLER["text_piece_max"]  # largest size of one printed character (um); larger pieces are waveguide parts
+TEXT_PART_MAX = defaults.EDGE_COUPLER[
+    "text_piece_max"
+]  # largest size of one printed character (um); larger pieces are waveguide parts
 PROBE_KEEPOUT = VALUES["probe_keepout"]  # free distance around every probe pad (um)
 
 _IDS = itertools.count()  # makes every block cell name unique within one process
-FAMILIES: dict[str, tuple] = {}  # family name -> (RowFamily, make_device(device, ring_gap), device, gaps_for(n)); filled by register_family
+FAMILIES: dict[
+    str, tuple
+] = {}  # family name -> (RowFamily, make_device(device, ring_gap), device, gaps_for(n)); filled by register_family
 
 
 def register_family(name: str, row_family: RowFamily, make_device, device: str, gaps_for) -> None:
@@ -119,15 +128,22 @@ def dual_block(
     bundle: bool = False,
     pitch: float = SLOT_PITCH,
     label_layer: str | None = "LABEL",
+    row_gap: float | None = None,
+    route_radius: float | None = None,
+    route_stub: float | None = None,
+    edge_taper: float | None = None,
 ) -> Block:
-    """A row of `n` devices of one family; labels are row, column and bus (for example 3Bii)."""
+    """A row of `n` devices of one family; labels are row, column and bus (for example 3Bii). `row_gap` (a bus gap shared by the row)
+    is given to the family's `make_device` as a third argument; `route_radius` and `route_stub` override the shared route settings."""
     fam, maker, device, gaps_for = FAMILIES[family]
     gaps = gaps_for(n)
-    devices = [maker(device, g) for g in gaps]
+    devices = [maker(device, g) if row_gap is None else maker(device, g, row_gap) for g in gaps]
     c, records, boxes = build_row(
         devices,
         fam,
-        None,
+        None
+        if route_radius is None and route_stub is None
+        else routes(pitch, route_radius, route_stub),
         None,
         name=f"block_{family}_{n}_{row}_{next(_IDS)}",
         label_of=lambda k, port, side: f"{row}{column(k)}{_bus(port)}",
@@ -135,6 +151,7 @@ def dual_block(
         bundle=bundle,
         pitch=pitch,
         label_layer=label_layer,
+        coupler_length=edge_taper,
     )
     lo, hi = c.dbbox().bottom, c.dbbox().top
     return Block(
@@ -149,6 +166,7 @@ def dual_block(
         max(r["length_um"] for r in records),
         {
             "ring_ring_um": gaps,
+            "row_gap_um": row_gap,
             "row": row,
             "boxes": _boxes(boxes),
             "crossings": [_crossings(d) for d in devices],
@@ -156,7 +174,9 @@ def dual_block(
     )
 
 
-SIMPLIFY = VALUES["simplify"]  # tolerance (um) of the simplified outlines used for the clearance tests between blocks; the clearances include it
+SIMPLIFY = VALUES[
+    "simplify"
+]  # tolerance (um) of the simplified outlines used for the clearance tests between blocks; the clearances include it
 
 
 def _regions(component: gf.Component) -> tuple[kdb.Region, kdb.Region]:
@@ -259,7 +279,8 @@ def stack(
             records.append(
                 {
                     **{k: v for k, v in r.items() if k not in ("route", "waypoints")},
-                    "slot_y_die": (r["slot_y"] if r["side"] == "left" else -r["slot_y"]) + b.detail["shift"],
+                    "slot_y_die": (r["slot_y"] if r["side"] == "left" else -r["slot_y"])
+                    + b.detail["shift"],
                     "block": b.detail["row"],
                     "family": b.family,
                 }
@@ -381,14 +402,26 @@ def _label_layer(variant: dict) -> str | None:
 def build_die(name: str, variant: dict, out_dir: Path, frame: Frame | None = None) -> dict:
     """Build, stack, read back and write one die; returns the report (placed devices per family, slots, heights, checks).
 
-    `variant["rows"]` lists the device rows bottom to top as (family, devices); `variant["pitch"]` is the facet pitch (default `SLOT_PITCH`) and `variant["routed"]`
+    `variant["rows"]` lists the device rows bottom to top as (family, devices) or (family, devices, row_gap);
+    `variant["route_radius"]`, `variant["route_stub"]` and `variant["edge_taper"]` (length of the facet coupler taper) override the shared settings; `variant["pitch"]` is the facet pitch (default `SLOT_PITCH`) and `variant["routed"]`
     selects the bundle routing (nearest device straight, every other route two bends). `frame` is added to the die and checked on the
     written file; without it the die has none. A die whose rows do not fit raises ValueError.
     """
     pitch = variant.get("pitch", SLOT_PITCH)
     duals = [
-        dual_block(family, n, str(i + 1), variant.get("routed", False), pitch, _label_layer(variant))
-        for i, (family, n) in enumerate(variant["rows"])
+        dual_block(
+            family,
+            spec[0],
+            str(i + 1),
+            variant.get("routed", False),
+            pitch,
+            _label_layer(variant),
+            row_gap=(spec[1:] or [None])[0],
+            route_radius=variant.get("route_radius"),
+            route_stub=variant.get("route_stub"),
+            edge_taper=variant.get("edge_taper"),
+        )
+        for i, (family, *spec) in enumerate(variant["rows"])
     ]
     die, records = stack(duals, name, pitch)
     parts = sum(b.count * FAMILIES[b.family][0].parts for b in duals)
@@ -403,7 +436,9 @@ def build_die(name: str, variant: dict, out_dir: Path, frame: Frame | None = Non
         frame=frame,
         tips=2 * slots,
     )
-    if not variant.get("label_records", True):  # no text records in the GDS: the labels are those of the facet records (printed pieces are counted below)
+    if not variant.get(
+        "label_records", True
+    ):  # no text records in the GDS: the labels are those of the facet records (printed pieces are counted below)
         check["labels"] = sorted(r["label"] for r in records)
     check["text_parts_expected"] = sum(printed_parts(r["label"], pitch) for r in records)
     placed: dict[str, int] = {}
@@ -462,6 +497,7 @@ def write_manifest(
                 _bus(r["port"]), 0
             )
             entry["ring_ring_um"] = gap
+            entry["row_gap_um"] = block.detail["row_gap_um"]
             entry["predicted_j_over_2pi_ghz"] = sweeps.predicted_j(table, gap)
         rows.append(entry)
     rows.sort(key=lambda e: (e["side"], e["y_um"]))

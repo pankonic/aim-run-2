@@ -14,7 +14,7 @@ from layout.zhu import create_zhu_device
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = sorted(p.stem for p in configs.CONFIGS.glob("*.toml"))
-DIE_KEYS = {"rows", "pitch", "routed", "label_records"}
+DIE_KEYS = {"rows", "pitch", "routed", "label_records", "route_radius", "route_stub", "edge_taper"}
 DIE_SHARED_KEYS = {
     "die_width",
     "die_height",
@@ -98,7 +98,7 @@ def test_extends_keeps_the_order_and_changes_only_what_is_listed(tmp_path, monke
 )
 def test_design_keys_are_arguments_of_the_factory_or_information(name, factory, names):
     known = set(inspect.signature(factory).parameters)
-    for design in ("design1", "design2"):
+    for design in [d for d in ("design1", "design2") if d in load(name)]:
         table = load(name)[design]
         assert set(defaults.arguments(table, names)) <= known, design
         assert {k for k in table if k not in names and k not in known} <= set(defaults.INFORMATION_KEYS)

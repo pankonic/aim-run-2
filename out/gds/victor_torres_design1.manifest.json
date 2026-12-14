@@ -7,9 +7,9 @@
    "bus": "i",
    "port": "o_L_i",
    "port_role": "",
-   "x_um": -588.16,
-   "y_um": -229.475,
-   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "x_um": -685.364,
+   "y_um": -226.664,
+   "device": "Device 1, main FSR 99.79 GHz",
    "family": "victor_torres",
    "variant": "design1",
    "bus_role": "common bus: couples the main and the auxiliary ring",
@@ -18,26 +18,28 @@
     "aux"
    ],
    "geometry_sha256": {
-    "wg": "7fe35adf99fb94f9e9f90df3bc097eda343a2383c888e8089744febae0583393",
-    "heater": "5a16e149bd761ca2db66d89bd34b7c6f33a92be5aa50203ba84cc45c71416bdf",
-    "via": "739b7b0cfb1775f80f81826b81b02f8f253123366373590352d57978027fd7f7",
-    "line": "9345734ee616005d35f936357b8428c180f04d5c0506060113e442e47c95df16",
-    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "wg": "af467699ea1c2e742e9b9cc3d1c0a172d726dae34f5fb2fc94a87813bd4eb62e",
+    "heater": "ae6d2927ec758def74f038c6a0681613d40ccd9902a2c7a6298694344fc22a96",
+    "via": "66e949590ed23e441a7dc9c02bed9df1ece7d8f599c4322a98856aa60753afa6",
+    "line": "990da9fcd77bd662250155e63c2e439ee5004ccdb5a72dd37b3ea1fb70d18423",
+    "opening": "819de45ae55d4674729e93d8acc753396df0d68d5661770d33f5b6da98945249",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
-     "name": "Device 1, main FSR about 100 GHz (owner target regime)",
-     "main_ring_radius": 227.26,
-     "aux_ring_radius": 23.36,
-     "main_ring_width": 1.8,
-     "aux_ring_width": 1.8,
+     "name": "Device 1, main FSR 99.79 GHz",
+     "main_ring_radius": 224.664,
+     "aux_ring_radius": 23.118,
+     "main_ring_width": 1.4,
+     "aux_ring_width": 1.4,
      "main_ring_to_aux_ring_gap": 0.45,
-     "main_ring_to_main_bus_gap": 0.415,
-     "aux_ring_to_main_bus_gap": 0.825,
-     "bus_width": 1.8,
+     "main_ring_to_main_bus_gap": 0.6,
+     "aux_ring_to_main_bus_gap": 0.8,
+     "bus_width": 1.4,
+     "aux_wrap_angle": 10.0,
+     "aux_bend_radius": 60.0,
      "second_bus": true,
-     "main_ring_to_second_bus_gap": 0.415,
+     "main_ring_to_second_bus_gap": 0.6,
      "second_bus_width": null,
      "heater_main": true,
      "heater_aux": true,
@@ -59,16 +61,17 @@
       0.5
      ],
      "predicted_j_over_2pi_ghz": [
-      1.8498453989455446,
-      1.642,
-      1.4576515358617095,
-      1.294
+      3.291019294990536,
+      2.932,
+      2.613164365285889,
+      2.329
      ],
      "published_measured_shift_ghz": 0.735
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -85,7 +88,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,
@@ -104,9 +107,9 @@
    "bus": "i",
    "port": "o_R_i",
    "port_role": "",
-   "x_um": 588.16,
-   "y_um": -229.475,
-   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "x_um": 685.364,
+   "y_um": -226.664,
+   "device": "Device 1, main FSR 99.79 GHz",
    "family": "victor_torres",
    "variant": "design1",
    "bus_role": "common bus: couples the main and the auxiliary ring",
@@ -115,26 +118,28 @@
     "aux"
    ],
    "geometry_sha256": {
-    "wg": "7fe35adf99fb94f9e9f90df3bc097eda343a2383c888e8089744febae0583393",
-    "heater": "5a16e149bd761ca2db66d89bd34b7c6f33a92be5aa50203ba84cc45c71416bdf",
-    "via": "739b7b0cfb1775f80f81826b81b02f8f253123366373590352d57978027fd7f7",
-    "line": "9345734ee616005d35f936357b8428c180f04d5c0506060113e442e47c95df16",
-    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "wg": "af467699ea1c2e742e9b9cc3d1c0a172d726dae34f5fb2fc94a87813bd4eb62e",
+    "heater": "ae6d2927ec758def74f038c6a0681613d40ccd9902a2c7a6298694344fc22a96",
+    "via": "66e949590ed23e441a7dc9c02bed9df1ece7d8f599c4322a98856aa60753afa6",
+    "line": "990da9fcd77bd662250155e63c2e439ee5004ccdb5a72dd37b3ea1fb70d18423",
+    "opening": "819de45ae55d4674729e93d8acc753396df0d68d5661770d33f5b6da98945249",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
-     "name": "Device 1, main FSR about 100 GHz (owner target regime)",
-     "main_ring_radius": 227.26,
-     "aux_ring_radius": 23.36,
-     "main_ring_width": 1.8,
-     "aux_ring_width": 1.8,
+     "name": "Device 1, main FSR 99.79 GHz",
+     "main_ring_radius": 224.664,
+     "aux_ring_radius": 23.118,
+     "main_ring_width": 1.4,
+     "aux_ring_width": 1.4,
      "main_ring_to_aux_ring_gap": 0.45,
-     "main_ring_to_main_bus_gap": 0.415,
-     "aux_ring_to_main_bus_gap": 0.825,
-     "bus_width": 1.8,
+     "main_ring_to_main_bus_gap": 0.6,
+     "aux_ring_to_main_bus_gap": 0.8,
+     "bus_width": 1.4,
+     "aux_wrap_angle": 10.0,
+     "aux_bend_radius": 60.0,
      "second_bus": true,
-     "main_ring_to_second_bus_gap": 0.415,
+     "main_ring_to_second_bus_gap": 0.6,
      "second_bus_width": null,
      "heater_main": true,
      "heater_aux": true,
@@ -156,16 +161,17 @@
       0.5
      ],
      "predicted_j_over_2pi_ghz": [
-      1.8498453989455446,
-      1.642,
-      1.4576515358617095,
-      1.294
+      3.291019294990536,
+      2.932,
+      2.613164365285889,
+      2.329
      ],
      "published_measured_shift_ghz": 0.735
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -182,7 +188,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,
@@ -201,9 +207,9 @@
    "bus": "ii",
    "port": "o_L_ii",
    "port_role": "",
-   "x_um": -588.16,
-   "y_um": 229.475,
-   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "x_um": -685.364,
+   "y_um": 226.664,
+   "device": "Device 1, main FSR 99.79 GHz",
    "family": "victor_torres",
    "variant": "design1",
    "bus_role": "second bus: couples the main ring only",
@@ -211,26 +217,28 @@
     "main"
    ],
    "geometry_sha256": {
-    "wg": "7fe35adf99fb94f9e9f90df3bc097eda343a2383c888e8089744febae0583393",
-    "heater": "5a16e149bd761ca2db66d89bd34b7c6f33a92be5aa50203ba84cc45c71416bdf",
-    "via": "739b7b0cfb1775f80f81826b81b02f8f253123366373590352d57978027fd7f7",
-    "line": "9345734ee616005d35f936357b8428c180f04d5c0506060113e442e47c95df16",
-    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "wg": "af467699ea1c2e742e9b9cc3d1c0a172d726dae34f5fb2fc94a87813bd4eb62e",
+    "heater": "ae6d2927ec758def74f038c6a0681613d40ccd9902a2c7a6298694344fc22a96",
+    "via": "66e949590ed23e441a7dc9c02bed9df1ece7d8f599c4322a98856aa60753afa6",
+    "line": "990da9fcd77bd662250155e63c2e439ee5004ccdb5a72dd37b3ea1fb70d18423",
+    "opening": "819de45ae55d4674729e93d8acc753396df0d68d5661770d33f5b6da98945249",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
-     "name": "Device 1, main FSR about 100 GHz (owner target regime)",
-     "main_ring_radius": 227.26,
-     "aux_ring_radius": 23.36,
-     "main_ring_width": 1.8,
-     "aux_ring_width": 1.8,
+     "name": "Device 1, main FSR 99.79 GHz",
+     "main_ring_radius": 224.664,
+     "aux_ring_radius": 23.118,
+     "main_ring_width": 1.4,
+     "aux_ring_width": 1.4,
      "main_ring_to_aux_ring_gap": 0.45,
-     "main_ring_to_main_bus_gap": 0.415,
-     "aux_ring_to_main_bus_gap": 0.825,
-     "bus_width": 1.8,
+     "main_ring_to_main_bus_gap": 0.6,
+     "aux_ring_to_main_bus_gap": 0.8,
+     "bus_width": 1.4,
+     "aux_wrap_angle": 10.0,
+     "aux_bend_radius": 60.0,
      "second_bus": true,
-     "main_ring_to_second_bus_gap": 0.415,
+     "main_ring_to_second_bus_gap": 0.6,
      "second_bus_width": null,
      "heater_main": true,
      "heater_aux": true,
@@ -252,16 +260,17 @@
       0.5
      ],
      "predicted_j_over_2pi_ghz": [
-      1.8498453989455446,
-      1.642,
-      1.4576515358617095,
-      1.294
+      3.291019294990536,
+      2.932,
+      2.613164365285889,
+      2.329
      ],
      "published_measured_shift_ghz": 0.735
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -278,7 +287,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,
@@ -297,9 +306,9 @@
    "bus": "ii",
    "port": "o_R_ii",
    "port_role": "",
-   "x_um": 588.16,
-   "y_um": 229.475,
-   "device": "Device 1, main FSR about 100 GHz (owner target regime)",
+   "x_um": 685.364,
+   "y_um": 226.664,
+   "device": "Device 1, main FSR 99.79 GHz",
    "family": "victor_torres",
    "variant": "design1",
    "bus_role": "second bus: couples the main ring only",
@@ -307,26 +316,28 @@
     "main"
    ],
    "geometry_sha256": {
-    "wg": "7fe35adf99fb94f9e9f90df3bc097eda343a2383c888e8089744febae0583393",
-    "heater": "5a16e149bd761ca2db66d89bd34b7c6f33a92be5aa50203ba84cc45c71416bdf",
-    "via": "739b7b0cfb1775f80f81826b81b02f8f253123366373590352d57978027fd7f7",
-    "line": "9345734ee616005d35f936357b8428c180f04d5c0506060113e442e47c95df16",
-    "opening": "2ae6a732ee531cab72ed11078e38fb2f00af8aed4d2ecc5f3d03dda17fa6a7f1",
+    "wg": "af467699ea1c2e742e9b9cc3d1c0a172d726dae34f5fb2fc94a87813bd4eb62e",
+    "heater": "ae6d2927ec758def74f038c6a0681613d40ccd9902a2c7a6298694344fc22a96",
+    "via": "66e949590ed23e441a7dc9c02bed9df1ece7d8f599c4322a98856aa60753afa6",
+    "line": "990da9fcd77bd662250155e63c2e439ee5004ccdb5a72dd37b3ea1fb70d18423",
+    "opening": "819de45ae55d4674729e93d8acc753396df0d68d5661770d33f5b6da98945249",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
-     "name": "Device 1, main FSR about 100 GHz (owner target regime)",
-     "main_ring_radius": 227.26,
-     "aux_ring_radius": 23.36,
-     "main_ring_width": 1.8,
-     "aux_ring_width": 1.8,
+     "name": "Device 1, main FSR 99.79 GHz",
+     "main_ring_radius": 224.664,
+     "aux_ring_radius": 23.118,
+     "main_ring_width": 1.4,
+     "aux_ring_width": 1.4,
      "main_ring_to_aux_ring_gap": 0.45,
-     "main_ring_to_main_bus_gap": 0.415,
-     "aux_ring_to_main_bus_gap": 0.825,
-     "bus_width": 1.8,
+     "main_ring_to_main_bus_gap": 0.6,
+     "aux_ring_to_main_bus_gap": 0.8,
+     "bus_width": 1.4,
+     "aux_wrap_angle": 10.0,
+     "aux_bend_radius": 60.0,
      "second_bus": true,
-     "main_ring_to_second_bus_gap": 0.415,
+     "main_ring_to_second_bus_gap": 0.6,
      "second_bus_width": null,
      "heater_main": true,
      "heater_aux": true,
@@ -348,16 +359,17 @@
       0.5
      ],
      "predicted_j_over_2pi_ghz": [
-      1.8498453989455446,
-      1.642,
-      1.4576515358617095,
-      1.294
+      3.291019294990536,
+      2.932,
+      2.613164365285889,
+      2.329
      ],
      "published_measured_shift_ghz": 0.735
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -374,7 +386,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,

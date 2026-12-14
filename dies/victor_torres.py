@@ -1,6 +1,6 @@
 """Helgason / Torres-Company devices (Device 1 and Device 2, two buses each) with the real PDK.
 
-Run: `uv run python dies/victor_torres.py`. Writes out/gds/victor_torres_design1.gds and _design2.gds (two buses each) and the die VICTOR_TORRES.gds.
+Run: `uv run python dies/victor_torres.py`. Writes out/gds/victor_torres_design1.gds (two buses) and the die VICTOR_TORRES.gds.
 The values are in configs/victor_torres.toml (each with its source as a comment); `parameters(device)` returns the keyword arguments for
 the factory.
 """
@@ -19,7 +19,7 @@ from layout.victor_torres import create_victor_torres_device
 OUT = Path(__file__).resolve().parents[1] / "out" / "gds"
 _CONFIG = load("victor_torres")
 BUS = _CONFIG["bus"]
-DEVICES = {k: _CONFIG[k] for k in ("design1", "design2")}
+DEVICES = {"design1": _CONFIG["design1"]}
 SWEEP_REFERENCE = _CONFIG["sweep"]["reference"]
 SWEEP_STEP = _CONFIG["sweep"]["step"]
 SWEEP_COUNT = _CONFIG["sweep"]["count"]
@@ -30,15 +30,20 @@ def ring_ring_sweep(device: str) -> dict:
     points = sweeps.around(SWEEP_REFERENCE, SWEEP_STEP, SWEEP_COUNT)
     return {
         "spacing_um": points,  # generated: published reference in the middle, points below the smallest allowed gap dropped
-        "predicted_j_over_2pi_ghz": [sweeps.predicted_j(f"torres_{device}", g) for g in points],  # simulated: interpolated FEM table
+        "predicted_j_over_2pi_ghz": [
+            sweeps.predicted_j(f"torres_{device}", g) for g in points
+        ],  # simulated: interpolated FEM table
         "published_measured_shift_ghz": DEVICES[device]["published_shift_ghz"],
     }
 
 
 def parameters(device: str) -> dict:
-    """Keyword arguments of `create_victor_torres_device` for one device key (design1, design2)."""
+    """Keyword arguments of `create_victor_torres_device` for one device key (design1)."""
     table = DEVICES[device]
-    return {**defaults.arguments(table, defaults.TORRES_NAMES), **settings(BUS)}
+    return {
+        **defaults.arguments(table, defaults.TORRES_NAMES),
+        **settings(BUS, _CONFIG["die"].get("edge_taper")),
+    }
 
 
 def build(device: str):
@@ -46,10 +51,12 @@ def build(device: str):
     return create_victor_torres_device(**parameters(device))
 
 
-def make_device(device: str, ring_gap: float):
-    """A device body for a die row: no facet couplers, the ring-ring gap given."""
+def make_device(device: str, ring_gap: float, row_gap: float | None = None):
+    """A device body for a die row: no facet couplers, the ring-ring gap given; `row_gap` is the main-bus gap of the row (bus ii follows)."""
     kw = parameters(device)
     kw.update({"couplers": False, "gap_ring_ring": ring_gap})
+    if row_gap is not None:
+        kw.update({"gap_main_bus": row_gap, "gap_second_bus": row_gap})
     return create_victor_torres_device(**kw)
 
 
@@ -67,7 +74,9 @@ DIE = _CONFIG["die"]  # VICTOR_TORRES.gds: die with the Torres rows (never expor
 for _device in DEVICES:  # the families and coupling tables the rows of this die use
     die.register_family(f"torres_{_device}", TORRES_DUAL, make_device, _device, gaps_for)
     sweeps.register_coupling(
-        f"torres_{_device}", _CONFIG["coupling"][_device]["spacing_um"], _CONFIG["coupling"][_device]["j_over_2pi_ghz"]
+        f"torres_{_device}",
+        _CONFIG["coupling"][_device]["spacing_um"],
+        _CONFIG["coupling"][_device]["j_over_2pi_ghz"],
     )
 
 

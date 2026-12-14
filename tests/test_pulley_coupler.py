@@ -138,3 +138,25 @@ def test_together_with_the_ring_the_gap_holds(tmp_path):
 def test_validation(kw):
     with pytest.raises(ValueError):
         _build(layer=WGL, **kw)
+
+
+def test_a_narrow_wrap_widens_to_the_access_width_over_the_taper_length(tmp_path):
+    access, taper = 1.5, 40.0  # test value
+    c = _build(layer=WGL, access_width=access, taper_length=taper)
+    assert c.ports["o1"].width == pytest.approx(access) and c.ports["o2"].width == pytest.approx(access)
+    assert c.info["access_width"] == access and c.info["taper_length"] == taper
+    _, region = _polygons(c, tmp_path, "tapered")
+    poly = next(iter(region.merged().each()))
+    assert poly.holes() == 0
+    xs = sorted({round(pt.x / PER_UM, 1) for pt in poly.each_point_hull()})
+    left = -TAIL["wg_length"]
+    ys_at = lambda x: [pt.y / PER_UM for pt in poly.each_point_hull() if abs(pt.x / PER_UM - x) < 0.05]
+    width_at = lambda x: max(ys_at(x)) - min(ys_at(x))
+    assert width_at(left) == pytest.approx(access, abs=0.01)
+    assert width_at(left + taper) == pytest.approx(BUS_WIDTH, abs=0.01)  # tapered over exactly the taper length
+    assert xs[0] == pytest.approx(left, abs=0.1)
+
+
+def test_the_taper_needs_room_in_the_tail():
+    with pytest.raises(ValueError, match="taper"):
+        _build(layer=WGL, access_width=1.5, taper_length=500.0)  # test value

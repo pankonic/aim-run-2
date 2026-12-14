@@ -8,6 +8,7 @@ from itertools import pairwise
 import gdsfactory as gf
 import pytest
 
+from layout import defaults
 from layout.routing import (
     RouteSettings,
     RowDevice,
@@ -195,7 +196,7 @@ def test_lane_pitch_follows_the_active_constraints():
     from layout.constraints import get_constraints
 
     pitch = lane_pitch()
-    needed = (1.8 + get_constraints().wg_rec_space) * 2**0.5  # test value: the widest bus
+    needed = (defaults.EDGE_COUPLER["bus_width"] + get_constraints().wg_rec_space) * 2**0.5  # the widest bus a lane carries
     slack = 1e-9  # test value
     grid = 0.5  # test value: the route grid
     assert pitch >= needed - slack and pitch - needed < grid + slack

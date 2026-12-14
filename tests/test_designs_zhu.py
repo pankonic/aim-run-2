@@ -37,10 +37,15 @@ def zhu_script():
 @pytest.mark.parametrize("device", ["design1", "design2"])
 def test_every_factory_argument_is_written_out(device):
     mod = load()
-    given = set(mod.parameters(device)) | {"placeholders"}  # placeholders: test values, none in a design
+    given = set(mod.parameters(device)) | {
+        "placeholders",  # test values, none in a design
+        "pulley_taper_length",  # the shared taper default
+    }
     assert given == set(inspect.signature(create_zhu_device).parameters)
     for table, cls in ((mod.BUS, BusSettings),):
-        assert set(table) == {f.name for f in dataclasses.fields(cls)}
+        assert set(table) | {"end_width"} == {
+            f.name for f in dataclasses.fields(cls)
+        }  # end_width: the coupler access width
 
 
 def test_shared_settings_tables_cover_every_field():
@@ -54,21 +59,26 @@ def test_shared_settings_tables_cover_every_field():
         assert set(table) == {f.name for f in dataclasses.fields(cls)}
 
 
-def test_published_widths_and_simulated_radii():
-    dev2, dev3 = (defaults.arguments(load().DEVICES[d], defaults.ZHU_NAMES) for d in ("design1", "design2"))
-    assert (dev2["nr_width"], dev2["rc_width"]) == (1.8, 1.5)  # published: Z p3
-    assert (dev3["nr_width"], dev3["rc_width"]) == (
-        3.4,
-        1.8,
-    )  # published: Z p4, Methods p8
-    assert (dev2["nr_radius"], dev2["rc_radius"]) == (
-        225.726,
-        247.664,
-    )  # simulated: FEM ring solver, 750 nm film
-    assert (dev3["nr_radius"], dev3["rc_radius"]) == (
-        227.936,
-        250.812,
-    )  # simulated: FEM ring solver, 750 nm film
+def test_widths_and_radii_of_the_two_designs():
+    d1, d2 = (
+        defaults.arguments(load().DEVICES[d], defaults.ZHU_NAMES) for d in ("design1", "design2")
+    )
+    assert (d1["nr_width"], d1["rc_width"]) == (1.4, 1.4)  # owner
+    assert (d2["nr_width"], d2["rc_width"]) == (3.4, 1.8)  # published: Z p4, Methods p8
+    assert (d1["nr_radius"], d1["rc_radius"]) == (
+        231.405,
+        255.099,
+    )  # simulated: FSR 96.9 / 87.9 GHz
+    assert (d2["nr_radius"], d2["rc_radius"]) == (
+        230.229,
+        253.345,
+    )  # simulated: NR 99.0 GHz, RC 89.1 GHz
+    assert (
+        d1["nr_pulley_width"] < d1["nr_bus_width"] and d1["rc_pulley_width"] < d1["rc_bus_width"]
+    )  # design 1: narrower in the wrap
+    assert (
+        d2["nr_pulley_width"] != d2["nr_bus_width"] and d2["rc_pulley_width"] != d2["rc_bus_width"]
+    )  # design 2: phase-matched width
 
 
 def test_design1_equals_the_factory_defaults_except_where_noted():

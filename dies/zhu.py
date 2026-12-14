@@ -19,16 +19,19 @@ OUT = Path(__file__).resolve().parent.parent / "out" / "gds"
 _CONFIG = load("zhu")
 BUS = _CONFIG["bus"]
 DEVICES = {k: _CONFIG[k] for k in ("design1", "design2")}
+SWEEP_CENTRES = {d: _CONFIG["sweep"][f"centre_{d}"] for d in DEVICES}
 SWEEP_STEPS = {d: _CONFIG["sweep"][f"step_{d}"] for d in DEVICES}
 SWEEP_COUNT = _CONFIG["sweep"]["count"]
 
 
 def ring_ring_sweep(device: str) -> dict:
     """The ring-ring sweep of the row of `device` and the predicted J/2pi at each point (generated at run time)."""
-    points = sweeps.from_floor(SWEEP_STEPS[device], SWEEP_COUNT)
+    points = gaps_for(SWEEP_COUNT, device)
     return {
-        "spacing_um": points,  # generated: smallest allowed gap of the active PDK, then steps of the row
-        "predicted_j_over_2pi_ghz": [sweeps.predicted_j(f"zhu_{device}", g) for g in points],  # simulated: interpolated FEM table
+        "spacing_um": points,  # generated: centred on the published splitting, shifted up by whole steps above the smallest allowed gap
+        "predicted_j_over_2pi_ghz": [
+            sweeps.predicted_j(f"zhu_{device}", g) for g in points
+        ],  # simulated: interpolated FEM table
         "published_g_over_2pi_ghz": DEVICES[device]["published_g_ghz"],
     }
 
@@ -36,7 +39,10 @@ def ring_ring_sweep(device: str) -> dict:
 def parameters(device: str) -> dict:
     """Keyword arguments of `create_zhu_device` for one device ."""
     table = DEVICES[device]
-    return {**defaults.arguments(table, defaults.ZHU_NAMES), **settings(BUS)}
+    return {
+        **defaults.arguments(table, defaults.ZHU_NAMES),
+        **settings(BUS, _CONFIG["die"].get("edge_taper")),
+    }
 
 
 def build(device: str):
@@ -44,16 +50,19 @@ def build(device: str):
     return create_zhu_device(**parameters(device))
 
 
-def make_device(device: str, ring_gap: float):
-    """A device body for a die row: no facet couplers, the ring-ring gap given."""
+def make_device(device: str, ring_gap: float, row_gap: float | None = None):
+    """A device body for a die row: no facet couplers, the ring-ring gap given; `row_gap` is the NR-to-bus gap of the row."""
     kw = parameters(device)
     kw.update({"couplers": False, "gap_rc_nr": ring_gap})
+    if row_gap is not None:
+        kw["nr_bus_gap"] = row_gap
     return create_zhu_device(**kw)
 
 
 def gaps_for(n: int, device: str = "design1") -> list[float]:
-    """The ring-ring gaps of a row of `n` devices: from the smallest allowed gap in steps of the row."""
-    return sweeps.from_floor(SWEEP_STEPS[device], n)
+    """The ring-ring gaps of a row of `n` devices: around the published splitting, shifted up by whole steps where it would go below
+    the smallest allowed gap."""
+    return sweeps.window(SWEEP_CENTRES[device], SWEEP_STEPS[device], n)
 
 
 def build_design1():
@@ -67,9 +76,13 @@ def build_design2():
 DIE = _CONFIG["die"]  # ZHU.gds: die with the Zhu rows (never exported)
 
 for _device in DEVICES:  # the families and coupling tables the rows of this die use
-    die.register_family(f"zhu_{_device}", ZHU_DUAL, make_device, _device, lambda n, d=_device: gaps_for(n, d))
+    die.register_family(
+        f"zhu_{_device}", ZHU_DUAL, make_device, _device, lambda n, d=_device: gaps_for(n, d)
+    )
     sweeps.register_coupling(
-        f"zhu_{_device}", _CONFIG["coupling"][_device]["spacing_um"], _CONFIG["coupling"][_device]["j_over_2pi_ghz"]
+        f"zhu_{_device}",
+        _CONFIG["coupling"][_device]["spacing_um"],
+        _CONFIG["coupling"][_device]["j_over_2pi_ghz"],
     )
 
 

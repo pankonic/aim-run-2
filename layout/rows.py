@@ -31,7 +31,9 @@ from layout.routing import (
 VALUES = load("defaults")["die"]
 DIE_WIDTH = VALUES["die_width"]
 DIE_HEIGHT = VALUES["die_height"]
-SLOT_PITCH = VALUES["slot_pitch"]  # facet pitch of a standard fiber array (um); a die variant may set its own pitch
+SLOT_PITCH = VALUES[
+    "slot_pitch"
+]  # facet pitch of a standard fiber array (um); a die variant may set its own pitch
 ROUTE_GRID = VALUES["route_grid"]  # grid to which the lane pitch is rounded up (um)
 LANE_BUS_WIDTH = defaults.EDGE_COUPLER["bus_width"]  # assumed value: widest bus a lane carries (um)
 DIAGONAL = math.sqrt(2)  # neighbouring routes at a corner are offset along the diagonal
@@ -44,12 +46,15 @@ def lane_pitch() -> float:
     return math.ceil(needed / ROUTE_GRID) * ROUTE_GRID
 
 
-def routes(slot_pitch: float = SLOT_PITCH) -> RouteSettings:
-    """The route settings of a die with facet pitch `slot_pitch` (the active PDK must be set: the lane pitch follows from its constraints)."""
+def routes(
+    slot_pitch: float = SLOT_PITCH, radius: float | None = None, stub: float | None = None
+) -> RouteSettings:
+    """The route settings of a die with facet pitch `slot_pitch` (the active PDK must be set: the lane pitch follows from its constraints).
+    `radius` and `stub` (bend radius and straight stub of a route) default to the shared values of the die configuration."""
     pitch = lane_pitch()
     return RouteSettings(
-        radius=VALUES["route_radius"],
-        stub=VALUES["route_stub"],
+        radius=VALUES["route_radius"] if radius is None else radius,
+        stub=VALUES["route_stub"] if stub is None else stub,
         clearance=VALUES["route_clearance"],
         lane_pitch=pitch,
         column_pitch=pitch,
@@ -59,8 +64,12 @@ def routes(slot_pitch: float = SLOT_PITCH) -> RouteSettings:
     )
 
 
-LABEL_CLEAR = VALUES["label_clear"]  # free distance between the printed label text and the next coupler axis (um)
-ONE_BUS_LEGS = 3  # column pitches between the vertical legs in the gap next to a one-bus device (structural)
+LABEL_CLEAR = VALUES[
+    "label_clear"
+]  # free distance between the printed label text and the next coupler axis (um)
+ONE_BUS_LEGS = (
+    3  # column pitches between the vertical legs in the gap next to a one-bus device (structural)
+)
 TEXT_ROWS = 5  # printed characters are five pixels high
 
 
@@ -130,6 +139,7 @@ def build_row(
     bundle: bool = False,
     pitch: float = SLOT_PITCH,
     label_layer: str | None = "LABEL",
+    coupler_length: float | None = None,
 ):
     """Place `devices` (bodies without facet couplers, left to right) centred on the die, route them, return (component, records, row devices).
 
@@ -173,7 +183,7 @@ def build_row(
         f"o_L_{family.lowest}",
         f"o_R_{family.top if family.top else family.bottom}",
     )
-    tip = _coupler_tip()
+    tip = _coupler_tip(coupler_length)
     mirrored = mirror_devices(row_devices, DIE_WIDTH)
     ltop = f"o_L_{family.top}" if family.top else None
     lbottom = f"o_L_{family.bottom}" if family.bottom else None
@@ -215,6 +225,7 @@ def build_row(
                 label=label,
                 label_layer=label_layer if label else None,
                 **style,
+                **({} if coupler_length is None else {"length": coupler_length}),
             )
             ref = c << ec
             y = r["slot_y"] if side == "left" else -r["slot_y"]
@@ -233,9 +244,10 @@ def build_row(
     return c, records, row_devices
 
 
-def _coupler_tip() -> float:
-    """Distance of the bus end of the facet coupler from the facet edge (read from the cell, um)."""
-    return float(edge_coupler("WG", side="left").ports["o1"].dcenter[0])
+def _coupler_tip(length: float | None = None) -> float:
+    """Distance of the bus end of the facet coupler from the facet edge (read from the cell, um); `length`: taper length (None: default)."""
+    kwargs = {} if length is None else {"length": length}
+    return float(edge_coupler("WG", side="left", **kwargs).ports["o1"].dcenter[0])
 
 
 def check_row(c: gf.Component, n: int, family: RowFamily, path: str) -> dict:

@@ -93,6 +93,9 @@ def _zhu_draw(
     rc_bus_coupling: str,
     rc_bus_ii_clearance: float,
     bend_radius: float,
+    nr_pulley_width: float | None,
+    rc_pulley_width: float | None,
+    taper_length: float,
     heater_rc: bool,
     heater_nr: bool,
     bus: BusSettings,
@@ -120,14 +123,18 @@ def _zhu_draw(
     nr = create_resonator(
         kind="ring", radius=nr_radius, width=nr_width, straight_length=0.0, layer=wg
     )
+    nr_pulley = nr_bus_width if nr_pulley_width is None else nr_pulley_width
+    rc_pulley = rc_bus_width if rc_pulley_width is None else rc_pulley_width
     pulley_nr = pulley_coupler(
-        nr_radius, nr_width, nr_bus_width, nr_bus_gap, nr_wrap_angle, nr_outer, bend_radius, wg
-    )
+        nr_radius, nr_width, nr_pulley, nr_bus_gap, nr_wrap_angle, nr_outer, bend_radius, wg,
+        access_width=nr_bus_width if nr_pulley != nr_bus_width else None, taper_length=taper_length,
+    )  # fmt: skip
     pulley_rc = None
     if rc_bus_coupling == "pulley":
         pulley_rc = pulley_coupler(
-            rc_radius, rc_width, rc_bus_width, rc_bus_gap, rc_wrap_angle, rc_outer, bend_radius, wg
-        )
+            rc_radius, rc_width, rc_pulley, rc_bus_gap, rc_wrap_angle, rc_outer, bend_radius, wg,
+            access_width=rc_bus_width if rc_pulley != rc_bus_width else None, taper_length=taper_length,
+        )  # fmt: skip
         rc_reach = float(pulley_rc.ports["o1"].dcenter[1])  # bus i above the RC centre
     else:
         rc_reach = rc_outer + rc_bus_gap + rc_bus_width / 2
@@ -153,17 +160,59 @@ def _zhu_draw(
     pn.dmove((0, nr_cy))
     x_start = -nr_outer - bus.overhang
     x_end = rc_cx + rc_outer + bus.overhang
-    straight_bus(c, x_start, float(pn.ports["o1"].dcenter[0]), 0.0, nr_bus_width, wg)
-    straight_bus(c, float(pn.ports["o2"].dcenter[0]), x_end, 0.0, nr_bus_width, wg)
+    taper = bus.end_taper or 0.0
+    end_i, end_ii = (
+        bus.end_width or rc_bus_width,
+        bus.end_width or nr_bus_width,
+    )  # width at the facet ends
+    ends_i = {"end_left": end_i, "end_right": end_i, "taper": taper}
+    straight_bus(
+        c,
+        x_start,
+        float(pn.ports["o1"].dcenter[0]),
+        0.0,
+        nr_bus_width,
+        wg,
+        end_left=end_ii,
+        taper=taper,
+    )
+    straight_bus(
+        c,
+        float(pn.ports["o2"].dcenter[0]),
+        x_end,
+        0.0,
+        nr_bus_width,
+        wg,
+        end_right=end_ii,
+        taper=taper,
+    )
     if pulley_rc is None:
-        straight_bus(c, x_start, x_end, y_i, rc_bus_width, wg)
+        straight_bus(c, x_start, x_end, y_i, rc_bus_width, wg, **ends_i)
     else:
         pr = c << pulley_rc
         pr.dmove((rc_cx, rc_cy))
-        straight_bus(c, x_start, float(pr.ports["o1"].dcenter[0]), y_i, rc_bus_width, wg)
-        straight_bus(c, float(pr.ports["o2"].dcenter[0]), x_end, y_i, rc_bus_width, wg)
+        straight_bus(
+            c,
+            x_start,
+            float(pr.ports["o1"].dcenter[0]),
+            y_i,
+            rc_bus_width,
+            wg,
+            end_left=end_i,
+            taper=taper,
+        )
+        straight_bus(
+            c,
+            float(pr.ports["o2"].dcenter[0]),
+            x_end,
+            y_i,
+            rc_bus_width,
+            wg,
+            end_right=end_i,
+            taper=taper,
+        )
     ends = []
-    for bname, y, bw in (("i", y_i, rc_bus_width), ("ii", 0.0, nr_bus_width)):
+    for bname, y, bw in (("i", y_i, end_i), ("ii", 0.0, end_ii)):
         ends += [(bname, "left", x_start, y, bw), (bname, "right", x_end, y, bw)]
 
     # place the heaters and their leads: bus i couples the RC, bus ii the NR; leads leave each ring away from its own bus
@@ -224,6 +273,7 @@ def _zhu_draw(
     info["rc_bus_width"], info["nr_bus_width"] = rc_bus_width, nr_bus_width
     info["rc_bus_coupling"] = rc_bus_coupling
     info["nr_wrap_angle"] = nr_wrap_angle
+    info["nr_pulley_width"], info["rc_pulley_width"] = nr_pulley, rc_pulley
     if rc_bus_coupling == "pulley":
         info["rc_wrap_angle"] = rc_wrap_angle
     info["nr_centreline_length"] = nr.info["centreline_length"]
@@ -262,6 +312,9 @@ def create_zhu_device(
     coupler: CouplerSettings = DEFAULT_COUPLER,
     crossing: CrossingSettings = DEFAULT_CROSSING,
     rc_wrap_angle: float | None = defaults.ZHU_DEV2["rc_wrap_angle"],
+    nr_pulley_width: float | None = None,
+    rc_pulley_width: float | None = None,
+    pulley_taper_length: float = defaults.PULLEY_COUPLER["taper_length"],
     name: str = "",
     rc_bus_coupling: str = defaults.ZHU_DEV2["rc_bus_coupling"],
     heater_rc: bool = True,
@@ -278,7 +331,8 @@ def create_zhu_device(
 
     Every gap is edge to edge and has no default; `bus`, `heater`, `coupler` and `crossing` group the settings. The RC-bus coupler
     is a pulley (default, `rc_wrap_angle`) or a point coupler; the NR-bus coupler is always a pulley with Euler transitions of
-    `bend_radius`. Bus i (top, pump, Through) is `i`, bus ii (bottom, drop) is `ii`; both buses are straight away from the pulleys, so
+    `bend_radius`. A pulley bus keeps `nr_bus_width` / `rc_bus_width` outside its wrap and takes `nr_pulley_width` / `rc_pulley_width`
+    (None: the same) inside it, with a linear taper of `pulley_taper_length` at each end. Bus i (top, pump, Through) is `i`, bus ii (bottom, drop) is `ii`; both buses are straight away from the pulleys, so
     bus i follows the RC at `rc_bus_gap`; the RC height follows from `rc_bus_ii_clearance` (edge to edge, RC to bus ii), its distance to the NR from
     `gap_rc_nr` (None: the smallest allowed gap of the active PDK; dx = +sqrt(d^2 - dy^2); `rc_nr_theta_deg` in the metadata). Facet ports are not on a slot grid. Optical ports: o_L_i, o_R_i,
     o_L_ii, o_R_ii (facet tips with `couplers=True`, bus ends otherwise); heater pads e_rc_1, e_rc_2, e_nr_1, e_nr_2.
@@ -295,7 +349,7 @@ def create_zhu_device(
         {} if rc_wrap_angle is None else {"rc_wrap_angle": rc_wrap_angle}
     )
     _check_zhu_arguments(
-        rules, rc_bus_coupling, (nr_radius, rc_radius), (nr_width, rc_width, rc_bus_width, nr_bus_width),
+        rules, rc_bus_coupling, (nr_radius, rc_radius), (nr_width, rc_width, rc_bus_width, nr_bus_width, *(w for w in (nr_pulley_width, rc_pulley_width) if w is not None)),
         (gap_rc_nr, rc_bus_gap, nr_bus_gap), wraps, {"rc_bus_ii_clearance": rc_bus_ii_clearance, "bend_radius": bend_radius}, bus,
         (heater_lead_direction_rc, heater_lead_direction_nr), heater_offsets,
     )  # fmt: skip
@@ -303,6 +357,7 @@ def create_zhu_device(
         gf.Component(),
         name, nr_radius, rc_radius, nr_width, rc_width, gap_rc_nr, rc_bus_gap, rc_bus_width, nr_bus_gap, nr_bus_width,
         nr_wrap_angle, 0.0 if rc_wrap_angle is None else rc_wrap_angle, rc_bus_coupling, rc_bus_ii_clearance, bend_radius,
+        nr_pulley_width, rc_pulley_width, pulley_taper_length,
         heater_rc, heater_nr, bus, heater, coupler, crossing,
         None if heater_offsets is None else tuple(heater_offsets), fan_out,
         heater_lead_direction_rc, heater_lead_direction_nr, couplers, label_prefix, tuple(placeholders),

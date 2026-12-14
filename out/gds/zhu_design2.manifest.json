@@ -7,8 +7,8 @@
    "bus": "i",
    "port": "o_L_i",
    "port_role": "pump in",
-   "x_um": -589.636,
-   "y_um": 539.447,
+   "x_um": -591.929,
+   "y_um": 559.077,
    "device": "Zhu Device 3",
    "family": "zhu",
    "variant": "design2",
@@ -17,27 +17,29 @@
     "rc"
    ],
    "geometry_sha256": {
-    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
-    "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
-    "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
-    "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
-    "opening": "dcab983b4b591b1cfaa156ce76ddc2b15b2d6f413296cbe0cfdcbc17932589f8",
+    "wg": "2a10e1dbb8d7ac1cab678e7458f46f6ac23e267e0916f424425806bbbf181b46",
+    "heater": "0fb443826fc361b12858393e1dc8a04314563a231d144884544cff685f142579",
+    "via": "58c975dd4c403251dea83a6cb9b92a8f1aa7e1064e9beb858bbf216d8b0c9614",
+    "line": "ee7c6dadeeb54f85e9fb02608f1ed58f33582e94afe51e19e26f00acb873ea81",
+    "opening": "ebe13e5b19e2e9fac30ac6b7af810924562092a3f96b33f652851d13eb102272",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
      "name": "Zhu Device 3",
-     "nr_ring_radius": 227.936,
-     "rc_ring_radius": 250.812,
+     "nr_ring_radius": 230.229,
+     "rc_ring_radius": 253.345,
      "nr_ring_width": 3.4,
      "rc_ring_width": 1.8,
      "rc_ring_to_nr_ring_gap": null,
-     "rc_ring_to_rc_bus_gap": 0.7,
-     "rc_bus_width": 1.5,
-     "nr_ring_to_nr_bus_gap": 0.8,
-     "nr_bus_width": 1.8,
-     "nr_bus_wrap_angle": 42.0,
-     "rc_bus_wrap_angle": 35.5,
+     "rc_ring_to_rc_bus_gap": 0.45,
+     "rc_bus_width": 1.4,
+     "rc_pulley_width": 1.502,
+     "nr_ring_to_nr_bus_gap": 0.5,
+     "nr_bus_width": 1.4,
+     "nr_pulley_width": 1.877,
+     "nr_bus_wrap_angle": 10.0,
+     "rc_bus_wrap_angle": 10.0,
      "rc_bus_coupling": "pulley",
      "rc_bus_ii_clearance": 50.0,
      "bend_radius": 60.0,
@@ -53,24 +55,25 @@
     },
     "ring_ring_sweep": {
      "spacing_um": [
-      0.403,
-      0.428,
-      0.453,
-      0.478,
-      0.503
+      0.405,
+      0.43,
+      0.455,
+      0.48,
+      0.505
      ],
      "predicted_j_over_2pi_ghz": [
-      0.5181671685675087,
-      0.4572683336599379,
-      0.40352677987334634,
-      0.3561013306380597,
-      0.31427585346907233
+      0.5071293011539808,
+      0.4473995126449812,
+      0.39470471033617055,
+      0.3482163121737321,
+      0.3072180261072984
      ],
      "published_g_over_2pi_ghz": 0.73
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -87,7 +90,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,
@@ -106,8 +109,8 @@
    "bus": "i",
    "port": "o_R_i",
    "port_role": "through",
-   "x_um": 1084.476,
-   "y_um": 539.447,
+   "x_um": 1095.341,
+   "y_um": 559.077,
    "device": "Zhu Device 3",
    "family": "zhu",
    "variant": "design2",
@@ -116,27 +119,29 @@
     "rc"
    ],
    "geometry_sha256": {
-    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
-    "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
-    "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
-    "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
-    "opening": "dcab983b4b591b1cfaa156ce76ddc2b15b2d6f413296cbe0cfdcbc17932589f8",
+    "wg": "2a10e1dbb8d7ac1cab678e7458f46f6ac23e267e0916f424425806bbbf181b46",
+    "heater": "0fb443826fc361b12858393e1dc8a04314563a231d144884544cff685f142579",
+    "via": "58c975dd4c403251dea83a6cb9b92a8f1aa7e1064e9beb858bbf216d8b0c9614",
+    "line": "ee7c6dadeeb54f85e9fb02608f1ed58f33582e94afe51e19e26f00acb873ea81",
+    "opening": "ebe13e5b19e2e9fac30ac6b7af810924562092a3f96b33f652851d13eb102272",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
      "name": "Zhu Device 3",
-     "nr_ring_radius": 227.936,
-     "rc_ring_radius": 250.812,
+     "nr_ring_radius": 230.229,
+     "rc_ring_radius": 253.345,
      "nr_ring_width": 3.4,
      "rc_ring_width": 1.8,
      "rc_ring_to_nr_ring_gap": null,
-     "rc_ring_to_rc_bus_gap": 0.7,
-     "rc_bus_width": 1.5,
-     "nr_ring_to_nr_bus_gap": 0.8,
-     "nr_bus_width": 1.8,
-     "nr_bus_wrap_angle": 42.0,
-     "rc_bus_wrap_angle": 35.5,
+     "rc_ring_to_rc_bus_gap": 0.45,
+     "rc_bus_width": 1.4,
+     "rc_pulley_width": 1.502,
+     "nr_ring_to_nr_bus_gap": 0.5,
+     "nr_bus_width": 1.4,
+     "nr_pulley_width": 1.877,
+     "nr_bus_wrap_angle": 10.0,
+     "rc_bus_wrap_angle": 10.0,
      "rc_bus_coupling": "pulley",
      "rc_bus_ii_clearance": 50.0,
      "bend_radius": 60.0,
@@ -152,24 +157,25 @@
     },
     "ring_ring_sweep": {
      "spacing_um": [
-      0.403,
-      0.428,
-      0.453,
-      0.478,
-      0.503
+      0.405,
+      0.43,
+      0.455,
+      0.48,
+      0.505
      ],
      "predicted_j_over_2pi_ghz": [
-      0.5181671685675087,
-      0.4572683336599379,
-      0.40352677987334634,
-      0.3561013306380597,
-      0.31427585346907233
+      0.5071293011539808,
+      0.4473995126449812,
+      0.39470471033617055,
+      0.3482163121737321,
+      0.3072180261072984
      ],
      "published_g_over_2pi_ghz": 0.73
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -186,7 +192,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,
@@ -205,7 +211,7 @@
    "bus": "ii",
    "port": "o_L_ii",
    "port_role": "unused (reverse)",
-   "x_um": -589.636,
+   "x_um": -591.929,
    "y_um": 0.0,
    "device": "Zhu Device 3",
    "family": "zhu",
@@ -215,27 +221,29 @@
     "nr"
    ],
    "geometry_sha256": {
-    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
-    "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
-    "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
-    "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
-    "opening": "dcab983b4b591b1cfaa156ce76ddc2b15b2d6f413296cbe0cfdcbc17932589f8",
+    "wg": "2a10e1dbb8d7ac1cab678e7458f46f6ac23e267e0916f424425806bbbf181b46",
+    "heater": "0fb443826fc361b12858393e1dc8a04314563a231d144884544cff685f142579",
+    "via": "58c975dd4c403251dea83a6cb9b92a8f1aa7e1064e9beb858bbf216d8b0c9614",
+    "line": "ee7c6dadeeb54f85e9fb02608f1ed58f33582e94afe51e19e26f00acb873ea81",
+    "opening": "ebe13e5b19e2e9fac30ac6b7af810924562092a3f96b33f652851d13eb102272",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
      "name": "Zhu Device 3",
-     "nr_ring_radius": 227.936,
-     "rc_ring_radius": 250.812,
+     "nr_ring_radius": 230.229,
+     "rc_ring_radius": 253.345,
      "nr_ring_width": 3.4,
      "rc_ring_width": 1.8,
      "rc_ring_to_nr_ring_gap": null,
-     "rc_ring_to_rc_bus_gap": 0.7,
-     "rc_bus_width": 1.5,
-     "nr_ring_to_nr_bus_gap": 0.8,
-     "nr_bus_width": 1.8,
-     "nr_bus_wrap_angle": 42.0,
-     "rc_bus_wrap_angle": 35.5,
+     "rc_ring_to_rc_bus_gap": 0.45,
+     "rc_bus_width": 1.4,
+     "rc_pulley_width": 1.502,
+     "nr_ring_to_nr_bus_gap": 0.5,
+     "nr_bus_width": 1.4,
+     "nr_pulley_width": 1.877,
+     "nr_bus_wrap_angle": 10.0,
+     "rc_bus_wrap_angle": 10.0,
      "rc_bus_coupling": "pulley",
      "rc_bus_ii_clearance": 50.0,
      "bend_radius": 60.0,
@@ -251,24 +259,25 @@
     },
     "ring_ring_sweep": {
      "spacing_um": [
-      0.403,
-      0.428,
-      0.453,
-      0.478,
-      0.503
+      0.405,
+      0.43,
+      0.455,
+      0.48,
+      0.505
      ],
      "predicted_j_over_2pi_ghz": [
-      0.5181671685675087,
-      0.4572683336599379,
-      0.40352677987334634,
-      0.3561013306380597,
-      0.31427585346907233
+      0.5071293011539808,
+      0.4473995126449812,
+      0.39470471033617055,
+      0.3482163121737321,
+      0.3072180261072984
      ],
      "published_g_over_2pi_ghz": 0.73
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -285,7 +294,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,
@@ -304,7 +313,7 @@
    "bus": "ii",
    "port": "o_R_ii",
    "port_role": "drop",
-   "x_um": 1084.476,
+   "x_um": 1095.341,
    "y_um": 0.0,
    "device": "Zhu Device 3",
    "family": "zhu",
@@ -314,27 +323,29 @@
     "nr"
    ],
    "geometry_sha256": {
-    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
-    "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
-    "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
-    "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
-    "opening": "dcab983b4b591b1cfaa156ce76ddc2b15b2d6f413296cbe0cfdcbc17932589f8",
+    "wg": "2a10e1dbb8d7ac1cab678e7458f46f6ac23e267e0916f424425806bbbf181b46",
+    "heater": "0fb443826fc361b12858393e1dc8a04314563a231d144884544cff685f142579",
+    "via": "58c975dd4c403251dea83a6cb9b92a8f1aa7e1064e9beb858bbf216d8b0c9614",
+    "line": "ee7c6dadeeb54f85e9fb02608f1ed58f33582e94afe51e19e26f00acb873ea81",
+    "opening": "ebe13e5b19e2e9fac30ac6b7af810924562092a3f96b33f652851d13eb102272",
     "label": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
    "parameters": {
     "device": {
      "name": "Zhu Device 3",
-     "nr_ring_radius": 227.936,
-     "rc_ring_radius": 250.812,
+     "nr_ring_radius": 230.229,
+     "rc_ring_radius": 253.345,
      "nr_ring_width": 3.4,
      "rc_ring_width": 1.8,
      "rc_ring_to_nr_ring_gap": null,
-     "rc_ring_to_rc_bus_gap": 0.7,
-     "rc_bus_width": 1.5,
-     "nr_ring_to_nr_bus_gap": 0.8,
-     "nr_bus_width": 1.8,
-     "nr_bus_wrap_angle": 42.0,
-     "rc_bus_wrap_angle": 35.5,
+     "rc_ring_to_rc_bus_gap": 0.45,
+     "rc_bus_width": 1.4,
+     "rc_pulley_width": 1.502,
+     "nr_ring_to_nr_bus_gap": 0.5,
+     "nr_bus_width": 1.4,
+     "nr_pulley_width": 1.877,
+     "nr_bus_wrap_angle": 10.0,
+     "rc_bus_wrap_angle": 10.0,
      "rc_bus_coupling": "pulley",
      "rc_bus_ii_clearance": 50.0,
      "bend_radius": 60.0,
@@ -350,24 +361,25 @@
     },
     "ring_ring_sweep": {
      "spacing_um": [
-      0.403,
-      0.428,
-      0.453,
-      0.478,
-      0.503
+      0.405,
+      0.43,
+      0.455,
+      0.48,
+      0.505
      ],
      "predicted_j_over_2pi_ghz": [
-      0.5181671685675087,
-      0.4572683336599379,
-      0.40352677987334634,
-      0.3561013306380597,
-      0.31427585346907233
+      0.5071293011539808,
+      0.4473995126449812,
+      0.39470471033617055,
+      0.3482163121737321,
+      0.3072180261072984
      ],
      "published_g_over_2pi_ghz": 0.73
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 0.0
+     "headroom": 0.0,
+     "end_taper": 30.0
     },
     "heater": {
      "via_array": [
@@ -384,7 +396,7 @@
     },
     "coupler": {
      "tip_width": 0.15,
-     "length": 300.0,
+     "length": 400.0,
      "access_length": 20.0,
      "facet_overlap": null,
      "dicing_margin": null,

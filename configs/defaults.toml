@@ -5,14 +5,14 @@
 
 [coupler]  # facet coupler settings (also the CouplerSettings of the device factories)
 tip_width = 0.15        # owner
-length = 300.0          # owner
+length = 400.0          # owner
 access_length = 20.0    # assumed
 facet_overlap = "pdk"   # assumed, active PDK assumption
 dicing_margin = "pdk"   # assumed, active PDK assumption
 label_offset = 15.0     # assumed
 
 [edge_coupler]              # further values of the edge coupler and its printed label text
-bus_width = 1.8             # assumed
+bus_width = 1.0             # owner: routing waveguide width and access width of the facet couplers (um)
 text_pixel = 4.0            # assumed: pixel size of the printed label text (characters are five pixels high)
 text_offset = 25.0          # assumed: distance of the printed text above the coupler axis
 text_piece_max = 40.0       # assumed: largest size of one printed character piece; larger waveguide pieces are rings and buses
@@ -59,6 +59,7 @@ gap = 0.6               # placeholder
 coupling_angle = 30.0   # placeholder
 wg_length = 200.0       # placeholder
 bend_radius = 60.0      # placeholder
+taper_length = 50.0     # assumed: length of the width taper at each end of a pulley bus whose wrap is narrower than its tails (um)
 
 [die]  # the chip frame and the placement rules both dies share; the facet pitch, routing style and rows of each die are in its own file
 die_width = 6000.0          # owner value: proposed die width (um)

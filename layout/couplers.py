@@ -4,6 +4,7 @@ import math
 
 import gdsfactory as gf
 import klayout.db as kdb
+import numpy as np
 
 from layout import defaults
 from layout.constraints import (
@@ -129,7 +130,9 @@ def edge_coupler(
     margin = assumed.dicing_overlap_margin if dicing_margin is None else dicing_margin
     _validate(rules, tip_width, length, bus_width, access_length, overlap, margin, side)
     if label and label_layer is None and text_pixel <= 0:
-        raise ValueError("a label needs a label_layer (text record) or printed text (text_pixel > 0)")
+        raise ValueError(
+            "a label needs a label_layer (text record) or printed text (text_pixel > 0)"
+        )
     return _edge_coupler_cell(
         gf.Component(),
         layer,
@@ -155,6 +158,11 @@ BEND_P = 0.5  # share of the transition bend that is an Euler spiral (gdsfactory
 PROBE_POINTS = 400  # points of the throw-away bend used to measure its length
 
 
+def ramp(distance, length):
+    """1 at the start of a taper, falling linearly to 0 at `length` from it (array in, array out; length 0 gives 0 everywhere)."""
+    return np.clip(1 - distance / (length or 1), 0, 1)
+
+
 def _pulley_cell(
     c: gf.Component,
     outer: float,
@@ -165,11 +173,17 @@ def _pulley_cell(
     wg_length: float,
     step: float,
     layer: gf.typings.LayerSpec,
+    access_width: float | None = None,
+    taper_length: float | None = None,
 ) -> gf.Component:
-    """Wrap arc concentric with the ring plus Euler transitions to horizontal tails; ring centre at the origin."""
+    """Wrap arc concentric with the ring plus Euler transitions to horizontal tails; ring centre at the origin.
+
+    With `access_width` (different from `bus_width`) the tails have that width at their ends and taper linearly over `taper_length`
+    to `bus_width`, which the transitions and the wrap keep.
+    """
     wrap_radius = outer + gap + bus_width / 2
     half = coupling_angle / 2
-    xs = gf.cross_section.cross_section(width=bus_width, layer=layer)
+    tapered = access_width is not None and access_width != bus_width
 
     def points(length: float, radius: float) -> int:
         outer_scale = (radius + bus_width / 2) / radius
@@ -195,9 +209,28 @@ def _pulley_cell(
         npoints=points(wrap_radius * math.radians(coupling_angle), wrap_radius),
     )
     path = bend() + arc + bend()
-    if lead > 0:
-        straight = gf.path.straight(length=lead, npoints=2)
-        path = straight + path + gf.path.straight(length=lead, npoints=2)
+    if tapered:
+        if not taper_length or lead < taper_length:
+            raise ValueError("wg_length is too short for the taper of the bus width")
+
+        def tail() -> gf.Path:  # the taper first, then the rest of the tail at the bus width
+            return gf.path.straight(length=taper_length, npoints=2) + gf.path.straight(
+                length=lead - taper_length, npoints=2
+            )
+
+        path = tail() + path + tail()
+        total, ends = path.length(), taper_length
+
+        def width(t):  # t: position along the path as a fraction of its length (array)
+            s = np.minimum(t, 1 - t) * total  # distance from the nearer end
+            return bus_width + (access_width - bus_width) * ramp(s, ends)
+
+        xs = gf.cross_section.cross_section(width=width, layer=layer)
+    else:
+        xs = gf.cross_section.cross_section(width=bus_width, layer=layer)
+        if lead > 0:
+            straight = gf.path.straight(length=lead, npoints=2)
+            path = straight + path + gf.path.straight(length=lead, npoints=2)
     path.move((-wg_length, -centre_y))
     ref = c << path.extrude(xs)
     c.add_ports(ref.ports)
@@ -216,6 +249,8 @@ def pulley_coupler(
     bend_radius: float = defaults.PULLEY_COUPLER["bend_radius"],
     layer: gf.typings.LayerSpec = "WG",
     *,
+    access_width: float | None = None,
+    taper_length: float = defaults.PULLEY_COUPLER["taper_length"],
     constraints: Constraints | None = None,
 ) -> gf.Component:
     """Bus waveguide that wraps a ring over `coupling_angle` degrees at an edge-to-edge `gap` (a pulley coupler).
@@ -223,6 +258,8 @@ def pulley_coupler(
     Ring centre at the origin, `radius` the ring CENTRELINE radius. The bus runs horizontally from `o1` (x = -wg_length) to `o2`
     (x = +wg_length), rises through Euler transitions of minimum radius `bend_radius` and follows the ring concentrically over the wrap
     angle. Curved sections get enough points that no chord exceeds the curve edge limit of the active PDK.
+    `access_width`: width of the tails at their ends when it differs from `bus_width` (the bus inside the wrap); the width changes
+    linearly over `taper_length` at each end of the bus, outside the transitions and the wrap.
 
     Native check (recorded): gdsfactory 9.51's `coupler_pulley` was tried first. Its Bezier tails stay outside the ring only when the
     half length is about 3.4 times the ring radius (compact tails run through the ring), so this helper builds the path from gdsfactory's
@@ -233,6 +270,10 @@ def pulley_coupler(
         raise ValueError("radius, widths, gap and lengths must be positive")
     if bus_width < rules.wg_min_width or ring_width < rules.wg_min_width:
         raise ValueError("a width is below the waveguide minimum width")
+    if access_width is not None and (access_width < rules.wg_min_width or taper_length <= 0):
+        raise ValueError(
+            "access_width is below the waveguide minimum width or taper_length is not positive"
+        )
     if gap < rules.wg_min_space:
         raise ValueError("gap is below the waveguide minimum space")
     if not 0 < coupling_angle < 180:
@@ -248,6 +289,8 @@ def pulley_coupler(
         wg_length,
         effective_curve_edge(constraints),
         layer,
+        access_width,
+        taper_length,
     )
     # every vertex must keep the ring clearance: closer than outer + gap means an overlap or a too small gap
     nearest = min(
@@ -261,4 +304,7 @@ def pulley_coupler(
     comp.info["gap"] = gap
     comp.info["coupling_angle"] = coupling_angle
     comp.info["wrap_radius"] = outer + gap + bus_width / 2
+    if access_width is not None and access_width != bus_width:
+        comp.info["access_width"] = access_width
+        comp.info["taper_length"] = taper_length
     return comp

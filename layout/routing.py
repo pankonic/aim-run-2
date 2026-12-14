@@ -236,10 +236,9 @@ def draw_routes(
         src, dst = port_of(r), target_of(r)
         waypoints = [transform(p) for p in r["waypoints"]]
         kwargs = {
-            "cross_section": rs.cross_section,
+            "cross_section": gf.get_cross_section(rs.cross_section, width=float(src.dwidth)),
             "radius": rs.radius,
-            "route_width": float(src.dwidth),
-        }  # the route keeps the bus width
+        }  # the route keeps the width of the port it leaves, bends and straights alike
         if waypoints:
             kwargs["waypoints"] = waypoints
         route = gf.routing.route_single(c, src, dst, on_placer_error="error", **kwargs)

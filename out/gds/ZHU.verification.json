@@ -10,9 +10,9 @@
   ],
   "content_bbox_um": [
    -10.0,
-   133.1,
+   103.5,
    6010.0,
-   6903.0
+   7740.0
   ],
   "violations": []
  },
@@ -23,8 +23,8 @@
   "unique_per_facet": true,
   "distinct_labels": 48
  },
- "sha256": "7068a47150eaa5690338143f13ca6e13679da11dc335e03223642ebfbcf9bbb3",
- "bytes": 8695472,
+ "sha256": "6b2112f3784ef3b7f428149fea96de2ba1e6032976a801636297fb67f8e09417",
+ "bytes": 21287890,
  "deck_categories": 106,
  "deck_markers": {},
  "recommended_space_markers": 0,

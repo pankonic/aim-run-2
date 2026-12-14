@@ -5,25 +5,28 @@
 # A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
 
 [bus]
-overhang = 40.0 # assumed
-headroom = 0.0  # assumed
+overhang = 40.0  # owner: bus length beyond the outermost ring edge (um)
+headroom = 0.0   # owner: no extra clearance beyond the PDK minimum space between a bus and the ring it must not couple to (um)
+end_taper = 30.0 # assumed: length over which the bus narrows to the facet coupler access width at its outer ends (um)
 
-[design1]  # Zhu Device 2, high-power ultra-broadband (Z Fig. 2, p3-4)
+[design1]  # Zhu Device 2, high-power ultra-broadband (Z Fig. 2, p3-4); rings 1.4 um wide
 name = "Zhu Device 2"             # published device name, Z p3
-nr_ring_radius = 225.726          # simulated: 750 nm thickness
-rc_ring_radius = 247.664          # simulated: 750 nm thickness
-nr_ring_width = 1.8               # published: Z p3
-rc_ring_width = 1.5               # published: Z p3
-rc_ring_to_nr_ring_gap = "pdk"    # the smallest allowed gap of the active PDK, resolved at run time
-rc_ring_to_rc_bus_gap = 0.9       # simulated: FEM pulley scan, 750 nm film: wrap reaches the published Qe
-rc_bus_width = 1.3                # simulated: FEM pulley scan, 750 nm film
-nr_ring_to_nr_bus_gap = 1.0       # simulated: FEM pulley scan, 750 nm film: wrap reaches the published Qe
-nr_bus_width = 1.4                # simulated: FEM pulley scan, 750 nm film
-nr_bus_wrap_angle = 34.5          # simulated: FEM pulley scan, 750 nm film: first angle where K reaches the target; Euler transitions not modelled
-rc_bus_wrap_angle = 44.0          # simulated: FEM pulley scan, 750 nm film: first angle where K reaches the target; Euler transitions not modelled
+nr_ring_radius = 231.405          # simulated: FEM ring solver, 750 nm film, 1.4 um width: NR FSR 96.9 GHz (published, Z p3)
+rc_ring_radius = 255.099          # simulated: FEM ring solver, 750 nm film, 1.4 um width: RC FSR 87.9 GHz (published, Z p3)
+nr_ring_width = 1.4               # owner: ring width 1.4 um (design 2 keeps the published widths, Z p4, Methods p8)
+rc_ring_width = 1.4               # owner: ring width 1.4 um (design 2 keeps the published widths, Z p4, Methods p8)
+rc_ring_to_nr_ring_gap = "pdk"    # set for every column by the die sweep (centre and step in [sweep])
+rc_ring_to_rc_bus_gap = 0.55      # simulated: FEM pulley scan, 750 nm film: the wrap reaches the target at this gap
+rc_bus_width = 1.4                # owner: bus width outside the pulley wrap (um)
+rc_pulley_width = 1.251           # simulated: FEM, phase-matched bus width inside the wrap (um)
+nr_ring_to_nr_bus_gap = 0.8       # simulated: FEM pulley scan, 750 nm film: nominal row gap (the die rows sweep it)
+nr_bus_width = 1.4                # owner: bus width outside the pulley wrap (um)
+nr_pulley_width = 1.223           # simulated: FEM, phase-matched bus width inside the wrap (um)
+nr_bus_wrap_angle = 7.0           # simulated: FEM pulley scan: shortest wrap reaching the NR target at this gap
+rc_bus_wrap_angle = 7.0           # simulated: FEM pulley scan: shortest wrap reaching the RC target at this gap
 rc_bus_coupling = "pulley"        # owner: pulley for both devices; "point" needs rc_bus_wrap_angle None
 rc_bus_ii_clearance = 50.0        # assumed (keeps the RC away from bus ii)
-bend_radius = 60.0                # assumed
+bend_radius = 60.0                # assumed: Euler transition radius of the pulley buses
 heater_rc = true                  # assumed
 heater_nr = true                  # assumed
 heater_offsets = "pdk"            # computed from the heater-metal minimum space
@@ -34,36 +37,41 @@ couplers = true                   # owner: four facet couplers
 label_prefix = "Z2"               # assumed: label prefix of the device
 published_g_ghz = 1.65            # published: Z Methods p8 (G/2pi)
 
-[design2]  # Zhu Device 3, octave-spanning (Z Fig. 3, p5): Device 2 with the entries below changed
+[design2]  # Zhu Device 3, octave-spanning (Z Fig. 3, p5): design 1 with the entries below changed; NR 3.4 um, RC 1.8 um wide
 extends = "design1"
-name = "Zhu Device 3"       # published device name, Z Fig. 3
-nr_ring_radius = 227.936    # simulated 750 nm thickness
-rc_ring_radius = 250.812    # simulated 750 nm thickness
-nr_ring_width = 3.4         # published: Z p4, Methods p8
-rc_ring_width = 1.8         # published: Z p4, Methods p8
-rc_ring_to_rc_bus_gap = 0.7 # simulated: FEM pulley scan, 750 nm film: wrap reaches the published Qe
-rc_bus_width = 1.5          # simulated: FEM pulley scan, 750 nm film
-nr_ring_to_nr_bus_gap = 0.8 # simulated: FEM pulley scan, 750 nm film: wrap reaches the published Qe
-nr_bus_width = 1.8          # simulated: FEM pulley scan, 750 nm film
-nr_bus_wrap_angle = 42.0    # simulated: FEM pulley scan, 750 nm film: first angle where K reaches the target; Euler transitions not modelled
-rc_bus_wrap_angle = 35.5    # simulated: FEM pulley scan, 750 nm film: first angle where K reaches the target; Euler transitions not modelled
-label_prefix = "Z3"         # assumed: label prefix of the device
-published_g_ghz = 0.73      # published: Z Methods p8 (G/2pi)
+name = "Zhu Device 3"        # published device name, Z p3
+nr_ring_radius = 230.229     # simulated: FEM ring solver, 750 nm film, 1.4 um width: NR FSR 96.9 GHz (published, Z p3)
+rc_ring_radius = 253.345     # simulated: FEM ring solver, 750 nm film, 1.4 um width: RC FSR 87.9 GHz (published, Z p3)
+nr_ring_width = 3.4          # owner: ring width 1.4 um (design 2 keeps the published widths, Z p4, Methods p8)
+rc_ring_width = 1.8          # owner: ring width 1.4 um (design 2 keeps the published widths, Z p4, Methods p8)
+rc_ring_to_rc_bus_gap = 0.45 # simulated: FEM pulley scan, 750 nm film: the wrap reaches the target at this gap
+rc_pulley_width = 1.502      # simulated: FEM, phase-matched bus width inside the wrap (um)
+nr_ring_to_nr_bus_gap = 0.50 # simulated: FEM pulley scan, 750 nm film: nominal row gap (the die rows sweep it)
+nr_pulley_width = 1.877      # simulated: FEM, phase-matched bus width inside the wrap (um)
+nr_bus_wrap_angle = 10.0     # simulated: FEM pulley scan: shortest wrap reaching the NR target at this gap
+rc_bus_wrap_angle = 10.0     # simulated: FEM pulley scan: shortest wrap reaching the RC target at this gap
+label_prefix = "Z3"          # assumed: label prefix of the device
+published_g_ghz = 0.73       # published: Z Methods p8 (G/2pi)
 
 [sweep]
-step_design1 = 0.05  # assumed: first-pass sweep step; Zhu rows rise from the smallest allowed gap in steps of this size
-step_design2 = 0.025 # assumed: first-pass sweep step; design 2 splitting range from the SAX analysis
-count = 5            # assumed: points of the ring-ring sweep of one device
+centre_design1 = 0.46 # published: Z Methods p8: the gap where the simulated J/2pi reaches the published G/2pi 1.65 GHz (ring-ring sweep centre, um)
+step_design1 = 0.05   # assumed: step of the ring-ring sweep (um)
+centre_design2 = 0.33 # published: Z Methods p8: the gap where the simulated J/2pi reaches the published G/2pi 0.73 GHz (ring-ring sweep centre, um); the sweep starts above the smallest allowed gap
+step_design2 = 0.025  # assumed: step of the ring-ring sweep (um)
+count = 5             # assumed: points of the ring-ring sweep of one device
 
-[die]  # ZHU.gds: the die with the Zhu rows (never exported); rows bottom to top as (family, devices)
-pitch = 127.0                                                                                                                   # owner value: facet pitch of this die (um); a smaller pitch needs routed = true
-routed = false                                                                                                                  # owner value: bundle routing of the facets (true) or one lane per device (false)
-rows = [["zhu_design1", 4], ["zhu_design1", 4], ["zhu_design1", 4], ["zhu_design2", 4], ["zhu_design2", 4], ["zhu_design2", 4]] # assumed: devices per row, three baseline repeats of each device
+[die]  # ZHU.gds: the die with the Zhu rows (never exported); rows bottom to top as (family, devices, NR-to-bus gap of the row)
+pitch = 26.0                                                                                                                                                    # owner: facet pitch of this die (um)
+routed = true                                                                                                                                                   # owner: bundle routing of the facets
+route_radius = 100.0                                                                                                                                            # owner: bend radius of the facet routes (um)
+route_stub = 100.0                                                                                                                                              # assumed: straight stub of a route at its device port (um); not shorter than the bend radius
+edge_taper = 300.0                                                                                                                                              # owner: length of the facet coupler taper of this die (um); 4 devices per row need this much room beside the first device
+rows = [["zhu_design1", 4, 0.7], ["zhu_design1", 4, 0.8], ["zhu_design1", 4, 0.9], ["zhu_design2", 4, 0.45], ["zhu_design2", 4, 0.5], ["zhu_design2", 4, 0.55]] # owner: rows of 4 devices (columns = ring-ring gap, rows = NR-to-bus gap); counts that do not fit are reported
 
 [coupling.design1]  # ring-ring coupling J/2pi against ring-ring spacing: predicted values, interpolated log-linearly
-spacing_um = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]                   # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
-j_over_2pi_ghz = [2.198, 1.357, 0.839, 0.519, 0.322, 0.2, 0.124, 0.078] # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+spacing_um = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]                     # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+j_over_2pi_ghz = [3.443, 2.155, 1.347, 0.843, 0.528, 0.332, 0.208, 0.131] # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
 
 [coupling.design2]  # ring-ring coupling J/2pi against ring-ring spacing: predicted values, interpolated log-linearly
-spacing_um = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]                    # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
-j_over_2pi_ghz = [0.87, 0.526, 0.319, 0.194, 0.118, 0.072, 0.044, 0.027] # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+spacing_um = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]                     # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured
+j_over_2pi_ghz = [0.861, 0.520, 0.315, 0.191, 0.116, 0.071, 0.043, 0.027] # simulated: FEM, 750 nm film, fundamental TE mode; J = kc * sqrt(FSR_A * FSR_B) / (2 pi); never measured

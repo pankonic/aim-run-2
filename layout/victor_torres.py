@@ -28,9 +28,10 @@ from layout.assembly import (
     write_common_info,
 )
 from layout.constraints import get_constraints
+from layout.couplers import pulley_coupler
 from layout.layers import levels
 from layout.leads import BusCrossing
-from layout.measure import check_clear, check_gap
+from layout.measure import check_clear, check_gap, snap
 from layout.resonator import create_resonator
 from layout.settings import (
     DEFAULT_BUS,
@@ -51,9 +52,10 @@ SOURCE_OPTION_A = "modified (external loading added, not published)"
 NOT_DONE = "NOT DONE: S-bends to the facet slot grid (facet ports sit at the bus heights, see facet_port_y)"
 
 
-def _aux_position(rm_out, ra_out, gap_rr, gap_ab, bus_y, bus_w):
-    """Aux ring centre on the +x side: the aux-bus gap sets its height, the ring-ring gap the centre distance d, dx = sqrt(d^2 - dy^2)."""
-    y = bus_y + bus_w / 2 + gap_ab + ra_out
+def _aux_position(rm_out, ra_out, gap_rr, gap_ab, bus_y, bus_w, reach=None):
+    """Aux ring centre on the +x side: the aux-bus gap sets its height (`reach` above the bus when a pulley wraps it), the ring-ring gap
+    the centre distance d, dx = sqrt(d^2 - dy^2)."""
+    y = bus_y + (bus_w / 2 + gap_ab + ra_out if reach is None else reach)
     d = rm_out + ra_out + gap_rr
     if d < abs(y):
         raise ValueError(
@@ -73,6 +75,8 @@ def _check_arguments(
     second_bus,
     gap_second_bus,
     second_bus_width,
+    aux_wrap_angle=None,
+    aux_bend_radius=None,
 ):
     validate_inputs(
         rules,
@@ -100,6 +104,14 @@ def _check_arguments(
             )
     elif gap_second_bus is not None or second_bus_width is not None:
         raise ValueError("gap_second_bus and second_bus_width are only valid with second_bus=True")
+    if (aux_wrap_angle is None) != (aux_bend_radius is None):
+        raise ValueError("aux_wrap_angle and aux_bend_radius go together")
+    if aux_wrap_angle is not None and not (
+        0 < aux_wrap_angle < 180 and math.isfinite(aux_bend_radius) and aux_bend_radius > 0
+    ):
+        raise ValueError(
+            "aux_wrap_angle must be between 0 and 180 degrees and aux_bend_radius positive"
+        )
 
 
 def _torres_draw(
@@ -129,13 +141,30 @@ def _torres_draw(
     couplers: bool,
     label_prefix: str,
     placeholders: tuple,
+    aux_wrap_angle: float | None,
+    aux_bend_radius: float | None,
 ) -> gf.Component:
     """Draw the device into `c` (a plain function: the public factory is the cell)."""
     rules = get_constraints()
     wg = levels()["wg"]
     rm_out, ra_out = main_radius + main_width / 2, aux_radius + aux_width / 2
     y_bi = -(rm_out + gap_main_bus + bus_width / 2)
-    x_a, y_a = _aux_position(rm_out, ra_out, gap_ring_ring, gap_aux_bus, y_bi, bus_width)
+    pulley = None
+    if aux_wrap_angle is not None:  # bus i wraps the aux ring (pulley); its tails stay on y_bi
+        pulley = pulley_coupler(
+            aux_radius,
+            aux_width,
+            bus_width,
+            gap_aux_bus,
+            aux_wrap_angle,
+            ra_out,
+            aux_bend_radius,
+            wg,
+        )
+    reach = None if pulley is None else float(pulley.ports["o1"].dcenter[1])
+    x_a, y_a = _aux_position(rm_out, ra_out, gap_ring_ring, gap_aux_bus, y_bi, bus_width, reach)
+    if pulley is not None:
+        y_a = snap(y_a)
 
     # place the rings
     c << create_resonator(
@@ -156,9 +185,22 @@ def _torres_draw(
         y_ii = rm_out + gap_second_bus + second_bus_width / 2
         bus_rows.append(("ii", y_ii, second_bus_width))
     ends = []
+    taper = bus.end_taper or 0.0
     for bname, y, bw in bus_rows:
-        x0, x1 = straight_bus(c, x_lo, x_hi, y, bw, wg)
-        ends += [(bname, "left", x0, y, bw), (bname, "right", x1, y, bw)]
+        ew = bus.end_width or bw  # width at the facet ends
+        if pulley is not None and bname == "i":
+            pn = c << pulley
+            pn.dmirror_y()
+            pn.dmove((x_a, y_a))
+            x0 = straight_bus(
+                c, x_lo, float(pn.ports["o1"].dcenter[0]), y, bw, wg, end_left=ew, taper=taper
+            )[0]
+            x1 = straight_bus(
+                c, float(pn.ports["o2"].dcenter[0]), x_hi, y, bw, wg, end_right=ew, taper=taper
+            )[1]
+        else:
+            x0, x1 = straight_bus(c, x_lo, x_hi, y, bw, wg, end_left=ew, end_right=ew, taper=taper)
+        ends += [(bname, "left", x0, y, ew), (bname, "right", x1, y, ew)]
 
     # place the heaters and their leads: each ring couples bus i; the main ring also couples bus ii
     main_point, aux_point = (0.0, main_radius), (x_a, aux_radius)
@@ -238,7 +280,13 @@ def _torres_draw(
     if second_bus:
         info["second_bus_width"] = second_bus_width
         info["bus_ii_y"] = round(y_ii, DIGITS)
-    info["bus_shape"] = "straight horizontal buses; no pulley, no arc, no tilt"
+    info["bus_shape"] = (
+        "straight horizontal buses; no pulley, no arc, no tilt"
+        if pulley is None
+        else "straight horizontal buses; bus i wraps the aux ring as a pulley"
+    )
+    if pulley is not None:
+        info["aux_wrap_angle"], info["aux_bend_radius"] = aux_wrap_angle, aux_bend_radius
     info["fan_out"] = fan_out
     info["notes"] = NOT_DONE
     return c
@@ -272,6 +320,8 @@ def create_victor_torres_device(
     couplers: bool = True,
     label_prefix: str = "",
     placeholders: tuple = (),
+    aux_wrap_angle: float | None = None,
+    aux_bend_radius: float | None = None,
 ) -> gf.Component:
     """Main ring + auxiliary ring: the common bus i couples both rings, the second bus ii (default, owner) couples the main ring only.
     `second_bus=False` is the published reference topology (then pass gap_second_bus=None as well).
@@ -283,6 +333,8 @@ def create_victor_torres_device(
     the metadata and never used for geometry. Ports: o_L_i, o_R_i (and o_L_ii, o_R_ii with a second bus), e_main_1/2, e_aux_1/2;
     `facet_port_y` in the metadata gives each facet port's y. Levels are the generic names of `layout/layers.py`.
     `placeholders` names arguments that are test values, recorded in metadata.
+    `aux_wrap_angle` (degrees, with `aux_bend_radius`, the Euler transition radius): bus i wraps the aux ring concentrically over that
+    angle (pulley, same bus width, `gap_aux_bus` edge to edge) instead of passing it straight; None keeps the straight bus.
 
     `heater_offsets` = (main, aux) inward offsets of the heater arcs; None computes them from the active constraints so that the two
     heaters keep the minimum spacing at the ring-ring tangent (ValueError if impossible); explicit values are used as given (tests).
@@ -295,6 +347,7 @@ def create_victor_torres_device(
     _check_arguments(
         rules, (main_radius, aux_radius), (main_width, aux_width, bus_width), (gap_ring_ring, gap_main_bus, gap_aux_bus), bus,
         (heater_lead_direction_main, heater_lead_direction_aux), heater_offsets, second_bus, gap_second_bus, second_bus_width,
+        aux_wrap_angle, aux_bend_radius,
     )  # fmt: skip
     return _torres_draw(
         gf.Component(),
@@ -303,4 +356,5 @@ def create_victor_torres_device(
         bus, heater, coupler, crossing,
         None if heater_offsets is None else tuple(heater_offsets), fan_out,
         heater_lead_direction_main, heater_lead_direction_aux, couplers, label_prefix, tuple(placeholders),
+        aux_wrap_angle, aux_bend_radius,
     )  # fmt: skip
