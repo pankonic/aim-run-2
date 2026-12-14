@@ -198,8 +198,8 @@ def _zhu_draw(
         PLACED_STEPS if rc_bus_coupling == "pulley" else MEASURE_STEPS,
     )
     check_gap("nr_bus_gap", reg_nr, reg_ii, nr_bus_gap, PLACED_STEPS)
-    check_clear("bus i and the NR", reg_i, reg_nr, bus.headroom)
-    check_clear("bus ii and the RC", reg_ii, reg_rc, bus.headroom)
+    check_clear("bus i and the NR", reg_i, reg_nr, max(rules.wg_min_space, bus.headroom))
+    check_clear("bus ii and the RC", reg_ii, reg_rc, max(rules.wg_min_space, bus.headroom))
     if "rc" in h_regions:
         check_clear("the RC heater and bus ii", h_regions["rc"], reg_ii, crossing.bridge_clearance)
     heater_gap = check_heaters(

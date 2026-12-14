@@ -6,8 +6,8 @@
 # A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
 
 [bus]
-overhang = 50.0 # assumed
-headroom = 8.0  # assumed
+overhang = 40.0 # assumed
+headroom = 0.0  # assumed
 
 [design1]
 name = "Device 1, main FSR about 100 GHz (owner target regime)" # published device name, H Methods PDF p9

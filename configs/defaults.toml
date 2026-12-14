@@ -4,7 +4,7 @@
 # A value read from the active PDK at run time is written "pdk". No foundry rule value belongs in this file.
 
 [coupler]  # facet coupler settings (also the CouplerSettings of the device factories)
-tip_width = 0.2         # owner
+tip_width = 0.15        # owner
 length = 300.0          # owner
 access_length = 20.0    # assumed
 facet_overlap = "pdk"   # assumed, active PDK assumption
@@ -34,7 +34,7 @@ layers = { heater = "HEATER", via = "VIA", line = "PAD", opening = "PAD_OPEN" } 
 radius = 100.0          # placeholder
 ring_width = 1.8        # placeholder
 lead_direction = "up"   # assumed
-heater_offset = 0.0  # assumed: heater centred on the ring
+heater_offset = 0.0     # assumed: heater centred on the ring
 
 [resonator]
 kind = "ring"           # assumed
@@ -64,7 +64,7 @@ bend_radius = 60.0      # placeholder
 die_width = 6000.0          # owner value: proposed die width (um)
 die_height = 8500.0         # owner value: proposed die height (um)
 slot_pitch = 127.0          # owner value: facet pitch of a standard fiber array (um); each die states its own pitch
-end_margin = 200.0          # owner value: end margin of the facet slots at the top and the bottom of the die (um)
+end_margin = 100.0          # owner value: end margin of the facet slots at the top and the bottom of the die (um)
 route_grid = 0.5            # assumed value: grid to which the lane pitch is rounded up (um)
 gap_margin = 20.0           # assumed value: extra distance between neighbouring devices (um)
 label_clear = 10.0          # assumed value: free distance between the printed label text and the next coupler axis (um)

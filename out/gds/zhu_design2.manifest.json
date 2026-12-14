@@ -17,7 +17,7 @@
     "rc"
    ],
    "geometry_sha256": {
-    "wg": "e63611ca893e4859339925a8532da96f6350fdee3bb6cfe34f4c42623a96a6a9",
+    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
     "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
     "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
     "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
@@ -70,7 +70,7 @@
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 8.0
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -86,7 +86,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,
@@ -116,7 +116,7 @@
     "rc"
    ],
    "geometry_sha256": {
-    "wg": "e63611ca893e4859339925a8532da96f6350fdee3bb6cfe34f4c42623a96a6a9",
+    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
     "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
     "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
     "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
@@ -169,7 +169,7 @@
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 8.0
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -185,7 +185,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,
@@ -215,7 +215,7 @@
     "nr"
    ],
    "geometry_sha256": {
-    "wg": "e63611ca893e4859339925a8532da96f6350fdee3bb6cfe34f4c42623a96a6a9",
+    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
     "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
     "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
     "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
@@ -268,7 +268,7 @@
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 8.0
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -284,7 +284,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,
@@ -314,7 +314,7 @@
     "nr"
    ],
    "geometry_sha256": {
-    "wg": "e63611ca893e4859339925a8532da96f6350fdee3bb6cfe34f4c42623a96a6a9",
+    "wg": "51eb6c42f0ff51790c1edda00778c9a863999c374ec5cd9b426a919cdf386eae",
     "heater": "bddaecea9db6d36446e5c611973a25740c9d25ea28c631ba60a10970e44abc20",
     "via": "d1694679591b47665d7e0baefa4250d01f67d229e3889b71bb49bf0e1fdc2ceb",
     "line": "a864005772aa4e06b424a441d9658539739b229db7b485ee94d50e47212af418",
@@ -367,7 +367,7 @@
     },
     "bus": {
      "overhang": 40.0,
-     "headroom": 8.0
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -383,7 +383,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,

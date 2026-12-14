@@ -53,11 +53,11 @@ def validate_inputs(
     offsets,
 ) -> None:
     """Checks every factory makes before drawing: finite positive values, rule minima, lead directions, heater offsets."""
-    values = [*radii, *widths, *gaps, bus.overhang, bus.headroom]
+    values = [*radii, *widths, *gaps, bus.overhang]
     if any(not (isinstance(v, (int, float)) and math.isfinite(v) and v > 0) for v in values):
-        raise ValueError(
-            "radii, widths, gaps, bus overhang and headroom must be positive and finite"
-        )
+        raise ValueError("radii, widths, gaps and bus overhang must be positive and finite")
+    if not (isinstance(bus.headroom, (int, float)) and math.isfinite(bus.headroom) and bus.headroom >= 0):
+        raise ValueError("bus headroom must be finite and not negative (0: only the minimum space applies)")
     if min(widths) < rules.wg_min_width:
         raise ValueError("a width is below the waveguide minimum width")
     if min(gaps) < rules.wg_min_space:

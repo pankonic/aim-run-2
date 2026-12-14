@@ -6,7 +6,7 @@
 
 [bus]
 overhang = 40.0 # assumed
-headroom = 8.0  # assumed
+headroom = 0.0  # assumed
 
 [design1]  # Zhu Device 2, high-power ultra-broadband (Z Fig. 2, p3-4)
 name = "Zhu Device 2"             # published device name, Z p3

@@ -324,7 +324,7 @@ def test_readback_has_every_level(dev2):
         {"rc_bus_ii_clearance": 2000.0},  # test value: dy larger than the centre distance
         {"rc_bus_ii_clearance": 5.0},  # test value: the heater cannot keep its distance to bus ii
         {"bend_radius": -5.0},  # test value
-        {"bus": dataclasses.replace(BUS_SET, headroom=0.0)},
+        {"bus": dataclasses.replace(BUS_SET, headroom=-1.0)},  # test value: negative; zero is allowed (only the minimum space applies)
         {"heater_offsets": (1.0,)},  # test value
         {"heater_lead_direction_rc": "left"},
         {"heater_lead_direction_nr": "sideways"},

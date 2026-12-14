@@ -7,7 +7,7 @@
    "bus": "i",
    "port": "o_L_i",
    "port_role": "",
-   "x_um": -825.92,
+   "x_um": -815.92,
    "y_um": -457.28,
    "device": "Device 2, main FSR about 50 GHz (different regime than the 100 GHz target)",
    "family": "victor_torres",
@@ -18,7 +18,7 @@
     "aux"
    ],
    "geometry_sha256": {
-    "wg": "b405d85459d2eb0e49507ef9e8c20e9b95a293ac653cb3f09a4c1f1659c42ab6",
+    "wg": "2639b586b471b77c46ba819d405341fc45174515bb6ce547dac9d2466c75fc40",
     "heater": "5d00a95d44c901b47206926fb962572d6ac321958c57c2c9e6f92cd2c10c9a55",
     "via": "d074ce6c3527479c4857b2a566ba10f3f6fd7847ea586fec8a94fc9ee2de6d3d",
     "line": "1b7354911120148d3a0458836424850388bb5173cc6494ab674ae8bf5f1a0a77",
@@ -67,8 +67,8 @@
      "published_measured_shift_ghz": 0.44
     },
     "bus": {
-     "overhang": 50.0,
-     "headroom": 8.0
+     "overhang": 40.0,
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -84,7 +84,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,
@@ -104,7 +104,7 @@
    "bus": "i",
    "port": "o_R_i",
    "port_role": "",
-   "x_um": 825.92,
+   "x_um": 815.92,
    "y_um": -457.28,
    "device": "Device 2, main FSR about 50 GHz (different regime than the 100 GHz target)",
    "family": "victor_torres",
@@ -115,7 +115,7 @@
     "aux"
    ],
    "geometry_sha256": {
-    "wg": "b405d85459d2eb0e49507ef9e8c20e9b95a293ac653cb3f09a4c1f1659c42ab6",
+    "wg": "2639b586b471b77c46ba819d405341fc45174515bb6ce547dac9d2466c75fc40",
     "heater": "5d00a95d44c901b47206926fb962572d6ac321958c57c2c9e6f92cd2c10c9a55",
     "via": "d074ce6c3527479c4857b2a566ba10f3f6fd7847ea586fec8a94fc9ee2de6d3d",
     "line": "1b7354911120148d3a0458836424850388bb5173cc6494ab674ae8bf5f1a0a77",
@@ -164,8 +164,8 @@
      "published_measured_shift_ghz": 0.44
     },
     "bus": {
-     "overhang": 50.0,
-     "headroom": 8.0
+     "overhang": 40.0,
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -181,7 +181,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,
@@ -201,7 +201,7 @@
    "bus": "ii",
    "port": "o_L_ii",
    "port_role": "",
-   "x_um": -825.92,
+   "x_um": -815.92,
    "y_um": 457.28,
    "device": "Device 2, main FSR about 50 GHz (different regime than the 100 GHz target)",
    "family": "victor_torres",
@@ -211,7 +211,7 @@
     "main"
    ],
    "geometry_sha256": {
-    "wg": "b405d85459d2eb0e49507ef9e8c20e9b95a293ac653cb3f09a4c1f1659c42ab6",
+    "wg": "2639b586b471b77c46ba819d405341fc45174515bb6ce547dac9d2466c75fc40",
     "heater": "5d00a95d44c901b47206926fb962572d6ac321958c57c2c9e6f92cd2c10c9a55",
     "via": "d074ce6c3527479c4857b2a566ba10f3f6fd7847ea586fec8a94fc9ee2de6d3d",
     "line": "1b7354911120148d3a0458836424850388bb5173cc6494ab674ae8bf5f1a0a77",
@@ -260,8 +260,8 @@
      "published_measured_shift_ghz": 0.44
     },
     "bus": {
-     "overhang": 50.0,
-     "headroom": 8.0
+     "overhang": 40.0,
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -277,7 +277,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,
@@ -297,7 +297,7 @@
    "bus": "ii",
    "port": "o_R_ii",
    "port_role": "",
-   "x_um": 825.92,
+   "x_um": 815.92,
    "y_um": 457.28,
    "device": "Device 2, main FSR about 50 GHz (different regime than the 100 GHz target)",
    "family": "victor_torres",
@@ -307,7 +307,7 @@
     "main"
    ],
    "geometry_sha256": {
-    "wg": "b405d85459d2eb0e49507ef9e8c20e9b95a293ac653cb3f09a4c1f1659c42ab6",
+    "wg": "2639b586b471b77c46ba819d405341fc45174515bb6ce547dac9d2466c75fc40",
     "heater": "5d00a95d44c901b47206926fb962572d6ac321958c57c2c9e6f92cd2c10c9a55",
     "via": "d074ce6c3527479c4857b2a566ba10f3f6fd7847ea586fec8a94fc9ee2de6d3d",
     "line": "1b7354911120148d3a0458836424850388bb5173cc6494ab674ae8bf5f1a0a77",
@@ -356,8 +356,8 @@
      "published_measured_shift_ghz": 0.44
     },
     "bus": {
-     "overhang": 50.0,
-     "headroom": 8.0
+     "overhang": 40.0,
+     "headroom": 0.0
     },
     "heater": {
      "via_array": [
@@ -373,7 +373,7 @@
      "pad_pitch": null
     },
     "coupler": {
-     "tip_width": 0.2,
+     "tip_width": 0.15,
      "length": 300.0,
      "access_length": 20.0,
      "facet_overlap": null,

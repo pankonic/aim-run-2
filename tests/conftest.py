@@ -33,7 +33,7 @@ def _generic_pdk():
 
 def _make_constraints() -> Constraints:
     return Constraints(
-        wg_min_width=0.17,
+        wg_min_width=0.12,  # test value: below the default coupler tip width
         wg_min_space=0.23,
         wg_rec_space=0.43,
         heater_min_width=1.1,
