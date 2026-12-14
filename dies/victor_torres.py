@@ -110,4 +110,12 @@ def main(out_dir: Path = OUT) -> list[Path]:
 
 
 if __name__ == "__main__":
+    import sys
+
     main()
+    if (
+        "--view" in sys.argv
+    ):  # open the die in KLayout (layers, full hierarchy); the window follows later rebuilds
+        from aim_run2_pdk.viewer import view
+
+        view(OUT / "VICTOR_TORRES.gds")

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 import main
@@ -53,3 +55,9 @@ def test_view_cli_reports_missing_file(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as e:
         main.main()
     assert "GDS not found" in str(e.value)
+
+
+@pytest.mark.parametrize("script", ["zhu.py", "victor_torres.py"])
+def test_the_die_scripts_offer_a_view_option(script):
+    text = (Path(__file__).resolve().parents[1] / "dies" / script).read_text(encoding="utf-8")
+    assert '"--view" in sys.argv' in text and "aim_run2_pdk.viewer import view" in text
